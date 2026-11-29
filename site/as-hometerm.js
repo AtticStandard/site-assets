@@ -36,7 +36,8 @@ function words(){
   /* The indexes follow the Clause as what a contract settles on (November 29, 2026). */
   var ih = document.querySelector('#hpHeat h2.as-st'); if(ih) ih.textContent = 'Attic Standard indexes every segment of the inference market.';
   var is = document.querySelector('#hpHeat .as-ss'); if(is) is.textContent = 'Your contract can settle on a published, blended or custom index, and start from its spot price.';
-  var cv = document.querySelector('#hpCov .as-ss'); if(cv) cv.textContent = 'Every list price is captured at source and verified, so each index reflects the whole market, not one vendor\u2019s list.';
+  var ch = document.querySelector('#hpCov h2.as-st'); if(ch) ch.textContent = 'Every index is built from vendor list prices worldwide.';
+  var cv = document.querySelector('#hpCov .as-ss'); if(cv) cv.textContent = 'Each price is captured at source and verified, so an index reflects the whole market, not one vendor\u2019s list.';
   /* The drivers move the price on both sides of the signature; the research is for the people who buy, not who spend. */
   txt(find('#hpDrivers h2.as-st', 'keeps moving after you sign'), 'The price of AI inference keeps moving after you sign.', 'The price of AI inference keeps moving, before and after you buy.');
   txt(find('#hpDrivers .as-ss', 'Your contract is exposed to five drivers'), 'Your contract is exposed to five drivers of price volatility, each moving on its own schedule and in either direction.', 'Five drivers of price volatility move the market, each on its own schedule and in either direction.');
