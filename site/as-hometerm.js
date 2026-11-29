@@ -139,7 +139,7 @@ function section(){
     + '<div class="as-tm-r" id="hpTmP" role="tabpanel"><div class="as-tm-mon"><div class="as-tm-top" aria-hidden="true"><i></i><i></i><i></i><em></em></div><div class="as-tm-scr">'
     + PTS.map(function(p, i){ return '<img src="' + IMG + p.img + '" alt="' + p.alt + '" width="1600" height="900" loading="lazy" decoding="async"' + (i ? ' aria-hidden="true"' : '') + '>'; }).join('')
     + '</div></div></div>'
-    + '<div class="as-sf"><p class="as-note">Source: Attic Standard Terminal, screens from the November 23, 2026 publication, with an example price entered and a simulated contract.</p><a class="as-sf-a" href="/terminal">Explore the Terminal &rarr;</a></div></div></section>';
+    + '<div class="as-sf"><p class="as-note">Source: Attic Standard Terminal, screens from the November 23, 2026 publication.</p><a class="as-sf-a" href="/terminal">Explore the Terminal &rarr;</a></div></div></section>';
   /* November 29, 2026: the Terminal follows the Clause and the indexes, as the place to see a contract against its market. */
   var heat = document.getElementById('hpHeat'), after = heat && heat.parentElement;
   if(after) after.parentNode.insertBefore(wrap, after.nextSibling); else host.parentNode.insertBefore(wrap, host);
