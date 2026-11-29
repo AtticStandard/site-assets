@@ -81,7 +81,7 @@ function frames(){
     a._x = b._x = x; g.appendChild(a); g.appendChild(b); T.push(a, b);
   }
   frame(tx, x1 - 6 - tx, '#8B93A0', 'rgba(255,255,255,.025)', 'ATTIC STANDARD TERMINAL', 'Discover and monitor the market price');
-  frame(cx, ce - cx, '#D4AF37', 'rgba(212,175,55,.05)', '§ ATTIC STANDARD CLAUSE', 'Contract and settle on the index');
+  frame(cx, ce - cx, '#D4AF37', 'rgba(212,175,55,.05)', 'ATTIC STANDARD CLAUSE', 'Contract and settle on the index');
   s.insertBefore(g, s.firstChild);
   /* The Clause frame now names the gold line, so its own label goes (the phone legend keeps it). */
   [].slice.call(s.querySelectorAll('text')).forEach(function(t){ if(t.textContent.trim() === 'Your contract price'){ t.classList.add('as-fr-hide'); t.style.display = 'none'; } });
