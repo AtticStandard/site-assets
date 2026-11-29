@@ -32,18 +32,31 @@ var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, FUSE = {}, s
 var FV = [['fal_ai',976],['alibaba_cloud_model_studio',703],['venice',631],['microsoft',479],['replicate',478],['gmi_cloud',440],['deepinfra',381],['google',337],['featherless',329],['amazon_bedrock',303],['openai',275],['siliconflow',272],['novita_ai',209],['runway',180],['tencent_cn',168],['zhipu_ai',148],['perplexity_ai',135],['cloudflare',130],['together_ai',129],['writer_ai',128],['bytedance',121],['parasail',121],['minimax',90],['nebius_token_factory',70],['baidu_qianfan',61],['baseten',58],['xai',57],['anthropic',48],['ionos',44],['stepfun',43],['fireworks_ai',42],['ovhcloud',39],['moonshot_ai',36],['crusoe',36],['mistral_ai',35],['voyageai',34],['scaleway',31],['recraft',30],['sakura_ai_engine',27],['ibm_watsonx',27],['oracle_oci',26],['stability_ai',25],['near_ai',25],['regolo',24],['relace',24],['morph',22],['black_forest_labs',22],['elevenlabs',20],['prime_intellect',19],['groq',19],['reka_ai',19],['yandex',17],['stackit',16],['naver_clova',16],['inception',16],['twelve_labs',15],['sarvam',15],['infercom',13],['deepseek',12],['upstage',12],['friendliai',11],['speechmatics',10],['sambanova',10],['cohere',9],['deepgram',8],['assemblyai',6],['preferred_networks',4],['ai21_labs',4],['cerebras',4],['luma_ai',3]];
 var FL = {
   turnover:{ alibaba_cloud_model_studio:[32,87], amazon_bedrock:[13,3], anthropic:[6,1], baseten:[13,6], black_forest_labs:[6,0], bytedance:[6,7], cerebras:[1,1], cloudflare:[5,0], crusoe:[7,11], deepinfra:[102,13], deepseek:[1,2], fal_ai:[42,218], featherless:[15,14], fireworks_ai:[10,13], friendliai:[2,4], gmi_cloud:[52,32], google:[49,21], groq:[1,1], ionos:[2,3], microsoft:[28,2], minimax:[6,7], mistral_ai:[4,6], moonshot_ai:[2,7], morph:[5,9], nebius_token_factory:[12,18], novita_ai:[40,79], openai:[31,17], parasail:[5,0], perplexity_ai:[30,44], prime_intellect:[3,13], recraft:[4,2], reka_ai:[11,7], relace:[8,3], replicate:[39,57], runway:[133,23], sambanova:[2,5], siliconflow:[8,4], stepfun:[1,0], together_ai:[30,41], twelve_labs:[1,0], venice:[108,17], writer_ai:[43,0], xai:[18,1], yandex:[0,4], zhipu_ai:[2,8] },
-  reprice:{ alibaba_cloud_model_studio:[0,1], amazon_bedrock:[6,7], anthropic:[0,1], baseten:[0,2], black_forest_labs:[0,1], crusoe:[1,0], deepinfra:[5,3], elevenlabs:[0,1], fal_ai:[1,1], featherless:[1,0], gmi_cloud:[3,2], google:[0,1], luma_ai:[2,0], microsoft:[0,1], minimax:[0,2], mistral_ai:[0,1], morph:[5,7], novita_ai:[0,3], openai:[1,0], perplexity_ai:[2,1], prime_intellect:[0,3], regolo:[4,5], relace:[0,2], replicate:[4,1], runway:[4,3], siliconflow:[3,1], tencent_cn:[0,1], together_ai:[5,6], venice:[3,35] },
-  spread:{ relace:[1,0], sambanova:[0,1], deepinfra:[0,0], cloudflare:[0,0], crusoe:[0,0], featherless:[0,0], fireworks_ai:[0,0], friendliai:[0,0], gmi_cloud:[0,0], mistral_ai:[0,0], alibaba_cloud_model_studio:[0,0], baseten:[0,0], perplexity_ai:[0,0], siliconflow:[0,0], together_ai:[0,0], zhipu_ai:[0,0], nebius_token_factory:[0,0], novita_ai:[0,0], parasail:[0,0], amazon_bedrock:[0,0], venice:[0,0], morph:[0,0] },
-  drift:{ deepinfra:6, google:5, gmi_cloud:5, featherless:4, venice:4, amazon_bedrock:4, writer_ai:3, novita_ai:3, microsoft:2, perplexity_ai:2, replicate:2, cloudflare:2, siliconflow:1, together_ai:1, cohere:1, anthropic:1, bytedance:1, crusoe:1, fireworks_ai:1, mistral_ai:1, nebius_token_factory:1, openai:1, oracle_oci:1, parasail:1, prime_intellect:1, reka_ai:1, alibaba_cloud_model_studio:1, ai21_labs:1 },
+  reprice:{ alibaba_cloud_model_studio:[2,6], amazon_bedrock:[0,21], anthropic:[0,3], baseten:[0,9], black_forest_labs:[0,4], cohere:[0,2], crusoe:[3,0], deepinfra:[21,23], elevenlabs:[0,1], fal_ai:[3,4], featherless:[2,0], gmi_cloud:[7,12], google:[3,15], luma_ai:[2,0], microsoft:[2,11], minimax:[0,4], mistral_ai:[0,3], morph:[6,3], novita_ai:[6,18], openai:[6,9], perplexity_ai:[6,3], regolo:[8,10], relace:[0,6], replicate:[6,1], runway:[4,3], siliconflow:[15,12], tencent_cn:[0,1], together_ai:[7,5], venice:[1,96], xai:[1,0] },
+  spread:{ alibaba_cloud_model_studio:[10,7], amazon_bedrock:[20,15], baseten:[12,3], bytedance:[3,3], cerebras:[0,3], cloudflare:[11,22], crusoe:[8,7], deepinfra:[17,4], deepseek:[2,1], featherless:[15,17], fireworks_ai:[6,3], friendliai:[1,3], gmi_cloud:[20,12], google:[31,7], groq:[1,1], ibm_watsonx:[1,4], ionos:[1,4], microsoft:[9,18], minimax:[3,0], mistral_ai:[4,1], morph:[5,1], near_ai:[3,0], nebius_token_factory:[13,10], novita_ai:[16,10], oracle_oci:[2,2], parasail:[13,9], perplexity_ai:[5,2], reka_ai:[5,2], relace:[2,0], replicate:[2,5], sambanova:[3,6], siliconflow:[17,12], together_ai:[11,7], venice:[22,16], writer_ai:[1,1], yandex:[1,5], zhipu_ai:[2,3] },
+  drift:{ ai21_labs:[0,2], alibaba_cloud_model_studio:[5,10], amazon_bedrock:[3,49], baseten:[6,1], bytedance:[2,1], cerebras:[0,1], cloudflare:[4,16], cohere:[0,2], crusoe:[2,2], deepinfra:[11,21], featherless:[45,72], fireworks_ai:[4,0], friendliai:[2,0], gmi_cloud:[12,22], google:[1,16], ibm_watsonx:[0,4], inception:[3,0], ionos:[0,3], microsoft:[3,27], mistral_ai:[1,1], morph:[4,0], nebius_token_factory:[6,6], novita_ai:[12,19], openai:[3,0], oracle_oci:[0,2], parasail:[5,10], perplexity_ai:[2,1], reka_ai:[1,0], relace:[2,2], replicate:[2,18], sambanova:[1,1], siliconflow:[8,26], stepfun:[0,2], together_ai:[6,1], upstage:[2,0], venice:[15,16], writer_ai:[1,9], yandex:[4,0], zhipu_ai:[2,10] },
   components:{ venice:23, novita_ai:21, deepinfra:20, gmi_cloud:15, parasail:15, siliconflow:14, nebius_token_factory:12, zhipu_ai:11, google:9, together_ai:6, baseten:6, microsoft:5, cloudflare:4, relace:4, fireworks_ai:4, crusoe:4, inception:3, bytedance:3, perplexity_ai:3, openai:3, friendliai:2, amazon_bedrock:2, mistral_ai:2, stepfun:2, upstage:2, sambanova:1, yandex:1, morph:1 } };
-var FDRIFT = 'AIPI CMP GLB|output';
-var COL = { base:'#343941', a:'#FFFFFF', b:'#8B93A0', up:'#35D07F', dn:'#E5484D' };
+var COL = { base:'#343941', ta:'#7FB2FF', tb:'#3A63B8', ru:'#35D07F', rd:'#E5484D', sa:'#E5A33D', sb:'#F2662B', da:'#C9A2FF', db:'#7058A8', ca:'#2EC4B6' };
+/* Each force has its own colours (November 29, 2026): turnover blues, repricing green and red, spread
+   amber to orange, drift violets, component shifts teal. */
+var FMAP = { turnover:['ta', 'tb'], reprice:['ru', 'rd'], spread:['sa', 'sb'], drift:['da', 'db'], components:['ca'] };
 var FLG = {
-  turnover:[{ k:'dot', c:COL.a, n:'Listing added' }, { k:'dot', c:COL.b, n:'Listing withdrawn' }],
-  reprice:[{ k:'dot', c:COL.dn, n:'Price cut' }, { k:'dot', c:COL.up, n:'Price rise' }],
-  spread:[{ k:'dot', c:COL.up, n:'Lowest price' }, { k:'dot', c:COL.dn, n:'Highest price' }, { k:'dot', c:COL.a, n:'Other vendors selling the model' }],
-  drift:[{ k:'dot', c:COL.a, n:'SKUs in the compact output index' }],
-  components:[{ k:'dot', c:COL.a, n:'Text SKUs with a cached input price' }] };
+  turnover:[{ k:'dot', c:COL.ta, n:'Listing added' }, { k:'dot', c:COL.tb, n:'Listing withdrawn' }],
+  reprice:[{ k:'dot', c:COL.ru, n:'Last change a rise' }, { k:'dot', c:COL.rd, n:'Last change a cut' }],
+  spread:[{ k:'dot', c:COL.sa, n:'2 to 3 times the cheapest vendor' }, { k:'dot', c:COL.sb, n:'3 times or more' }],
+  drift:[{ k:'dot', c:COL.da, n:'Text models launched since May' }, { k:'dot', c:COL.db, n:'Text models sold in May' }],
+  components:[{ k:'dot', c:COL.ca, n:'Text SKUs with a cached input price' }] };
+/* Twelve months and the whole token market for three of the forces (November 29, 2026): every lasting
+   list price change since tracking began; every listing of a model sold by three or more vendors; the
+   median text output price against the index of models already on sale in May. */
+var FFIG = {
+  reprice:{ v:'242', d:'(lasting price changes in 12 months: 153 cuts, 89 rises; the median rise +42.9%)' },
+  spread:{ v:'1 in 5', d:'(listings at twice the cheapest vendor\u2019s price or more for the same model)' },
+  drift:{ v:'\u221214.5%', d:'(median text output price since May; \u22120.8% for models sold in May)' } };
+var FTXT = {
+  reprice:'Vendors made <strong>242</strong> lasting changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
+  spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
+  drift:'Since May the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale in May is down 0.8%. The fall came from models launched since, which a contract tied to its May models does not get.' };
 var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
 var FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; });
 function sq(items, x, y, w, h){
@@ -67,7 +80,8 @@ var FC = {};
 function field(k){
   var el = document.getElementById('hpDsChart'), W = Math.max(300, Math.round(el && el.clientWidth || 1200)), H = Math.round(Math.max(230, Math.min(440, W * 0.3)));
   var key = k + W; if(FC[key]) return FC[key];
-  var cells = sq(FV.map(function(v){ return [v[0], v[1] * W * H / FTOT]; }), 0, 0, W, H), n = {}, L = FL[k], groups = { base:[], a:[], b:[], up:[], dn:[] };
+  var cells = sq(FV.map(function(v){ return [v[0], v[1] * W * H / FTOT]; }), 0, 0, W, H), n = {}, L = FL[k], groups = { base:[] };
+  FMAP[k].forEach(function(c){ groups[c] = []; });
   FV.forEach(function(v){ n[v[0]] = v[1]; });
   cells.forEach(function(c, ci){
     var id = c[0], m = n[id], g = W < 600 ? 1.5 : 3, x = c[1] + g, y = c[2] + g, w = Math.max(1, c[3] - 2 * g), h = Math.max(1, c[4] - 2 * g);
@@ -77,19 +91,17 @@ function field(k){
     for(i = m - 1; i > 0; i--){ var j = Math.floor(R() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
     var put = function(cnt, cls){ for(var q = 0; q < cnt && order.length; q++) lit[order.pop()] = cls; };
     if(l != null){
-      if(k === 'turnover'){ put(l[0], 'a'); put(l[1], 'b'); }
-      else if(k === 'reprice'){ put(l[0], 'up'); put(l[1], 'dn'); }
-      else if(k === 'spread'){ put(1, l[0] ? 'up' : l[1] ? 'dn' : 'a'); }
-      else put(l, 'a');
+      var cc = FMAP[k];
+      if(typeof l === 'number') put(l, cc[0]); else { put(l[0], cc[0]); if(cc[1]) put(l[1], cc[1]); }
     }
     for(i = 0; i < m; i++){
       var cls = lit[i] || 'base', cx = (x + (i % cols + .5) * dx).toFixed(1), cy = (y + (Math.floor(i / cols) + .5) * dy).toFixed(1);
       groups[cls].push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (cls === 'base' ? r : Math.min(r * 1.3, r + 0.8)).toFixed(2) + '"></circle>');
     }
   });
-  var lab = { turnover:'listings added and withdrawn', reprice:'lasting price changes', spread:'the vendors selling the most widely sold text model', drift:'the SKUs in the index that moved most', components:'the text SKUs with a cached input price' }[k];
+  var lab = { turnover:'listings added and withdrawn', reprice:'the SKUs whose list price changed in 12 months', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since May against those sold in May', components:'the text SKUs with a cached input price' }[k];
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
-    + ['base', 'b', 'a', 'up', 'dn'].map(function(c){ return '<g fill="' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
+    + Object.keys(groups).map(function(c){ return '<g fill="' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
   FC = {}; FC[key] = out; return out;
 }
 
@@ -306,8 +318,8 @@ try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driv
 });
 /* The field takes over every tab it has data for; drift only while its white line is the index the
    field lights (November 29, 2026). */
-var hl = (FIG.drift && /compact output/.test(FIG.drift.d)) ? FDRIFT : null;
-DRV.forEach(function(dv){ var k = dv.k; if(!FL[k] || (k === 'drift' && !hl)) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = FLG[k]; FUSE[k] = true; });
+DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = FLG[k]; FUSE[k] = true;
+  if(FFIG[k]) FIG[k] = FFIG[k]; if(FTXT[k]) TXT[k] = FTXT[k]; });
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
   st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}';
   document.head.appendChild(st); }
