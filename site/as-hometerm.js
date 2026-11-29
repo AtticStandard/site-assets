@@ -31,8 +31,7 @@ function find(sel, has){ return [].slice.call(document.querySelectorAll(sel)).fi
    button opens the Terminal; the Clause becomes the step after; the close offers the comparison. */
 function words(){
   var hp = find('.as-hero p.as-prose', 'price their contracts against');
-  if(hp) hp.innerHTML = '<span class="as-pl">Attic Standard is the independent price reporting agency for AI inference.</span> <span class="as-pl">We turn published vendor rates into indexes that buyers and sellers use to track the market and price their contracts against.</span>';
-  var b = find('.as-hero a.as-btn', 'Contact us about a contract');
+  if(hp) hp.innerHTML = '<span class="as-pl">Attic Standard is the independent price reporting agency for AI inference.</span> <span class="as-pl">We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.</span>';
   var cs0 = find('#hpClause .as-ss', 'Your bill follows'); if(cs0) cs0.textContent = 'Once you know the market price, the Clause keeps you on it: your bill follows an Attic Standard index, at a price neither side sets.';
   /* The drivers move the price on both sides of the signature; the research is for the people who buy, not who spend. */
   txt(find('#hpDrivers h2.as-st', 'keeps moving after you sign'), 'The price of AI inference keeps moving after you sign.', 'The price of AI inference keeps moving, before and after you sign.');
@@ -43,13 +42,9 @@ function words(){
   var p = find('.as-sec p.as-prose', 'how the Clause would have priced');
   if(p){ p.textContent = 'A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.';
     var cs = p.closest('.as-sec'), h = cs.querySelector('h2.as-st'); txt(h, 'Put the market price in your next AI contract.', 'Bring the market price to your next AI contract.');
-    /* The one-page overview moves from the hero to the close, in place of the Clause link there. */
-    var pdf = document.querySelector('.as-hero a[data-ov-pdf], .as-hero a[href="#overview"]') || find('.as-hero a', 'One-page overview');
-    var ex = find('.as-sec a.as-cl-l', 'Explore the Clause');
-    if(pdf && ex){ pdf.className = ex.className; ex.parentNode.replaceChild(pdf, ex); }
   }
-  /* The hero keeps no buttons: the Terminal and Clause links sit in their frames of the diagram. */
-  if(b){ var row = b.parentNode; b.remove(); if(row && !row.querySelector('a')) row.remove(); }
+  /* November 29, 2026: the hero goes back to the published diagram (vendor prices, the index, your contract
+     price, the market-adjusted bill) with its contract button and the one-page overview; the frames are retired. */
   txt(find('#hpClause a', 'Explore every contract on the Clause page'), 'Explore every contract on the Clause page', 'Explore the Clause');
 }
 
@@ -171,6 +166,6 @@ function rotate(sec){
   if(auto) requestAnimationFrame(loop);
 }
 
-function start(){ if(!document.getElementById('hpClause')) return; styles(); words(); section(); frames(); }
+function start(){ if(!document.getElementById('hpClause')) return; styles(); words(); section(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
