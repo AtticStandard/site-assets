@@ -142,8 +142,10 @@ function section(){
   /* November 29, 2026: the IOSCO section follows the indexes, so the number is followed by why it can be
      trusted, before the Terminal. */
   var io = [].slice.call(document.querySelectorAll('section h2')).filter(function(h){ return /IOSCO/.test(h.textContent); })[0];
-  var ioh = io && io.closest('section') && io.closest('section').parentElement;
-  if(ioh && after && ioh !== after) after.parentNode.insertBefore(ioh, after.nextSibling);
+  var ios = io && io.closest('section');
+  /* The IOSCO section shares its embed with coverage, research and the close, so only the section
+     itself moves, in a wrapper of its own, between the indexes and the Terminal (November 29, 2026). */
+  if(ios && after){ var iw = document.createElement('div'); iw.className = after.className || 'w-embed'; iw.style.cssText = after.style.cssText; after.parentNode.insertBefore(iw, after.nextSibling); iw.appendChild(ios); }
 }
 
 /* The steps: six seconds a point, the bar beside it filling as its time runs, as the drivers do. */
