@@ -1,6 +1,6 @@
 /* ═══ THE CLAUSE SECTION, HOMEPAGE (#hpClause), idea A (November 29, 2026) ═══
    The Clause in one sentence, set as a marked passage in a contract (a serif face, Newsreader, used
-   only here, at the title step of the type scale). Under it, what the Clause
+   only here, between the section title and its subtitle in the type scale). Under it, what the Clause
    does about each of the five drivers shown in the section above, without repeating their names, on
    neutral dividers (colour means movement on this site). Then the five simulated contracts: each
    column a small chart of the contract price against its index and the fixed price at signing, all
@@ -30,19 +30,19 @@
 
   var CSS = '@media (min-width:1200px){body #hpClause .as-k5{grid-template-rows:repeat(4,auto)!important}body #hpClause .as-k5-c{grid-row:span 4!important}}'
     + 'body #hpClause .as-cq{margin:var(--s6,40px) 0 0}'
-    + 'body #hpClause .as-cq-s{position:relative;margin:10px 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:var(--fs-title,20px);line-height:1.6;color:var(--l1);max-width:960px}'
+    + 'body #hpClause .as-cq-s{position:relative;margin:10px 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:calc((var(--fs-title,24px) + var(--fs-lead,16px)) / 2);line-height:1.6;color:var(--l1);max-width:960px}'
     + 'body #hpClause .as-cq-s em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
     + 'body #hpClause .as-ca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:var(--s6,40px) 0 0}'
     + 'body #hpClause .as-ca>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:1px solid var(--border)}'
-    + 'body #hpClause .as-ca b{font-size:16px;font-weight:600;line-height:1.35;color:var(--l1)}'
-    + 'body #hpClause .as-ca span{font-size:var(--fs-body,13px);line-height:1.55;color:var(--l3)}'
+    + 'body #hpClause .as-ca b{font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l1)}'
+    + 'body #hpClause .as-ca span{font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3)}'
     + 'body #hpClause .as-k5w{margin-top:var(--s7,56px)}'
     + 'body #hpClause .as-k5w>.as-lbl{display:block;margin:0 0 12px}'
     + 'body #hpClause #hpClLg{margin:0 0 12px}'
     + 'body #hpClause .as-k5-v small{margin-left:6px;font-size:13px;font-weight:400;color:var(--l4)}'
     + 'body #hpClause .as-k5-ch{margin:12px 0 6px}'
     + '@media (max-width:1199px){body #hpClause .as-ca{grid-template-columns:repeat(2,minmax(0,1fr))}body #hpClause .as-k5-t{display:block!important}body #hpClause .as-k5-c .as-k5-ch{grid-row:1 / span 3}}'
-    + '@media (max-width:767px){body #hpClause .as-cq-br{display:none}body #hpClause .as-cq-s{padding-left:14px;font-size:18px}}'
+    + '@media (max-width:767px){body #hpClause .as-cq-br{display:none}body #hpClause .as-cq-s{padding-left:14px}}'
     + '@media (max-width:599px){body #hpClause .as-ca{grid-template-columns:minmax(0,1fr);gap:20px}}';
 
   function $(id){ return document.getElementById(id); }
