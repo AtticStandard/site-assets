@@ -1,4 +1,4 @@
-/* TERMINAL PAGE: the published date, the live vendor, model and SKU counts, the contents highlight
+/* TERMINAL PAGE: the published date, the live vendor, model, SKU, country and index counts, the contents highlight
    and the chips on phones. The rest of the page is static. */
 (function(){
   'use strict';
@@ -24,7 +24,7 @@
     if(!window.fetch || !$('trmV')) return;
     fetch(API, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:'{}' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(p){
       var s = p && p.summary; if(!s) return;
-      [['trmV', s.Vendors], ['trmM', s.Models], ['trmS', s.SKUs]].forEach(function(x){ var e = $(x[0]); if(e && x[1] != null && !isNaN(+x[1])) e.textContent = (+x[1]).toLocaleString('en-US'); });
+      [['trmV', s.Vendors], ['trmM', s.Models], ['trmS', s.SKUs], ['trmC', s.Countries], ['trmI', s.Indexes]].forEach(function(x){ var e = $(x[0]); if(e && x[1] != null && !isNaN(+x[1])) e.textContent = (+x[1]).toLocaleString('en-US'); });
     }).catch(function(){});
   }
   /* One model across every vendor selling it, input per 1,000 tokens, one price per vendor, from the
