@@ -44,7 +44,7 @@ var FLG = {
   spread:[{ k:'dot', c:COL.up, n:'Lowest price' }, { k:'dot', c:COL.dn, n:'Highest price' }, { k:'dot', c:COL.a, n:'Other vendors selling the model' }],
   drift:[{ k:'dot', c:COL.a, n:'SKUs in the compact output index' }],
   components:[{ k:'dot', c:COL.a, n:'Text SKUs with a cached input price' }] };
-var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the figure above.';
+var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
 var FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; });
 function sq(items, x, y, w, h){
   var out = [], it = items.slice();
