@@ -32,7 +32,7 @@ function find(sel, has){ return [].slice.call(document.querySelectorAll(sel)).fi
 function words(){
   var hp = find('.as-hero p.as-prose', 'price their contracts against');
   if(hp) hp.innerHTML = '<span class="as-pl">Attic Standard is the independent price reporting agency for AI inference.</span> <span class="as-pl">We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.</span>';
-  var cs0 = find('#hpClause .as-ss', 'Your bill follows'); if(cs0) cs0.textContent = 'Your bill follows an Attic Standard index, at a price neither side sets, before and after you sign.';
+  var cs0 = find('#hpClause .as-ss', 'Your bill follows'); if(cs0) cs0.textContent = 'Your bill follows an Attic Standard index, at a price neither side sets, for the whole term.';
   /* The drivers move the price on both sides of the signature; the research is for the people who buy, not who spend. */
   txt(find('#hpDrivers h2.as-st', 'keeps moving after you sign'), 'The price of AI inference keeps moving after you sign.', 'The price of AI inference keeps moving, before and after you sign.');
   txt(find('#hpDrivers .as-ss', 'Your contract is exposed to five drivers'), 'Your contract is exposed to five drivers of price volatility, each moving on its own schedule and in either direction.', 'Five drivers of price volatility move it, each on its own schedule and in either direction.');
