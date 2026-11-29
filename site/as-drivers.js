@@ -27,8 +27,8 @@ var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, FUSE = {}, s
    (sized by its SKUs), and each tab lights its own footprint: listings added and withdrawn, lasting
    price changes, the vendors selling the most widely sold text model, the SKUs in the index that moved
    most, and the text SKUs with a cached input price. Counts per vendor come from the same 13 weeks and
-   rules as the figures. Vendors are never named. Snapshot of the November 23, 2026 publication; it
-   moves to a published payload with the next publication. */
+   rules as the figures. Vendors are never named. The figures below are the November 23, 2026 snapshot,
+   kept as the fallback; live(f) takes them from the publication. */
 var FV = [['fal_ai',976],['alibaba_cloud_model_studio',703],['venice',631],['microsoft',479],['replicate',478],['gmi_cloud',440],['deepinfra',381],['google',337],['featherless',329],['amazon_bedrock',303],['openai',275],['siliconflow',272],['novita_ai',209],['runway',180],['tencent_cn',168],['zhipu_ai',148],['perplexity_ai',135],['cloudflare',130],['together_ai',129],['writer_ai',128],['bytedance',121],['parasail',121],['minimax',90],['nebius_token_factory',70],['baidu_qianfan',61],['baseten',58],['xai',57],['anthropic',48],['ionos',44],['stepfun',43],['fireworks_ai',42],['ovhcloud',39],['moonshot_ai',36],['crusoe',36],['mistral_ai',35],['voyageai',34],['scaleway',31],['recraft',30],['sakura_ai_engine',27],['ibm_watsonx',27],['oracle_oci',26],['stability_ai',25],['near_ai',25],['regolo',24],['relace',24],['morph',22],['black_forest_labs',22],['elevenlabs',20],['prime_intellect',19],['groq',19],['reka_ai',19],['yandex',17],['stackit',16],['naver_clova',16],['inception',16],['twelve_labs',15],['sarvam',15],['infercom',13],['deepseek',12],['upstage',12],['friendliai',11],['speechmatics',10],['sambanova',10],['cohere',9],['deepgram',8],['assemblyai',6],['preferred_networks',4],['ai21_labs',4],['cerebras',4],['luma_ai',3]];
 var FL = {
   turnover:{ alibaba_cloud_model_studio:[32,87], amazon_bedrock:[13,3], anthropic:[6,1], baseten:[13,6], black_forest_labs:[6,0], bytedance:[6,7], cerebras:[1,1], cloudflare:[5,0], crusoe:[7,11], deepinfra:[102,13], deepseek:[1,2], fal_ai:[42,218], featherless:[15,14], fireworks_ai:[10,13], friendliai:[2,4], gmi_cloud:[52,32], google:[49,21], groq:[1,1], ionos:[2,3], microsoft:[28,2], minimax:[6,7], mistral_ai:[4,6], moonshot_ai:[2,7], morph:[5,9], nebius_token_factory:[12,18], novita_ai:[40,79], openai:[31,17], parasail:[5,0], perplexity_ai:[30,44], prime_intellect:[3,13], recraft:[4,2], reka_ai:[11,7], relace:[8,3], replicate:[39,57], runway:[133,23], sambanova:[2,5], siliconflow:[8,4], stepfun:[1,0], together_ai:[30,41], twelve_labs:[1,0], venice:[108,17], writer_ai:[43,0], xai:[18,1], yandex:[0,4], zhipu_ai:[2,8] },
@@ -306,11 +306,36 @@ n.removeAttribute('data-fn');
 AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
 }
 
+/* The field from the publication itself (November 29, 2026): build_clause_page() returns the vendor
+   blocks, the lit SKUs of every tab and the repricing, spread and drift figures, so they move with each
+   publication. The figures above stay as the fallback if the payload has no field. */
+function live(f){
+if(!f || !f.vendors || !f.vendors.length || !f.lit) return;
+var I = function(n){ return Number(n).toLocaleString('en-US'); }, P1 = function(n){ var v = Math.abs(+n); return (v % 1 ? v.toFixed(1) : String(v)); };
+FV = f.vendors; FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; }); FL = f.lit; FC = {};
+var r = f.reprice, sp = f.spread, dr = f.drift;
+if(r && +r.n){
+  var span = +r.of > 52 ? 'since December 2025' : 'in 12 months';
+  FFIG.reprice = { v:I(r.n), d:'(lasting price changes ' + span + ')' };
+  FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> lasting changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
+}
+if(sp && +sp.ge2 && +sp.listings){
+  FFIG.spread = { v:'1 in ' + Math.round(sp.listings / sp.ge2), d:'(listings at double the cheapest price)' };
+  FTXT.spread = 'Of ' + I(sp.listings) + ' listings for ' + sp.models + ' models sold by three or more vendors, <strong>' + I(sp.ge2) + '</strong> cost at least twice what the cheapest vendor charges for the same model, at ' + sp.vendors_2x + ' of ' + sp.vendors + ' vendors.';
+}
+if(dr && dr.spot_vs_base != null && dr.index_level != null){
+  var sv = +dr.spot_vs_base, iv = +dr.index_level - 100;
+  FFIG.drift = { v:(sv < 0 ? '−' : '+') + Math.abs(sv).toFixed(1) + '%', d:'(market price change since May)' };
+  FTXT.drift = 'Since May the median text output price has ' + (sv < 0 ? 'fallen' : 'risen') + ' <strong>' + Math.abs(sv).toFixed(1) + '%</strong>, while the index of models already on sale in May is ' + (iv < 0 ? 'down' : 'up') + ' ' + Math.abs(iv).toFixed(1) + '%.'
+    + (sv < iv ? ' The fall came from models launched since, which a contract tied to its May models does not get.' : '');
+}
+}
+
 function start(){
 if(!document.getElementById('hpDrivers') || !AS.hp || !AS.chart) return;
 tabs(); show(0);
 AS.hp.then(function(d){
-P = d; WEEKS = (d.listings && d.listings.weeks || []).map(function(w){ return w[0]; });
+P = d; live(d.field); WEEKS = (d.listings && d.listings.weeks || []).map(function(w){ return w[0]; });
 if(WEEKS.length < 2){ var s0 = d.series[Object.keys(d.series)[0]]; WEEKS = s0.map(function(p){ return p[0]; }); }
 AX = AS.chart.axis(WEEKS[0], WEEKS[WEEKS.length - 1]);
 [['spread', spread], ['reprice', reprice], ['drift', drift], ['components', components], ['turnover', turnover]].forEach(function(f){
