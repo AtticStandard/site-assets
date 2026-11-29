@@ -139,6 +139,11 @@ function section(){
   var heat = document.getElementById('hpHeat'), after = heat && heat.parentElement;
   if(after) after.parentNode.insertBefore(wrap, after.nextSibling); else host.parentNode.insertBefore(wrap, host);
   rotate(wrap.querySelector('#hpTerm'));
+  /* November 29, 2026: the IOSCO section follows the indexes, so the number is followed by why it can be
+     trusted, before the Terminal. */
+  var io = [].slice.call(document.querySelectorAll('section h2')).filter(function(h){ return /IOSCO/.test(h.textContent); })[0];
+  var ioh = io && io.closest('section') && io.closest('section').parentElement;
+  if(ioh && after && ioh !== after) after.parentNode.insertBefore(ioh, after.nextSibling);
 }
 
 /* The steps: six seconds a point, the bar beside it filling as its time runs, as the drivers do. */
