@@ -1,6 +1,6 @@
 /* ═══ THE CLAUSE SECTION, HOMEPAGE (#hpClause), idea A (November 29, 2026) ═══
    The Clause in one sentence, set as a marked passage in a contract (a serif face, Newsreader, used
-   only here), between two faded lines of the model clause's own wording. Under it, what the Clause
+   only here, at the title step of the type scale). Under it, what the Clause
    does about each of the five drivers shown in the section above, without repeating their names, on
    neutral dividers (colour means movement on this site). Then the five simulated contracts: each
    column a small chart of the contract price against its index and the fixed price at signing, all
@@ -18,9 +18,7 @@
     'ILLUS-DEV-2026-06':{ tab:'Software company', terms:'$5M a year, model developers' }};
   var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-  /* The passage: the sentence, with the model clause's own wording faded above and below it. */
-  var GHOST_A = '“Index Level” for a Settlement Period means the average of the levels of the Reference Index published within that period.';
-  var GHOST_B = 'Where Schedule A grants a substitution right, the Buyer may move committed volume to a successor model covered by the Reference Index.';
+  /* The sentence, marked by a gold rule like a passage in a contract (November 29, 2026: no faded lines around it). */
   var SENT = 'For each billing period, the agreed unit price shall rise or fall with the <em>Attic Standard index</em>, <br class="as-cq-br">measured from its level at signing.';
   /* What the Clause does, in the order of the five drivers (turnover, repricing, spread, drift, components). */
   var ANS = [
@@ -65,7 +63,7 @@
     var sec = $('hpClause'), w = sec && sec.querySelector('.as-k5w');
     if(!w || sec.querySelector('.as-cq')) return;
     var q = document.createElement('div'); q.className = 'as-cq';
-    q.innerHTML = '<p class="as-cq-g" aria-hidden="true">' + GHOST_A + '</p><blockquote class="as-cq-s" style="margin-left:0;margin-right:0">' + SENT + '</blockquote><p class="as-cq-g" aria-hidden="true">' + GHOST_B + '</p>';
+    q.innerHTML = '<blockquote class="as-cq-s" style="margin:0">' + SENT + '</blockquote>';
     var a = document.createElement('div'); a.className = 'as-ca';
     a.innerHTML = ANS.map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
     w.parentNode.insertBefore(q, w); w.parentNode.insertBefore(a, w);
