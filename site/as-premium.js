@@ -697,7 +697,7 @@ var CS = (function(){
       fl != null && cp != null ? 'Floor '+fl+', cap '+cp : fl != null ? 'Floor '+fl : cp != null ? 'Cap '+cp : null,
       th != null ? 'Threshold '+th+'% either side of base' : null,
       ldate(c.effective_date)+' to '+ldate(iso(utc(addM(endM,1)+'-01') - 864e5)),
-      c.annual_commitment_usd != null ? big(c.annual_commitment_usd)+' a year'+(c.terms && c.terms.commitment === 'minimum_spend' ? ', minimum commitment' : '') : null,
+      c.annual_commitment_usd != null ? big(c.annual_commitment_usd)+' a year'+(c.terms && c.terms.commitment === 'minimum_spend' ? ', minimum spend' : '') : null,
       D.M.length ? D.M.length+' model'+(D.M.length === 1 ? '' : 's') : 'The whole index', 'A successor model keeps the rate'].filter(Boolean);
     $('csFacts').textContent = F.join(' · ');
   }

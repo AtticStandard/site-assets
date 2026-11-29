@@ -23,8 +23,21 @@
       var c = $('aboCov'); if(c && ok(s.Vendors) && ok(s.Countries) && ok(s.Indexes)) c.textContent = n(s.Vendors) + ' vendors in ' + n(s.Countries) + ' countries, ' + n(s.Indexes) + ' indexes';
     }).catch(function(){});
   }
+  /* How Attic Standard is paid (November 29, 2026): the Terminal is sold on its own again, per seat, for
+     pricing intelligence, and comes first; a contract subscription includes one Terminal seat. The Clause
+     line no longer names a settlement cadence. Folds into the page embed when the About page is next edited. */
+  function words(){
+    var bs = [].slice.call(document.querySelectorAll('b'));
+    function item(t){ var b = bs.filter(function(x){ return x.textContent.trim() === t; })[0]; return b ? b.parentNode : null; }
+    function span(el, txt){ var s = el && el.querySelector('span'); if(s) s.textContent = txt; }
+    var c = item('Contracts on the benchmark'), t = item('The Terminal');
+    span(t, 'A yearly subscription per seat for pricing intelligence: every vendor\u2019s price for every model, its history and your own price against the market.');
+    span(c, 'A yearly subscription for each contract written on an index, set by the commitment it states and never by the level an index publishes. It includes the contract\u2019s page and one Terminal seat.');
+    if(c && t && c.parentNode === t.parentNode && c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) c.parentNode.insertBefore(t, c);
+    [].slice.call(document.querySelectorAll('span')).forEach(function(s){ if(/with the settlement written out month by month\./.test(s.textContent)) s.textContent = s.textContent.replace('with the settlement written out month by month.', 'with every settlement written out.'); });
+  }
   function init(){
-    pub(); counts();
+    words(); pub(); counts();
     var links = [].slice.call(document.querySelectorAll('.abo-toc a, .abo-chips a')), chips = document.querySelector('.abo-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
