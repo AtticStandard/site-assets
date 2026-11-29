@@ -6,11 +6,11 @@
 (function(){
 var AS = window.AS || {}, H = AS.home;
 var DRV = [
-{ k:'spread', name:'Vendor spread' },
+{ k:'turnover', name:'Model turnover' },
 { k:'reprice', name:'Vendor repricing' },
+{ k:'spread', name:'Vendor spread' },
 { k:'drift', name:'Price drift' },
-{ k:'components', name:'Component shifts' },
-{ k:'turnover', name:'Model turnover' }];
+{ k:'components', name:'Component shifts' }];
 /* Option B (November 17, 2026): each tab carries its driver's headline figure and, in brackets,
    what it is made of; the chart's legend names the marks only; what the chart measures is the
    last line of the footnote, after the standard source line, as "Label: note." */
@@ -19,7 +19,79 @@ var FN = { spread:'Unit: price per 1,000 tokens.', reprice:'Scale: size of each 
 var FIG = {}, SRC = '';
 var NAMES = { FLG:'Flagship', CMP:'Compact', COR:'Core', TXT:'Text', DEV:'Model developers', EMB:'Embeddings', MML:'Multimodal', CLD:'Cloud marketplaces', PLT:'Inference platforms', NCL:'Neoclouds' };
 var LEGS = { input:'input', output:'output', cached:'cached input' };
-var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, sel = 0;
+var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, FUSE = {}, sel = 0;
+
+
+/* ═══ THE MARKET FIELD (November 29, 2026) ═══
+   One picture for all five drivers: every SKU on sale as a point, grouped into one block per vendor
+   (sized by its SKUs), and each tab lights its own footprint: listings added and withdrawn, lasting
+   price changes, the vendors selling the most widely sold text model, the SKUs in the index that moved
+   most, and the text SKUs with a cached input price. Counts per vendor come from the same 13 weeks and
+   rules as the figures. Vendors are never named. Snapshot of the November 23, 2026 publication; it
+   moves to a published payload with the next publication. */
+var FV = [['fal_ai',976],['alibaba_cloud_model_studio',703],['venice',631],['microsoft',479],['replicate',478],['gmi_cloud',440],['deepinfra',381],['google',337],['featherless',329],['amazon_bedrock',303],['openai',275],['siliconflow',272],['novita_ai',209],['runway',180],['tencent_cn',168],['zhipu_ai',148],['perplexity_ai',135],['cloudflare',130],['together_ai',129],['writer_ai',128],['bytedance',121],['parasail',121],['minimax',90],['nebius_token_factory',70],['baidu_qianfan',61],['baseten',58],['xai',57],['anthropic',48],['ionos',44],['stepfun',43],['fireworks_ai',42],['ovhcloud',39],['moonshot_ai',36],['crusoe',36],['mistral_ai',35],['voyageai',34],['scaleway',31],['recraft',30],['sakura_ai_engine',27],['ibm_watsonx',27],['oracle_oci',26],['stability_ai',25],['near_ai',25],['regolo',24],['relace',24],['morph',22],['black_forest_labs',22],['elevenlabs',20],['prime_intellect',19],['groq',19],['reka_ai',19],['yandex',17],['stackit',16],['naver_clova',16],['inception',16],['twelve_labs',15],['sarvam',15],['infercom',13],['deepseek',12],['upstage',12],['friendliai',11],['speechmatics',10],['sambanova',10],['cohere',9],['deepgram',8],['assemblyai',6],['preferred_networks',4],['ai21_labs',4],['cerebras',4],['luma_ai',3]];
+var FL = {
+  turnover:{ alibaba_cloud_model_studio:[32,87], amazon_bedrock:[13,3], anthropic:[6,1], baseten:[13,6], black_forest_labs:[6,0], bytedance:[6,7], cerebras:[1,1], cloudflare:[5,0], crusoe:[7,11], deepinfra:[102,13], deepseek:[1,2], fal_ai:[42,218], featherless:[15,14], fireworks_ai:[10,13], friendliai:[2,4], gmi_cloud:[52,32], google:[49,21], groq:[1,1], ionos:[2,3], microsoft:[28,2], minimax:[6,7], mistral_ai:[4,6], moonshot_ai:[2,7], morph:[5,9], nebius_token_factory:[12,18], novita_ai:[40,79], openai:[31,17], parasail:[5,0], perplexity_ai:[30,44], prime_intellect:[3,13], recraft:[4,2], reka_ai:[11,7], relace:[8,3], replicate:[39,57], runway:[133,23], sambanova:[2,5], siliconflow:[8,4], stepfun:[1,0], together_ai:[30,41], twelve_labs:[1,0], venice:[108,17], writer_ai:[43,0], xai:[18,1], yandex:[0,4], zhipu_ai:[2,8] },
+  reprice:{ alibaba_cloud_model_studio:[0,1], amazon_bedrock:[6,7], anthropic:[0,1], baseten:[0,2], black_forest_labs:[0,1], crusoe:[1,0], deepinfra:[5,3], elevenlabs:[0,1], fal_ai:[1,1], featherless:[1,0], gmi_cloud:[3,2], google:[0,1], luma_ai:[2,0], microsoft:[0,1], minimax:[0,2], mistral_ai:[0,1], morph:[5,7], novita_ai:[0,3], openai:[1,0], perplexity_ai:[2,1], prime_intellect:[0,3], regolo:[4,5], relace:[0,2], replicate:[4,1], runway:[4,3], siliconflow:[3,1], tencent_cn:[0,1], together_ai:[5,6], venice:[3,35] },
+  spread:{ relace:[1,0], sambanova:[0,1], deepinfra:[0,0], cloudflare:[0,0], crusoe:[0,0], featherless:[0,0], fireworks_ai:[0,0], friendliai:[0,0], gmi_cloud:[0,0], mistral_ai:[0,0], alibaba_cloud_model_studio:[0,0], baseten:[0,0], perplexity_ai:[0,0], siliconflow:[0,0], together_ai:[0,0], zhipu_ai:[0,0], nebius_token_factory:[0,0], novita_ai:[0,0], parasail:[0,0], amazon_bedrock:[0,0], venice:[0,0], morph:[0,0] },
+  drift:{ deepinfra:6, google:5, gmi_cloud:5, featherless:4, venice:4, amazon_bedrock:4, writer_ai:3, novita_ai:3, microsoft:2, perplexity_ai:2, replicate:2, cloudflare:2, siliconflow:1, together_ai:1, cohere:1, anthropic:1, bytedance:1, crusoe:1, fireworks_ai:1, mistral_ai:1, nebius_token_factory:1, openai:1, oracle_oci:1, parasail:1, prime_intellect:1, reka_ai:1, alibaba_cloud_model_studio:1, ai21_labs:1 },
+  components:{ venice:23, novita_ai:21, deepinfra:20, gmi_cloud:15, parasail:15, siliconflow:14, nebius_token_factory:12, zhipu_ai:11, google:9, together_ai:6, baseten:6, microsoft:5, cloudflare:4, relace:4, fireworks_ai:4, crusoe:4, inception:3, bytedance:3, perplexity_ai:3, openai:3, friendliai:2, amazon_bedrock:2, mistral_ai:2, stepfun:2, upstage:2, sambanova:1, yandex:1, morph:1 } };
+var FDRIFT = 'AIPI CMP GLB|output';
+var COL = { base:'#343941', a:'#FFFFFF', b:'#8B93A0', up:'#35D07F', dn:'#E5484D' };
+var FLG = {
+  turnover:[{ k:'dot', c:COL.a, n:'Listing added' }, { k:'dot', c:COL.b, n:'Listing withdrawn' }],
+  reprice:[{ k:'dot', c:COL.dn, n:'Price cut' }, { k:'dot', c:COL.up, n:'Price rise' }],
+  spread:[{ k:'dot', c:COL.up, n:'Lowest price' }, { k:'dot', c:COL.dn, n:'Highest price' }, { k:'dot', c:COL.a, n:'Other vendors selling the model' }],
+  drift:[{ k:'dot', c:COL.a, n:'SKUs in the compact output index' }],
+  components:[{ k:'dot', c:COL.a, n:'Text SKUs with a cached input price' }] };
+var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the figure above.';
+var FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; });
+function sq(items, x, y, w, h){
+  var out = [], it = items.slice();
+  while(it.length){
+    var sh = Math.min(w, h), row = [], best = null, i;
+    for(i = 0; i < it.length; i++){
+      var tr = row.concat([it[i]]), a = 0; tr.forEach(function(t){ a += t[1]; });
+      var sd = a / sh, worst = 0; tr.forEach(function(t){ worst = Math.max(worst, sd * sd / t[1], t[1] / (sd * sd)); });
+      if(best !== null && worst > best) break; row = tr; best = worst;
+    }
+    var ar = 0; row.forEach(function(t){ ar += t[1]; }); var side = ar / sh, off = 0;
+    row.forEach(function(t){ var l = t[1] / side; out.push(w >= h ? [t[0], x, y + off, side, l] : [t[0], x + off, y, l, side]); off += l; });
+    if(w >= h){ x += side; w -= side; } else { y += side; h -= side; }
+    it = it.slice(row.length);
+  }
+  return out;
+}
+function rnd(seed){ return function(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
+var FC = {};
+function field(k){
+  var el = document.getElementById('hpDsChart'), W = Math.max(300, Math.round(el && el.clientWidth || 1200)), H = Math.round(Math.max(230, Math.min(440, W * 0.3)));
+  var key = k + W; if(FC[key]) return FC[key];
+  var cells = sq(FV.map(function(v){ return [v[0], v[1] * W * H / FTOT]; }), 0, 0, W, H), n = {}, L = FL[k], groups = { base:[], a:[], b:[], up:[], dn:[] };
+  FV.forEach(function(v){ n[v[0]] = v[1]; });
+  cells.forEach(function(c, ci){
+    var id = c[0], m = n[id], g = W < 600 ? 1.5 : 3, x = c[1] + g, y = c[2] + g, w = Math.max(1, c[3] - 2 * g), h = Math.max(1, c[4] - 2 * g);
+    var cols = Math.max(1, Math.round(w / Math.sqrt(w * h / m))), rows = Math.ceil(m / cols), dx = w / cols, dy = h / rows, r = Math.min(2, 0.36 * Math.min(dx, dy));
+    var lit = {}, l = L[id], order = [], i, R = rnd(ci * 7919 + k.length * 104729 + 1);
+    for(i = 0; i < m; i++) order.push(i);
+    for(i = m - 1; i > 0; i--){ var j = Math.floor(R() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+    var put = function(cnt, cls){ for(var q = 0; q < cnt && order.length; q++) lit[order.pop()] = cls; };
+    if(l != null){
+      if(k === 'turnover'){ put(l[0], 'a'); put(l[1], 'b'); }
+      else if(k === 'reprice'){ put(l[0], 'up'); put(l[1], 'dn'); }
+      else if(k === 'spread'){ put(1, l[0] ? 'up' : l[1] ? 'dn' : 'a'); }
+      else put(l, 'a');
+    }
+    for(i = 0; i < m; i++){
+      var cls = lit[i] || 'base', cx = (x + (i % cols + .5) * dx).toFixed(1), cy = (y + (Math.floor(i / cols) + .5) * dy).toFixed(1);
+      groups[cls].push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (cls === 'base' ? r : Math.min(r * 1.3, r + 0.8)).toFixed(2) + '"></circle>');
+    }
+  });
+  var lab = { turnover:'listings added and withdrawn', reprice:'lasting price changes', spread:'the vendors selling the most widely sold text model', drift:'the SKUs in the index that moved most', components:'the text SKUs with a cached input price' }[k];
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
+    + ['base', 'b', 'a', 'up', 'dn'].map(function(c){ return '<g fill="' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
+  FC = {}; FC[key] = out; return out;
+}
 
 function C(){ return AS.chart; }
 function T(x, y, s, cls, anchor, size, w){ return C().text(x, y, s, { cls:cls || 'as-f-l4', anchor:anchor, size:size || 11, weight:w }); }
@@ -198,7 +270,7 @@ nm.style.color = on ? 'var(--l1)' : '';
 f.style.animation = 'none'; f.style.width = on && !auto ? '100%' : '0';
 });
 var k = DRV[i].k;
-var tx = document.getElementById('hpDsText'); if(tx) tx.hidden = true;
+var tx = document.getElementById('hpDsText'); if(tx){ tx.hidden = !(FUSE[k] && TXT[k]); if(!tx.hidden) tx.innerHTML = TXT[k]; }
 note(k);
 var el = document.getElementById('hpDsChart');
 /* Charts are redrawn at the panel's real width when the shared frame can do it. */
@@ -219,7 +291,7 @@ b.setAttribute('aria-label', DRV[n].name + ': ' + f.v + ' ' + f.d);
 function note(k){
 var n = document.querySelector('#hpDrivers .as-note'); if(!n || !AS.footnote) return;
 n.removeAttribute('data-fn');
-AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FN[k] ? ' ' + FN[k] : ''); }).catch(function(){});
+AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
 }
 
 function start(){
@@ -232,6 +304,13 @@ AX = AS.chart.axis(WEEKS[0], WEEKS[WEEKS.length - 1]);
 [['spread', spread], ['reprice', reprice], ['drift', drift], ['components', components], ['turnover', turnover]].forEach(function(f){
 try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driver chart ' + f[0] + ':', e); }
 });
+/* The field takes over every tab it has data for; drift only while its white line is the index the
+   field lights (November 29, 2026). */
+var hl = (FIG.drift && /compact output/.test(FIG.drift.d)) ? FDRIFT : null;
+DRV.forEach(function(dv){ var k = dv.k; if(!FL[k] || (k === 'drift' && !hl)) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = FLG[k]; FUSE[k] = true; });
+var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
+  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}';
+  document.head.appendChild(st); }
 figs(); show(sel);
 if(auto) requestAnimationFrame(loop);
 }).catch(function(){});
