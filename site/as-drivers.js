@@ -41,10 +41,10 @@ var COL = { base:'#343941', ta:'#7FB2FF', tb:'#3A63B8', ru:'#35D07F', rd:'#E5484
    amber to orange, drift violets, component shifts teal. */
 var FMAP = { turnover:['ta', 'tb'], reprice:['ru', 'rd'], spread:['sa', 'sb'], drift:['da', 'db'], components:['ca'] };
 var FLG = {
-  turnover:[{ k:'dot', c:COL.ta, n:'Listing added' }, { k:'dot', c:COL.tb, n:'Listing withdrawn' }],
-  reprice:[{ k:'dot', c:COL.ru, n:'Last change a rise' }, { k:'dot', c:COL.rd, n:'Last change a cut' }],
-  spread:[{ k:'dot', c:COL.sa, n:'2 to 3 times the cheapest vendor' }, { k:'dot', c:COL.sb, n:'3 times or more' }],
-  drift:[{ k:'dot', c:COL.da, n:'Text models launched since May' }, { k:'dot', c:COL.db, n:'Text models sold in May' }],
+  turnover:[{ k:'dot', c:COL.ta, n:'Model addition' }, { k:'dot', c:COL.tb, n:'Model delist' }],
+  reprice:[{ k:'dot', c:COL.ru, n:'Price increase' }, { k:'dot', c:COL.rd, n:'Price reduction' }],
+  spread:[{ k:'dot', c:COL.sa, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.sb, n:'Price more than 3\u00d7 the cheapest vendor' }],
+  drift:[{ k:'dot', c:COL.da, n:'Text models launched after May' }, { k:'dot', c:COL.db, n:'Text models already on sale in May' }],
   components:[{ k:'dot', c:COL.ca, n:'Text SKUs with a cached input price' }] };
 /* Twelve months and the whole token market for three of the forces (November 29, 2026): every lasting
    list price change since tracking began; every listing of a model sold by three or more vendors; the
