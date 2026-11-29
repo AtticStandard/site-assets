@@ -12,7 +12,7 @@ var src = (document.currentScript && document.currentScript.src) || '';
 var IMG = src.replace(/\/site\/[^\/]*$/, '/site/img/terminal/');
 var PTS = [
   { n:'Contract tracking and settlement', c:1, d:'Once a contract is priced on the Clause, the Terminal shows each bill against its index and the price you signed.',
-    img:'contracts-settlement.jpg', t:'Terminal · Contracts · Simulated contract', alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and each bill under the Clause against the fixed price' },
+    img:'contracts-settlement.jpg', t:'Terminal · Contracts', alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and each bill under the Clause against the fixed price' },
   { n:'Pricing history', d:'How the market price of each model in your contract has moved, with your own rate drawn against it.',
     img:'models-history.jpg', t:'Terminal · Models · Price history', alt:'The Terminal price history for one model: the market price by week, the range across vendors and the subscriber’s own price as a dashed line' },
   { n:'Vendor comparison', d:'Every vendor selling the same model, ranked by price, with your rate among them, so you know where your contract sits before you sign or renew.',
