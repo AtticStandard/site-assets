@@ -50,9 +50,9 @@ var FLG = {
    list price change since tracking began; every listing of a model sold by three or more vendors; the
    median text output price against the index of models already on sale in May. */
 var FFIG = {
-  reprice:{ v:'242', d:'(price changes in a year; a typical rise +43%)' },
-  spread:{ v:'1 in 5', d:'(listings at double the cheapest price for the same model)' },
-  drift:{ v:'\u221214.5%', d:'(market price since May; \u22120.8% for May models)' } };
+  reprice:{ v:'242', d:'(in a year; typical rise +43%)' },
+  spread:{ v:'1 in 5', d:'(at double the cheapest price)' },
+  drift:{ v:'\u221214.5%', d:'(market price since May)' } };
 var FTXT = {
   reprice:'Vendors made <strong>242</strong> lasting changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
@@ -321,10 +321,10 @@ try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driv
 DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = FLG[k]; FUSE[k] = true;
   if(FFIG[k]) FIG[k] = FFIG[k]; if(FTXT[k]) TXT[k] = FTXT[k]; });
 /* Short brackets (November 29, 2026). */
-if(FIG.turnover) FIG.turnover.d = '(models added or pulled in 13 weeks)';
-if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(how much faster cached input fell than input)';
+if(FIG.turnover) FIG.turnover.d = '(added or pulled in 13 weeks)';
+if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input falling faster)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
-  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}';
+  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
   document.head.appendChild(st); }
 figs(); show(sel);
 if(auto) requestAnimationFrame(loop);
