@@ -32,8 +32,8 @@
 
   var CSS = '@media (min-width:1200px){body #hpClause .as-k5{grid-template-rows:repeat(4,auto)!important}body #hpClause .as-k5-c{grid-row:span 4!important}}'
     + 'body #hpClause .as-cq{margin:var(--s6,40px) 0 0}'
-    + 'body #hpClause .as-cq-g{margin:0;padding-left:22px;font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:var(--l5);opacity:.55;filter:blur(.4px)}'
-    + 'body #hpClause .as-cq-s{position:relative;margin:10px 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:clamp(21px,1.95vw,27px);line-height:1.55;color:var(--l1);max-width:1120px}'
+    + 'body #hpClause .as-cq-g{margin:0;padding-left:22px;font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:var(--l5);opacity:.55;filter:blur(.4px);max-width:1180px}'
+    + 'body #hpClause .as-cq-s{position:relative;margin:10px 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:clamp(19px,1.95vw,27px);line-height:1.55;color:var(--l1);max-width:1120px}'
     + 'body #hpClause .as-cq-s em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
     + 'body #hpClause .as-ca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:var(--s6,40px) 0 0}'
     + 'body #hpClause .as-ca>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:1px solid var(--border)}'
