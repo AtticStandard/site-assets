@@ -150,6 +150,10 @@ function section(){
   /* The IOSCO section shares its embed with coverage, research and the close, so only the section
      itself moves, in a wrapper of its own, between the indexes and the Terminal (November 29, 2026). */
   if(ios && after){ var iw = document.createElement('div'); iw.className = after.className || 'w-embed'; iw.style.cssText = after.style.cssText; after.parentNode.insertBefore(iw, after.nextSibling); iw.appendChild(ios); }
+  /* Coverage follows the indexes, before IOSCO: what goes into each index, then why it can be trusted
+     (November 29, 2026). It also shares an embed, so the section moves on its own. */
+  var cov = document.getElementById('hpCov');
+  if(cov && after){ var cw = document.createElement('div'); cw.className = after.className || 'w-embed'; cw.style.cssText = after.style.cssText; after.parentNode.insertBefore(cw, after.nextSibling); cw.appendChild(cov); }
 }
 
 /* The steps: six seconds a point, the bar beside it filling as its time runs, as the drivers do. */
