@@ -143,6 +143,76 @@
      own voice, and the comparison says what substitution does: the price is carried across. */
   var SENT = 'For each billing period, the agreed unit price shall rise or fall with the <em>Attic Standard index</em>, <br class="cla-cq-br">measured from its level at signing.';
   function txt(root, from, to){ if(!root) return; var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())){ if(n.nodeValue.indexOf(from) > -1) n.nodeValue = n.nodeValue.split(from).join(to); } }
+
+  /* How it works, layout B (November 30, 2026): four steps in two phases. Before you sign, the setup
+     stacked on the left (map what you buy, choose the index, set the starting price, the two ways to
+     set it inside step 3); over the term, the settlement in a raised panel on the right, with the worked
+     example as its figure. The terms already written close the section in one line with the one link,
+     to the model clause. Gold marks only the settlement, as the contract price on the homepage. Stacks
+     to one column at 991px and narrower. */
+  var HOW_CSS = 'body #cla-h .cla-flow,body #cla-h .cla-fx,body #cla-h .cla-forms{display:none!important}'
+    + 'body .cla-hw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s7,48px);align-items:start}'
+    + 'body .cla-hw-lb{display:block;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--l5)}'
+    + 'body .cla-hw-lb.g{color:var(--gold)}'
+    + 'body .cla-hw-vt{position:relative;display:flex;flex-direction:column;gap:28px;margin-top:var(--s4,16px)}'
+    + 'body .cla-hw-vt:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;border-left:1px solid var(--border)}'
+    + 'body .cla-hw-s{position:relative;padding-left:40px}'
+    + 'body .cla-hw-n{position:absolute;left:0;top:0;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:1px solid var(--l4);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--l2)}'
+    + 'body .cla-hw-s>b{display:block;font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l1)}'
+    + 'body .cla-hw-s>p{margin:6px 0 0;font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3)}'
+    + 'body .cla-hw-fm{display:flex;flex-direction:column;gap:12px;margin-top:12px}'
+    + 'body .cla-hw-fm>div{padding-left:12px;border-left:1px solid var(--border)}'
+    + 'body .cla-hw-fm i{display:block;font-style:normal;font-size:var(--fs-ui,13px);font-weight:600;color:var(--l2)}'
+    + 'body .cla-hw-fm span{display:block;margin-top:2px;font-size:var(--fs-ui,13px);line-height:1.5;color:var(--l3)}'
+    + 'body .cla-hw-fm em{display:block;margin-top:4px;font-style:normal;font-size:12px;color:var(--l4)}'
+    + 'body .cla-hw-fm em a{color:var(--accent);text-decoration:none}'
+    + 'body .cla-hw-card{margin-top:var(--s4,16px);padding:var(--s5,24px);border:1px solid var(--border);border-radius:8px;background:var(--surface-raised)}'
+    + 'body .cla-hw-card .cla-hw-n{border-color:var(--gold);color:var(--gold)}'
+    + 'body .cla-hw-exw{margin-top:var(--s5,24px);padding-top:20px;border-top:1px solid var(--border-soft)}'
+    + 'body .cla-hw-exw .cla-hw-lb{margin-bottom:12px}'
+    + 'body .cla-hw-ex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}'
+    + 'body .cla-hw-t{display:flex;flex-direction:column;gap:2px;text-align:center}'
+    + 'body .cla-hw-t b{font-size:22px;font-weight:600;line-height:1.1;color:var(--l1);font-variant-numeric:tabular-nums}'
+    + 'body .cla-hw-t.g b{color:var(--gold)}'
+    + 'body .cla-hw-t span{font-size:11px;line-height:1.3;color:var(--l4);max-width:120px}'
+    + 'body .cla-hw-op{font-size:18px;color:var(--l5)}'
+    + 'body .cla-hw-fr{display:flex;flex-direction:column;gap:6px}'
+    + 'body .cla-hw-fr .cla-hw-t:first-child{padding-bottom:6px;border-bottom:1px solid var(--l4)}'
+    + 'body .cla-hw-tm{display:flex;justify-content:space-between;align-items:baseline;gap:32px;margin-top:var(--s6,32px);padding-top:var(--s4,16px);border-top:1px solid var(--border)}'
+    + 'body .cla-hw-tm p{margin:0;font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3);max-width:720px}'
+    + 'body .cla-hw-tm a{font-size:var(--fs-ui,13px);color:var(--accent);white-space:nowrap;text-decoration:none}'
+    + '@media (max-width:991px){body .cla-hw{grid-template-columns:minmax(0,1fr);gap:var(--s6,32px)}}'
+    + '@media (max-width:767px){body .cla-hw-card{padding:18px}body .cla-hw-s{padding-left:36px}body .cla-hw-ex{gap:8px}body .cla-hw-t b{font-size:18px}body .cla-hw-t span{max-width:84px;font-size:10.5px}body .cla-hw-tm{display:block}body .cla-hw-tm a{display:inline-block;margin-top:8px}}';
+  function sim(names){ return names.map(function(n){ return '<a href="#cla-s" data-c="' + n + '">' + n + '</a>'; }).join(', '); }
+  function how(h){
+    if(!h || h.querySelector('.cla-hw')) return;
+    var st = document.createElement('style'); st.id = 'asClauseHowCss'; st.textContent = HOW_CSS; document.head.appendChild(st);
+    var lede = h.querySelector('.cla-lede'); if(lede) lede.textContent = 'Set up once before you sign. From then on your price moves with the index, down as well as up.';
+    function step(n, t, p, extra){ return '<div class="cla-hw-s"><span class="cla-hw-n">' + n + '</span><b>' + t + '</b><p>' + p + '</p>' + (extra || '') + '</div>'; }
+    var forms = '<div class="cla-hw-fm">'
+      + '<div><i>Spot price plus a differential</i><span>The index spot price plus or minus an agreed amount per unit.</span><em>Simulated: ' + sim(['Product team']) + '</em></div>'
+      + '<div><i>List price less a discount</i><span>The vendor’s list price less your discount, kept as a percentage as the index moves.</span><em>Simulated: ' + sim(['Enterprise', 'Software company']) + '</em></div></div>';
+    var ex = '<div class="cla-hw-ex"><div class="cla-hw-t g"><b>$0.94</b><span>Your price this period</span></div><span class="cla-hw-op" aria-hidden="true">=</span>'
+      + '<div class="cla-hw-t"><b>$1.00</b><span>Your price at signing</span></div><span class="cla-hw-op" aria-hidden="true">×</span>'
+      + '<div class="cla-hw-fr"><div class="cla-hw-t"><b>94.0</b><span>Index level this period</span></div><div class="cla-hw-t"><b>100.0</b><span>Index level at signing</span></div></div></div>';
+    var w = document.createElement('div'); w.className = 'cla-hw-w';
+    w.innerHTML = '<div class="cla-hw">'
+      + '<div><span class="cla-hw-lb">Before you sign</span><div class="cla-hw-vt">'
+      +   step(1, 'Map what you buy', 'Name the vendor and the models in your contract. We match them to that vendor’s published prices in our coverage.')
+      +   step(2, 'Choose the index', 'A published, blended or custom index, built around those models.')
+      +   step(3, 'Set the starting price', 'Two ways, agreed at signing:', forms)
+      + '</div></div>'
+      + '<div><span class="cla-hw-lb g">Over the term</span><div class="cla-hw-card">'
+      +   step(4, 'Settle each billing period', 'The price moves with the average index level over the period, and both sides follow each settlement in the Terminal.')
+      +   '<div class="cla-hw-exw"><span class="cla-hw-lb">Example</span>' + ex + '</div>'
+      + '</div></div></div>'
+      + '<div class="cla-hw-tm"><p>Fallback, methodology changes and model substitution are already written into the Clause, so nothing is reopened during the term.</p><a href="#cla-m">Read the model clause ↓</a></div>';
+    var q = h.querySelector('.cla-cq'), at = q || lede;
+    at.parentNode.insertBefore(w, at.nextSibling);
+    /* A simulated contract named in step 3 opens that contract in the selector below. */
+    w.addEventListener('click', function(e){ var a = e.target.closest('a[data-c]'); if(!a) return; var name = a.getAttribute('data-c');
+      [].slice.call(document.querySelectorAll('#clTabs .cla-vt-b')).some(function(b){ if(b.textContent.trim().indexOf(name) === 0){ b.click(); return true; } }); });
+  }
   function words(){
     var x = $('cla-x'); if(x) x.remove();
     [].slice.call(document.querySelectorAll('a[href="#cla-x"]')).forEach(function(a){ a.remove(); });
@@ -163,16 +233,7 @@
     var ci = $('cla-i');
     txt(ci, 'Single index', 'Published index'); txt(ci, 'For spend in one segment', 'For buying in one segment'); txt(ci, 'For spend across segments', 'For buying across segments');
     txt($('cla-p'), 'Tailored index', 'Custom index');
-    /* How it works (November 30, 2026): settlement named by the billing period, as in the sentence above,
-       not by the month; the worked example labelled as an example; the two forms labelled as a choice. */
-    txt(h, 'Settle each month', 'Settle each billing period');
-    if(h) [].slice.call(h.querySelectorAll('.cla-st')).forEach(function(st){ var b = st.querySelector('b'), p = st.querySelector('p');
-      if(b && p && /billing period/.test(b.textContent)) p.textContent = 'The price moves with the average index level over the period.'; });
-    txt(h, 'Your price this month', 'Your price this period'); txt(h, 'Index level this month', 'Index level this period');
-    function lab(before, text, top, bot){ if(!before || before.previousElementSibling && before.previousElementSibling.classList.contains('cla-lbx')) return;
-      var l = document.createElement('p'); l.className = 'cla-lbl cla-lbx'; l.textContent = text; l.style.cssText = 'margin:' + top + 'px 0 -' + bot + 'px';
-      before.parentNode.insertBefore(l, before); }
-    if(h){ lab(h.querySelector('.cla-fx'), 'Example', 16, 20); lab(h.querySelector('.cla-forms'), 'Two ways to set the price at signing', 16, 4); }
+    how(h);
   }
 
   /* ---------- page behaviour ---------- */
