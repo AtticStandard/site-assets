@@ -34,7 +34,7 @@
     + 'body #hpClause .as-cq-s em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
     + 'body #hpClause .as-ca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:var(--s6,40px) 0 0}'
     + 'body #hpClause .as-ca>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:1px solid var(--border)}'
-    + 'body #hpClause .as-ca b{display:flex;align-items:center;gap:8px}body #hpClause .as-ca .as-gl{flex:none;color:var(--l3)}'
+    + 'body #hpClause .as-ca b{display:flex;align-items:flex-start;gap:8px}body #hpClause .as-ca .as-gl{flex:none;margin-top:calc((1.35em - 16px) / 2);color:var(--l3)}'
     + 'body #hpClause .as-ca b{font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l1)}'
     + 'body #hpClause .as-ca span{font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3)}'
     + 'body #hpClause .as-k5w{margin-top:var(--s7,56px)}'
