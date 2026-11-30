@@ -34,7 +34,7 @@
     window.addEventListener('scroll', req, { passive:true }); window.addEventListener('resize', req); upd();
   }
   if(document.readyState === 'complete') rails(); else window.addEventListener('load', rails);
-  /* In-page links (contents lists, chips, "Read the model clause") land each section with the same 48px
+  /* In-page links (contents lists, chips, "Read the model clause") land each section's title with the same 48px
      under the header that the page opens with, not against its edge (November 30, 2026). The header is
      measured as it will be once scrolled (the band alone), plus any sticky chips bar shown on phones. */
   document.addEventListener('click', function(e){
@@ -44,7 +44,8 @@
     var band = document.querySelector('#atomHeader .as-band'), hh = band && band.offsetHeight ? band.offsetHeight : 44;
     [].forEach.call(document.querySelectorAll('[class*="chips"]'), function(c){ if(c.offsetHeight && getComputedStyle(c).position === 'sticky') hh += c.offsetHeight; });
     e.preventDefault(); e.stopPropagation();
-    window.scrollTo({ top:Math.max(0, t.getBoundingClientRect().top + window.scrollY - hh - 48), behavior:'smooth' });
+    var h = t.querySelector('h1, h2, h3') || t;
+    window.scrollTo({ top:Math.max(0, h.getBoundingClientRect().top + window.scrollY - hh - 48), behavior:'smooth' });
     if(history.replaceState) history.replaceState(null, '', '#' + id);
   }, true);
 
