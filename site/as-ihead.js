@@ -17,6 +17,24 @@
   var BASE = 'https://cdn.jsdelivr.net/gh/AtticStandard/site-assets@a1892b38c0f56b361ca199cf6a13412c82df7797/site/ihead/';
   var MAP = { '/indexes':'indexes', '/coverage':'coverage', '/clause':'clause', '/terminal':'terminal', '/primer':'primer',
     '/methodology':'methodology', '/about':'about', '/contact':'contact', '/privacy-policy':'legal', '/terms-and-conditions':'legal' };
+  /* Sticky side rails (the contents list on inner pages) keep the space they open with under the header
+     as the page scrolls, instead of rising to the header's edge (November 30, 2026). The gap is the one
+     the rail has at the top of the page; the header's height is read live, since it shortens on scroll. */
+  function rails(){
+    var hdr = document.getElementById('atomHeader'); if(!hdr) return;
+    var els = [].filter.call(document.querySelectorAll('[class*="toc"]'), function(e){ return getComputedStyle(e).position === 'sticky'; });
+    if(!els.length) return;
+    var GAP = 48;
+    els.forEach(function(e){ var f = e.firstElementChild || e; e._in = f.getBoundingClientRect().top - e.getBoundingClientRect().top;
+      if(window.scrollY < 2){ var g = f.getBoundingClientRect().top - hdr.getBoundingClientRect().bottom; if(g > 16 && g < 120) GAP = Math.round(g); } });
+    var busy = false;
+    function upd(){ busy = false; var hb = Math.max(0, hdr.getBoundingClientRect().bottom);
+      els.forEach(function(e){ e.style.top = Math.round(hb + GAP - e._in) + 'px'; }); }
+    function req(){ if(!busy){ busy = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', req, { passive:true }); window.addEventListener('resize', req); upd();
+  }
+  if(document.readyState === 'complete') rails(); else window.addEventListener('load', rails);
+
   var key = MAP[location.pathname.replace(/\/+$/, '')];
   if(!key) return;
 

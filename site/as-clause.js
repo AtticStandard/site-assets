@@ -237,6 +237,19 @@
     /* Section order (November 30, 2026): how it works, then the proof (simulated contracts), why it beats
        today's terms, what each side gets, then the reference sections next to the wording they explain
        (choosing the index, newer models), the model clause and pricing. Contents and chips follow. */
+    /* Simulated contracts (November 30, 2026): the contract first (buyer, commitment, index), then its chart,
+       then the result under it. The five-row summary table goes: it read the same whatever contract was
+       picked; the tabs already lead to each contract. */
+    var sim = $('cla-s') && $('cla-s').querySelector('.cla-sim');
+    if(sim && !sim._ord){ sim._ord = true;
+      var kt = $('clKt'), top = sim.querySelector('.cla-simtop'), lg = $('clLgd'), chartEl = $('clChart'), tbl = $('clTbl'), src = $('clSrcS');
+      if(kt) sim.insertBefore(kt, sim.firstChild);
+      if(top && chartEl) chartEl.parentNode.insertBefore(top, chartEl.nextSibling);
+      if(tbl) tbl.style.display = 'none';
+      var css = document.createElement('style'); css.id = 'asClauseSimCss';
+      css.textContent = 'body #cla-s .cla-sim>#clKt{margin:0 0 var(--s6,32px)}body #cla-s .cla-simtop{display:block;margin:var(--s5,24px) 0 0}body #cla-s #clSrcS{margin-top:var(--s4,16px)}';
+      document.head.appendChild(css);
+    }
     var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-i', 'cla-n', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
     if(main) ORD.forEach(function(id){ var el = $(id); if(el && el.parentNode === main) main.appendChild(el); });
     [].slice.call(document.querySelectorAll('.cla-toc, .cla-chips')).forEach(function(nav){
