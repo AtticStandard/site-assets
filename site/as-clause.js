@@ -136,8 +136,38 @@
     if(want && location.hash === '#cla-s'){ var s = $('cla-s'); if(s) setTimeout(function(){ var h = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 102; window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY - h - 16); }, 60); }
   }
 
+  /* ---------- wording in line with the homepage (November 30, 2026) ----------
+     The exposure leaves this page: the homepage shows the five drivers on the published figures, so
+     this page opens on how the Clause works, with the Clause in one sentence as on the homepage. The
+     index is published, blended or custom (as the homepage indexes section says), no "spend" in our
+     own voice, and the comparison says what substitution does: the price is carried across. */
+  var SENT = 'For each billing period, the agreed unit price shall rise or fall with the <em>Attic Standard index</em>, <br class="cla-cq-br">measured from its level at signing.';
+  function txt(root, from, to){ if(!root) return; var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())){ if(n.nodeValue.indexOf(from) > -1) n.nodeValue = n.nodeValue.split(from).join(to); } }
+  function words(){
+    var x = $('cla-x'); if(x) x.remove();
+    [].slice.call(document.querySelectorAll('a[href="#cla-x"]')).forEach(function(a){ a.remove(); });
+    [].slice.call(document.querySelectorAll('.cla-toc a b')).forEach(function(b, i){ b.textContent = String(i + 1); });
+    if(!document.getElementById('asClauseCss')){
+      var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap'; document.head.appendChild(f);
+      var st = document.createElement('style'); st.id = 'asClauseCss';
+      st.textContent = 'body .cla-cq{margin:var(--s5,32px) 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:calc((var(--fs-title,24px) + var(--fs-lead,16px)) / 2);line-height:1.6;color:var(--l1);max-width:960px}'
+        + 'body .cla-cq em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
+        + '@media (max-width:767px){body .cla-cq{padding-left:14px}body .cla-cq-br{display:none}}';
+      document.head.appendChild(st);
+    }
+    var h = $('cla-h'), lede = h && h.querySelector('.cla-lede');
+    if(lede && !h.querySelector('.cla-cq')){ var q = document.createElement('blockquote'); q.className = 'cla-cq'; q.innerHTML = SENT; lede.parentNode.insertBefore(q, lede.nextSibling); }
+    txt(h, 'A single, blended or custom index', 'A published, blended or custom index');
+    txt($('cla-c'), 'Committed spend', 'Commitment discount');
+    txt($('cla-c'), 'Move volume, keep the price', 'Move volume, price carried across');
+    var ci = $('cla-i');
+    txt(ci, 'Single index', 'Published index'); txt(ci, 'For spend in one segment', 'For buying in one segment'); txt(ci, 'For spend across segments', 'For buying across segments');
+    txt($('cla-p'), 'Tailored index', 'Custom index');
+  }
+
   /* ---------- page behaviour ---------- */
   function init(){
+    words();
     var tabs = $('clTabs');
     if(tabs){
       tabs.addEventListener('click', function(e){ var b = e.target.closest('.cla-vt-b'); if(b && b.hasAttribute('data-i')) show(+b.getAttribute('data-i')); });
