@@ -522,3 +522,6 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
   #tml-o .tml-vi{flex:none}
   #tml-o .tml-vs{order:-1}
 }
+
+/* November 30, 2026: the note under the subscription table runs the full width, so its sentence and link sit on one line. */
+#tml-s .tml-nt{max-width:none}
