@@ -34,7 +34,7 @@
     + 'body #hpClause .as-cq-s em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
     + 'body #hpClause .as-ca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:var(--s6,40px) 0 0}'
     + 'body #hpClause .as-ca>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:1px solid var(--border)}'
-    + 'body #hpClause .as-ca .as-gl{display:block;flex:none;margin-bottom:2px;color:var(--l3)}'
+    + 'body #hpClause .as-ca b{display:flex;align-items:center;gap:8px}body #hpClause .as-ca .as-gl{flex:none;color:var(--l3)}'
     + 'body #hpClause .as-ca b{font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l1)}'
     + 'body #hpClause .as-ca span{font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3)}'
     + 'body #hpClause .as-k5w{margin-top:var(--s7,56px)}'
@@ -70,7 +70,7 @@
     var q = document.createElement('div'); q.className = 'as-cq';
     q.innerHTML = '<blockquote class="as-cq-s" style="margin:0">' + SENT + '</blockquote>';
     var a = document.createElement('div'); a.className = 'as-ca';
-    a.innerHTML = ANS.map(function(x, i){ return '<div>' + glyph(i, 18) + '<b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    a.innerHTML = ANS.map(function(x, i){ return '<div><b>' + glyph(i, 16) + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
     w.parentNode.insertBefore(q, w); w.parentNode.insertBefore(a, w);
     var lg = $('hpClLg');
     if(lg && !w.querySelector(':scope > .as-lbl')){ var l = document.createElement('span'); l.className = 'as-lbl'; l.textContent = 'Simulated contracts'; w.insertBefore(l, lg); }
