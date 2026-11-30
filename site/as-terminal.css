@@ -496,3 +496,27 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
   .tml-lv8 .tml-n{font-size:24px}
   .tml-lv8 .tml-t{font-size:13px}
 }
+
+/* November 30, 2026: the overview as a list of views beside one screen (drawn by as-terminal.js). The
+   list and the screen are top aligned; the selected view is marked by a white rule and full-strength
+   text, the others are muted. A view's points (if any) open under its line when it is selected. */
+#tml-o .tml-vw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start;margin-top:var(--s5)}
+#tml-o .tml-vl{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+#tml-o .tml-vi{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;padding:16px 0 16px 18px;border-bottom:1px solid var(--border-soft);cursor:pointer}
+#tml-o .tml-vi:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:var(--border)}
+#tml-o .tml-vi.tml-on:before{background:var(--l1)}
+#tml-o .tml-vi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tml-o .tml-vi b{display:block;font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l4)}
+#tml-o .tml-vi span{display:block;margin-top:4px;font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l5)}
+#tml-o .tml-vi:hover b,#tml-o .tml-vi.tml-on b{color:var(--l1)}
+#tml-o .tml-vi.tml-on span{color:var(--l3)}
+#tml-o .tml-vi ul{display:none;margin:10px 0 0;padding:0;list-style:none}
+#tml-o .tml-vi.tml-on ul{display:block}
+#tml-o .tml-vi li{padding:6px 0;border-top:1px solid var(--border-soft);font-size:var(--fs-ui,13px);color:var(--l3)}
+#tml-o .tml-fr{padding:10px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-raised)}
+#tml-o .tml-fr img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+#tml-o .tml-fr img[hidden]{display:none}
+@media (max-width:991px){
+  #tml-o .tml-vw{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  #tml-o .tml-vs{order:-1}
+}

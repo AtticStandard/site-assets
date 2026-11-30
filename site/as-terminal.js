@@ -62,8 +62,39 @@
     if(!window.fetch) return;
     fetch(STRIP, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:'{}' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.points) draw(d); }).catch(function(){});
   }
+  /* OVERVIEW (November 30, 2026): a list of the Terminal's views beside one screen, in the homepage order.
+     The selected view shows its screen; picking another swaps it. Each view can carry a short list of
+     what it shows (pts), drawn under its line when selected; empty until the Terminal enhancements land. */
+  var VIEWS = [
+    { n:'Contract tracking and settlement', d:'Once a contract is priced on the Clause, the Terminal shows each bill against its index and the price you signed.', img:'contracts-settlement.jpg', pts:[],
+      alt:'The Terminal view of a simulated $10 million contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill under the Clause against the fixed price at signing' },
+    { n:'Pricing history', d:'How the market price of each model in your contract has moved, with your own rate drawn against it.', img:'models-history.jpg', pts:[],
+      alt:'The Terminal price history for one model: the market price by week, the range across vendors and your own price as a dashed line' },
+    { n:'Vendor comparison', d:'Every vendor selling the same model, ranked by price, with your rate among them, so you know where your contract sits before you sign or renew.', img:'models-vendors.jpg', pts:[],
+      alt:'The Terminal week table for one model: every vendor, cheapest first, with your own price as a marked row among them' },
+    { n:'Market landscape', d:'How each part of the market is structured: how many vendors compete in it, how far their prices differ and how often they change them.', img:'indexes-behavior.jpg', pts:[],
+      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration, repricing and volatility' }];
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function views(){
+    var box = document.querySelector('#tml-o .tml-v3'); if(!box || !SRC) return;
+    var IMG = SRC.replace(/\/site\/[^\/]*$/, '/site/img/terminal/');
+    var lede = document.querySelector('#tml-o p');
+    if(lede && /One subscription opens the market/.test(lede.textContent)) lede.textContent = 'Follow each contract against its index, and the market behind every model you buy: every vendor’s price, the indexes those prices make and where your own price sits.';
+    box.className = 'tml-vw';
+    box.innerHTML = '<div class="tml-vl" role="tablist" aria-label="Terminal views">' + VIEWS.map(function(v, i){
+        return '<button type="button" role="tab" id="tmlT' + i + '" aria-controls="tmlP" aria-selected="' + (i ? 'false' : 'true') + '" class="tml-vi' + (i ? '' : ' tml-on') + '"><b>' + esc(v.n) + '</b><span>' + esc(v.d) + '</span>'
+          + (v.pts.length ? '<ul>' + v.pts.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</button>'; }).join('') + '</div>'
+      + '<div class="tml-vs" id="tmlP" role="tabpanel" aria-labelledby="tmlT0"><div class="tml-fr">' + VIEWS.map(function(v, i){
+        return '<img src="' + IMG + v.img + '" alt="' + esc(v.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"' + (i ? ' hidden' : '') + '>'; }).join('') + '</div></div>';
+    var tabs = [].slice.call(box.querySelectorAll('.tml-vi')), imgs = [].slice.call(box.querySelectorAll('.tml-fr img')), panel = box.querySelector('.tml-vs');
+    function pick(k){ tabs.forEach(function(t, i){ t.classList.toggle('tml-on', i === k); t.setAttribute('aria-selected', i === k ? 'true' : 'false'); t.tabIndex = i === k ? 0 : -1; });
+      imgs.forEach(function(im, i){ im.hidden = i !== k; }); panel.setAttribute('aria-labelledby', 'tmlT' + k); }
+    tabs.forEach(function(t, i){ t.addEventListener('click', function(){ pick(i); });
+      t.addEventListener('keydown', function(e){ if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); var k = (i + (e.key === 'ArrowDown' ? 1 : tabs.length - 1)) % tabs.length; pick(k); tabs[k].focus(); }); });
+    pick(0);
+  }
   function init(){
-    shot(); pub(); counts(); strip();
+    shot(); pub(); counts(); strip(); views();
     var links = [].slice.call(document.querySelectorAll('.tml-toc a, .tml-chips a')), chips = document.querySelector('.tml-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
