@@ -40,7 +40,7 @@ function words(){
   var cv = document.querySelector('#hpCov .as-ss'); if(cv) cv.textContent = 'Each price is captured at source and verified, so an index reflects the whole market, not one vendor\u2019s list.';
   /* The drivers move the price on both sides of the signature; the research is for the people who buy, not who spend. */
   txt(find('#hpDrivers h2.as-st', 'keeps moving after you sign'), 'The price of AI inference keeps moving after you sign.', 'The price of AI inference keeps moving, before and after you buy.');
-  txt(find('#hpDrivers .as-ss', 'Your contract is exposed to five drivers'), 'Your contract is exposed to five drivers of price volatility, each moving on its own schedule and in either direction.', 'Five drivers of price volatility move the market, each on its own schedule and in either direction.');
+  txt(find('#hpDrivers .as-ss', 'Your contract is exposed to five drivers'), 'Your contract is exposed to five drivers of price volatility, each moving on its own schedule and in either direction.', 'Five drivers of price volatility, each moving in either direction, leave your contract exposed.');
   txt(find('#hpPubs .as-ss', 'approve AI spend'), 'negotiate and approve AI spend', 'negotiate and approve AI contracts');
   txt(find('#hpCov .as-ss', 'so your contract follows'), 'so your contract follows the whole market', 'so the benchmark reflects the whole market');
   txt(find('.as-sec .as-ss', 'Every figure your contract settles on'), 'Every figure your contract settles on traces back', 'Every published figure traces back');
