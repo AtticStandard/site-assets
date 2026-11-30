@@ -163,6 +163,15 @@
     var ci = $('cla-i');
     txt(ci, 'Single index', 'Published index'); txt(ci, 'For spend in one segment', 'For buying in one segment'); txt(ci, 'For spend across segments', 'For buying across segments');
     txt($('cla-p'), 'Tailored index', 'Custom index');
+    /* How it works (November 30, 2026): settlement named by the billing period, as in the sentence above,
+       not by the month; the worked example labelled as an example; the two forms labelled as a choice. */
+    txt(h, 'Settle each month', 'Settle each billing period');
+    txt(h, 'The price moves with that month\u2019s average index level, in either direction.', 'The price moves with the average index level over the period.');
+    txt(h, 'Your price this month', 'Your price this period'); txt(h, 'Index level this month', 'Index level this period');
+    function lab(before, text, top, bot){ if(!before || before.previousElementSibling && before.previousElementSibling.classList.contains('cla-lbx')) return;
+      var l = document.createElement('p'); l.className = 'cla-lbl cla-lbx'; l.textContent = text; l.style.cssText = 'margin:' + top + 'px 0 -' + bot + 'px';
+      before.parentNode.insertBefore(l, before); }
+    if(h){ lab(h.querySelector('.cla-fx'), 'Example', 16, 20); lab(h.querySelector('.cla-forms'), 'Two ways to set the price at signing', 16, 4); }
   }
 
   /* ---------- page behaviour ---------- */
