@@ -385,6 +385,32 @@
     /* Choosing the index and Newer models leave the page (November 30, 2026): the three kinds of index are
        named in How it works step 2, whose picture runs the models straight into the three choices, and substitution is one of
        the Clause's provisions, carried by the Model changes benefit and the model clause. */
+    /* Model clause and Pricing (November 30, 2026). The independence statement and the methodology link,
+       which left with Choosing the index, close the Model clause, next to provision 4.4. In Pricing the setup
+       fees read as three lines instead of a second table, no API is named (none is offered), and the
+       Terminal note is one sentence. Type on the page scale: 13px for detail. */
+    var mc = $('cla-m'), ind = document.querySelector('#cla-i .cla-ind');
+    if(mc && ind && !mc.querySelector('.cla-ind')) mc.appendChild(ind);
+    var pr = $('cla-p'), setT = pr && pr.querySelector('.cla-set');
+    if(setT && !pr.querySelector('.cla-setl')){
+      var c = [].map.call(setT.querySelectorAll('.cla-td'), function(e){ return e.textContent.trim(); }).slice(3), L = [];
+      for(var k = 0; k + 2 < c.length; k += 3){
+        var fee = c[k + 1], cov = c[k + 2].replace(/, ([^,]*)$/, ' and $1');
+        L.push('<p><b>' + esc(c[k]) + '</b>' + (/^none$/i.test(fee) ? 'No setup fee.' : esc(fee) + ', for ' + esc(cov.charAt(0).toLowerCase() + cov.slice(1)) + '.') + '</p>');
+      }
+      var sl = document.createElement('div'); sl.className = 'cla-setl'; sl.innerHTML = L.join('');
+      setT.parentNode.insertBefore(sl, setT); setT.style.display = 'none';
+      var nt = pr.querySelector('.cla-nt');
+      if(nt) nt.textContent = 'Each subscription starts once the contract terms are agreed and includes the contract’s page in the Terminal and one Terminal seat for the buyer, while the vendor party reads its contract page and settlement figure at no charge.';
+      var pc = document.createElement('style'); pc.id = 'asClausePriceCss';
+      pc.textContent = 'body #cla-p .cla-setl{display:flex;flex-direction:column;gap:var(--s2,8px);margin:var(--s3,12px) 0 0}'
+        + 'body #cla-p .cla-setl p{margin:0;font-size:13px;line-height:1.55;color:var(--l3)}'
+        + 'body #cla-p .cla-setl b{display:inline-block;min-width:220px;margin-right:var(--s3,12px);font-weight:600;color:var(--l1)}'
+        + 'body #cla-p .cla-nt,body #cla-m .cla-ind,body #cla-m .cla-ind p{font-size:13px;line-height:1.55;color:var(--l3)}'
+        + 'body #cla-p .cla-nt{margin-top:var(--s5,24px)}body #cla-m .cla-ind{margin-top:var(--s6,32px)}body #cla-m .cla-ind b{color:var(--l1)}'
+        + '@media (max-width:767px){body #cla-p .cla-setl b{display:block;min-width:0;margin:0 0 2px}}';
+      document.head.appendChild(pc);
+    }
     var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
     ['cla-i', 'cla-n'].forEach(function(id){ var el = $(id); if(el) el.style.display = 'none';
       [].slice.call(document.querySelectorAll('.cla-toc a[href="#' + id + '"], .cla-chips a[href="#' + id + '"]')).forEach(function(a){ a.style.display = 'none'; }); });
