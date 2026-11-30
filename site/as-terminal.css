@@ -463,16 +463,20 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 
 /* November 29, 2026: the page sells the Terminal alone. Overview: three Terminal views side by side.
    Pricing intelligence: eight key figures. */
-.tml-v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-.tml-v3>div{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
-.tml-mon{padding:0 10px 10px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-raised);min-width:0}
-.tml-mast{display:flex;align-items:center;gap:12px;height:38px;padding:0 4px;margin-bottom:10px;border-bottom:1px solid var(--border-soft);white-space:nowrap;overflow:hidden}
+/* November 30, 2026: one view per row, the caption on the left and the screen wide on the right, top
+   aligned, with no mock masthead over the screens. */
+.tml-v3{display:flex;flex-direction:column;gap:var(--s7)}
+.tml-v3>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start;min-width:0}
+.tml-v3 .tml-cap{grid-column:1;grid-row:1}
+.tml-v3 .tml-mon{grid-column:2;grid-row:1}
+.tml-mon{padding:10px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-raised);min-width:0}
+.tml-mast{display:none;align-items:center;gap:12px;height:38px;padding:0 4px;margin-bottom:10px;border-bottom:1px solid var(--border-soft);white-space:nowrap;overflow:hidden}
 .tml-wm{font-family:Georgia,'Times New Roman',serif;font-size:10px;letter-spacing:2.6px;color:var(--l2)}
 .tml-tt{padding-left:10px;border-left:1px solid var(--border);font-size:10px;font-weight:700;letter-spacing:2.4px;color:var(--l1)}
 .tml-mn{margin-left:auto;display:flex;gap:12px;font-size:11px;color:var(--l4)}
 .tml-mn .tml-mon-on{color:var(--l1);border-bottom:1px solid var(--l1);padding-bottom:2px}
-.tml-shot{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
-.tml-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.tml-v3 .tml-shot{margin:0;padding:0;max-width:none;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+.tml-v3 .tml-shot img{display:block;width:100%;height:auto}
 .tml-cap{display:flex;flex-direction:column;gap:2px;margin:0}
 .tml-cap b{font-size:15px;font-weight:600;color:var(--l1)}
 .tml-cap span{font-size:15px;line-height:1.55;color:var(--l3);text-wrap:pretty}
@@ -484,8 +488,9 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 .tml-lv8 .tml-k{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--l2)}
 .tml-lv8 .tml-t{font-size:14px;line-height:1.5;color:var(--l3);text-wrap:pretty}
 @media (max-width:991px){
-  .tml-v3{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
-  .tml-shot{aspect-ratio:16/9}
+  .tml-v3{gap:var(--s6)}
+  .tml-v3>div{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .tml-v3 .tml-cap,.tml-v3 .tml-mon{grid-column:auto;grid-row:auto}
   .tml-lv8{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tml-lv8>div:not(:nth-child(4n+1)){padding-left:0;border-left:0}
   .tml-lv8>div:nth-child(2n){padding-left:var(--s4);border-left:1px solid var(--border-soft)}
