@@ -582,7 +582,7 @@ function contractsHTML(){
   + '<div id="csMsg"></div><div class="tp-ix" id="csBody" hidden><div class="tp-prog" id="csProg" hidden></div>'
   + '<div class="tp-ixh"><div class="tp-ixt"><p class="tp-code" id="csCode"></p><h2 class="tp-h" id="csName"></h2></div><div class="tp-cg" id="csCg"></div><p class="tp-facts" id="csFacts"></p></div>'
   + '<div class="tp-notice" id="csNote" hidden></div>'
-  + '<section class="tp-blk tp-lgs" id="csLegsS"><div class="tp-ctl"><div class="as-vt" id="csView" role="group" aria-label="Chart"><button type="button" class="as-vt-b" data-v="bill">Monthly bill</button><button type="button" class="as-vt-b" data-v="lv">Index and settled level</button></div><span class="tp-bn" id="csCtlN"></span></div>'
+  + '<section class="tp-blk tp-lgs" id="csLegsS"><div class="tp-ctl"><div class="as-vt" id="csView" role="group" aria-label="Chart"><button type="button" class="as-vt-b" data-v="bill">Bill</button><button type="button" class="as-vt-b" data-v="lv">Index and settled level</button></div><span class="tp-bn" id="csCtlN"></span></div>'
   + '<div class="tp-tiles" id="csTiles" role="group" aria-label="Leg"></div>'
   + '<div class="tp-chw"><div class="as-lgv" id="csLg"></div><div class="tp-ch" id="csChW"><div id="csCh"></div><div class="tp-hv" hidden></div><div class="tp-tip" hidden></div></div></div></section>'
   + '<section class="tp-wk" id="csWk"><div class="tp-wkh"><button type="button" class="tp-stp" id="csPrev" aria-label="Previous month">'+L+'</button><h3 class="tp-st" id="csMoT"></h3><button type="button" class="tp-stp" id="csNext" aria-label="Next month">'+R+'</button><span class="tp-bn tp-wkn" id="csMoN"></span></div>'

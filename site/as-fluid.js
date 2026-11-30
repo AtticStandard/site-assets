@@ -141,12 +141,13 @@
     var lx = pts[pts.length - 1][0], ly = pts[pts.length - 1][1];
     g.push('<circle cx="' + lx.toFixed(1) + '" cy="' + ly + '" r="4" style="fill: var(--gold)"></circle>');
     g.push(AX.svg());
-    /* The legend names the lines only, in the words of the homepage Simulated contracts. */
-    lg.push({ k:'line', c:'var(--gold)', n:S.min ? 'Usage at the index price' : 'Monthly bill on the Clause' });
-    lg.push({ k:'line', c:'var(--series-history)', n:'Fixed price at May levels' });
+    /* The legend names the lines only, in the words of the homepage Simulated contracts (November 30, 2026:
+       one set of words site-wide: bill under the Clause, fixed price at signing). */
+    lg.push({ k:'line', c:'var(--gold)', n:S.min ? 'Usage at the index price' : 'Bill under the Clause' });
+    lg.push({ k:'line', c:'var(--series-history)', n:'Fixed price at signing' });
     if(S.unl){ lg.push({ k:'dash', c:'var(--series)', n:'Without the ' + (S.lim || 'floor') }); }
     var ld = S.gate ? (function(p){ return LONGM[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; })(String(S.gate).split('-')) : '';
-    return { legend:lg, svg:c.svg(g.join(''), 'Monthly payments on the simulated contract under the Clause, ' + S.from + ' to ' + ld + ', against the fixed price set at May levels') };
+    return { legend:lg, svg:c.svg(g.join(''), 'Bills on the simulated contract under the Clause, ' + S.from + ' to ' + ld + ', against the fixed price at signing') };
   };
 
   /* Draw into el now, and again whenever el changes width. */

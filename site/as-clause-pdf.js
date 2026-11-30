@@ -111,7 +111,7 @@
       if(id === 'ILLUS-FLG-2026-06' && st.length){
         var from = MONTH[+st[0].ym.slice(5, 7) - 1];
         put('eSv', money(Math.abs(saved)));
-        put('eSvt', (saved >= 0 ? 'saved' : 'paid above a fixed price') + ' by the Enterprise contract from ' + from + ' to ' + esc(date) + (saved >= 0 ? ', against a fixed price at May levels' : ''));
+        put('eSvt', (saved >= 0 ? 'saved' : 'paid above the fixed price at signing') + ' by the Enterprise contract from ' + from + ' to ' + esc(date) + (saved >= 0 ? ', against the fixed price at signing' : ''));
         put('eChart', chart([['2026-05', +ct.months[0].fx]].concat(st.map(function(m){ return [m.ym, +m.ix]; }))));
         put('eCommit', mil(ct.commit) + ' a year for ' + ct.term + ' months, from ' + esc(longDate(String(ct.start || '2026-06-01'))));
       }

@@ -75,7 +75,7 @@
       set('clBig', money(Math.abs(C.saved)));
       /* One line under the figure, as on the homepage: what it is, then the detail in brackets. */
       mo = C.reset > 1 ? 'this quarter' : 'this month';
-      set('clBigT', (C.saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against a fixed price at May levels (' +
+      set('clBigT', (C.saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against the fixed price at signing (' +
         (Math.abs(pc) < 0.005 ? mo + ' level with it' : mo + ' ' + Math.abs(pc).toFixed(2) + '% ' + (pc > 0 ? 'below' : 'above')) + ')');
     }
     /* The term end and any floor or cap sit in the key table, not inside the chart (November 17, 2026). */
