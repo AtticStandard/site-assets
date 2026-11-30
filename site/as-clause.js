@@ -53,7 +53,7 @@
      is priced on, week by week since May, under the price the Clause set each month, so the reader sees
      what the contract followed. Drawn on the shared chart frame (AS.chart in as-site.js: the weekly
      timeline, the plot full width, redrawn at phone width by as-fluid.js), with the legend with values
-     above it (site rule C) and nothing written inside the plot. Gold is the price under the Clause, the
+     above it (site rule C) and nothing written inside the plot. Gold is the contract price (the homepage and How it works use the same words), the
      fixed price at signing is a dashed reference line, index lines are neutral. No shading. */
   var LEGN = { output:'Output', input:'Input', cached:'Cached input' };
   function fmon(ym){ var d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)); while(d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
@@ -86,7 +86,7 @@
   function chart(C){
     var box = $('clChart'), AC = window.AS && window.AS.chart, lg = $('clLgd'); if(!box || !AC || !AC.axis || !C.st.length) return;
     var P = plan(C), last = function(a){ return a[a.length - 1][1]; };
-    var items = [{ k:'line', c:'var(--gold)', n:'Price under the Clause', v:P.fmt(last(P.gold)) }];
+    var items = [{ k:'line', c:'var(--gold)', n:'Contract price', v:P.fmt(last(P.gold)) }];
     P.lines.forEach(function(l, i){ if(l.pts.length) items.push({ k:'thin', c:TONE[Math.min(i, 2)][0], n:l.n, v:P.fmt(last(l.pts)) }); });
     items.push({ k:'dash', c:'var(--series-history)', n:'Fixed price at signing', v:P.fmt(P.fix) });
     if(lg){ lg.className = 'as-lgv'; if(AC.legend) AC.legend(lg, items); }
@@ -107,7 +107,7 @@
       g.push('<polyline fill="none" style="stroke: var(--gold)" stroke-width="2.2" stroke-linejoin="round" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1]; }).join(' ') + '"></polyline>');
       g.push('<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1] + '" r="4" style="fill: var(--gold)"></circle>');
       g.push(AX.svg());
-      return c.svg(g.join(''), 'The price under the Clause for the ' + C.c.tab.toLowerCase() + ' contract, ' + mname(C.st[0].ym) + ' to ' + longDate(GATE) + ', with the index it follows and the fixed price at signing');
+      return c.svg(g.join(''), 'The contract price for the ' + C.c.tab.toLowerCase() + ' contract, ' + mname(C.st[0].ym) + ' to ' + longDate(GATE) + ', with the index it follows and the fixed price at signing');
     };
     if(AC.mount) AC.mount(box, draw); else box.innerHTML = draw();
   }
@@ -312,17 +312,18 @@
       if(tbl) tbl.style.display = 'none';
       var css = document.createElement('style'); css.id = 'asClauseSimCss';
       /* Type and spacing on the page scale (November 30, 2026): labels 11px, contract facts and
-         captions 13px, the takeaway 16px as the page's lead text; the s-steps between blocks. */
+         captions 13px, the result figure 24px as on the homepage, the takeaway 16px as the page's lead text; the s-steps between blocks. */
       css.textContent = 'body #cla-s .cla-sim{gap:0}'
         + 'body #cla-s .cla-sim>#clKt{margin:0 0 var(--s6,32px);border-top:0;row-gap:var(--s2,8px)}'
         + 'body #cla-s .cla-kt>div{padding:0;border:0;font-size:13px;line-height:1.5;color:var(--l2)}'
         + 'body #cla-s .cla-kt>div:nth-child(odd){padding-top:2px;font-size:11px;color:var(--l5)}'
         + 'body #cla-s .cla-sim>.as-lgv{margin:0 0 12px}'
         + 'body #cla-s .cla-simtop{display:block;margin:var(--s5,24px) 0 0;max-width:760px}'
+        + 'body #cla-s .cla-big{font-size:var(--fs-title,24px);line-height:1.15}'
         + 'body #cla-s .cla-bigt{margin:var(--s1,4px) 0 0;font-size:13px;line-height:1.5;color:var(--l3);text-wrap:pretty}'
         + 'body #cla-s .cla-what{margin:var(--s4,16px) 0 0;font-size:16px;line-height:1.55;color:var(--l2);text-wrap:pretty}'
         + 'body #cla-s #clSrcS{margin-top:var(--s5,24px)}'
-        + '@media (max-width:560px){body #cla-s .cla-sim>#clKt{grid-template-columns:minmax(0,1fr);row-gap:0}body #cla-s .cla-kt>div:nth-child(odd){margin-top:var(--s3,12px)}body #cla-s .cla-kt>div:first-child{margin-top:0}body #cla-s .cla-big{font-size:32px}}';
+        + '@media (max-width:560px){body #cla-s .cla-sim>#clKt{grid-template-columns:minmax(0,1fr);row-gap:0}body #cla-s .cla-kt>div:nth-child(odd){margin-top:var(--s3,12px)}body #cla-s .cla-kt>div:first-child{margin-top:0}body #cla-s .cla-big{font-size:24px}}';
       document.head.appendChild(css);
     }
     var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-i', 'cla-n', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
