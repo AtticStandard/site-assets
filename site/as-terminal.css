@@ -498,9 +498,9 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 }
 
 /* November 30, 2026: the overview as a list of views beside one screen (drawn by as-terminal.js). The
-   list and the screen are top aligned; the selected view is marked by a white rule and full-strength
+   list and the screen are top aligned, the screen no wider than 960px so it never towers over the list; the selected view is marked by a white rule and full-strength
    text, the others are muted. A view's points (if any) open under its line when it is selected. */
-#tml-o .tml-vw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:start;margin-top:var(--s5)}
+#tml-o .tml-vw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,960px);gap:56px;align-items:start;margin-top:var(--s5)}
 #tml-o .tml-vl{display:flex;flex-direction:column;border-top:1px solid var(--border)}
 #tml-o .tml-vi{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;padding:16px 0 16px 18px;border-bottom:1px solid var(--border-soft);cursor:pointer}
 #tml-o .tml-vi:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:var(--border)}
