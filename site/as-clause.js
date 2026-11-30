@@ -178,7 +178,7 @@
     + 'body .cla-hw-fr .cla-hw-t:first-child{padding-bottom:6px;border-bottom:1px solid var(--l4)}'
     + 'body .cla-hw-tm{max-width:880px;margin-top:var(--s6,32px)}'
     + 'body .cla-hw-tm p{margin:0;font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3);text-wrap:balance}'
-    + 'body .cla-hw-tm a{color:var(--accent);white-space:nowrap;text-decoration:none}'
+    + 'body .cla-hw-tm a{display:inline-block;margin-top:var(--s2,8px);font-size:var(--fs-ui,13px);color:var(--accent);white-space:nowrap;text-decoration:none}'
     + '@media (max-width:767px){body .cla-hw-card{padding:18px}body .cla-hw-s{padding-left:44px}body .cla-hw-ex{gap:8px}body .cla-hw-t b{font-size:18px}body .cla-hw-t span{max-width:84px;font-size:10.5px}}';
   function how(h){
     if(!h || h.querySelector('.cla-hw')) return;
@@ -202,7 +202,7 @@
       +   step(4, 'Settle each billing period', 'The price moves with the average index level over the period, and both sides follow each settlement in the Terminal.')
       +   '<div class="cla-hw-exw"><span class="cla-hw-lb">Example</span>' + ex + '</div>'
       + '</div></div></div>'
-      + '<div class="cla-hw-tm"><p>Fallback, methodology changes and model substitution are already written into the Clause, so nothing is reopened during the term. <a href="#cla-m">Read the model clause ↓</a></p></div>';
+      + '<div class="cla-hw-tm"><p>Fallback, methodology changes and model substitution are already written into the Clause, so nothing is reopened during the term.</p><a href="#cla-m">Read the model clause ↓</a></div>';
     var q = h.querySelector('.cla-cq'), at = q || lede;
     at.parentNode.insertBefore(w, at.nextSibling);
   }
