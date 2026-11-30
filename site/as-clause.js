@@ -379,7 +379,7 @@
         + 'body #cla-b .cla-bn-c p{margin:0 0 8px;text-align:center}'
         + 'body #cla-b .cla-bn-c svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}'
         + '@container (max-width:820px){body #cla-b .cla-bn-h{display:none}body #cla-b .cla-bn-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4,16px) var(--s6,32px);align-items:start}body #cla-b .cla-bn-h+.cla-bn-r{margin-top:0}'
-        + 'body #cla-b .cla-bn-c{grid-column:1/-1}body #cla-b .cla-bn-c p{text-align:left}body #cla-b .cla-bn-c svg{margin:0}'
+        + 'body #cla-b .cla-bn-c{grid-column:1/-1;order:-1}body #cla-b .cla-bn-c p{text-align:left}body #cla-b .cla-bn-c svg{margin:0}'
         + 'body #cla-b .cla-bn-l{align-items:flex-start;text-align:left}body #cla-b .cla-bn-s i{display:block;margin-bottom:2px}}'
         + '@container (max-width:520px){body #cla-b .cla-bn-r{grid-template-columns:minmax(0,1fr);margin-top:var(--s6,32px)}}';
       document.head.appendChild(bc);
