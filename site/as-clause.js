@@ -326,6 +326,30 @@
         + '@media (max-width:560px){body #cla-s .cla-sim>#clKt{grid-template-columns:minmax(0,1fr);row-gap:0}body #cla-s .cla-kt>div:nth-child(odd){margin-top:var(--s3,12px)}body #cla-s .cla-kt>div:first-child{margin-top:0}body #cla-s .cla-big{font-size:24px}}';
       document.head.appendChild(css);
     }
+    /* How it compares (November 30, 2026): no shading behind The Clause column (the gold heading and rule
+       mark it, as gold marks the contract price above); two cells say only what every simulated contract
+       bears out (quarterly pricing and floors; a differential as well as a discount); on phones each row is
+       a short block with every way of buying named, The Clause last, in place of a two-column cut. */
+    var cmp = document.querySelector('#cla-c .cla-cmp');
+    if(cmp && !cmp._done){ cmp._done = true;
+      var cells = [].slice.call(cmp.children), heads = cells.slice(0, 5).map(function(h){ return h.textContent.trim(); });
+      cells.forEach(function(c, i){ if(i >= 5 && i % 5) c.setAttribute('data-k', heads[i % 5]); });
+      var row = function(name){ for(var i = 5; i < cells.length; i += 5) if(cells[i].textContent.trim() === name) return cells.slice(i, i + 5); return null; };
+      var r1 = row('Price set by'), r2 = row('Market falls');
+      if(r1) r1[4].textContent = 'The index, plus or minus your agreed terms';
+      if(r2) r2[4].textContent = 'From the next billing period, as far as the index moves';
+      var cc = document.createElement('style'); cc.id = 'asClauseCmpCss';
+      cc.textContent = 'body #cla-c .cla-cmp .cla-c{background:none}'
+        + '@media (max-width:767px){body #cla-c .cla-cmp{display:block;border-top:0}'
+        + 'body #cla-c .cla-cmp>.cla-h{display:none}'
+        + 'body #cla-c .cla-cmp>.cla-rl{display:block;margin:var(--s5,24px) 0 0;padding:0 0 var(--s2,8px);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--l1)}'
+        + 'body #cla-c .cla-cmp>.cla-rl:nth-child(6){margin-top:var(--s2,8px)}'
+        + 'body #cla-c .cla-cmp>div[data-k]{display:grid!important;grid-template-columns:132px minmax(0,1fr);column-gap:var(--s3,12px);padding:var(--s2,8px) 0;border-bottom:1px solid var(--border-soft);font-size:13px;line-height:1.45}'
+        + 'body #cla-c .cla-cmp>div[data-k]::before{content:attr(data-k);padding-top:2px;font-size:11px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;line-height:1.3;color:var(--l5)}'
+        + 'body #cla-c .cla-cmp>div.cla-c[data-k]{padding-left:var(--s3,12px);border-left:2px solid var(--gold)}'
+        + 'body #cla-c .cla-cmp>div.cla-c[data-k]::before{color:var(--gold)}}';
+      document.head.appendChild(cc);
+    }
     var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-i', 'cla-n', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
     if(main) ORD.forEach(function(id){ var el = $(id); if(el && el.parentNode === main) main.appendChild(el); });
     [].slice.call(document.querySelectorAll('.cla-toc, .cla-chips')).forEach(function(nav){
