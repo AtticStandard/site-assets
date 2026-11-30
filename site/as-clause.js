@@ -150,7 +150,7 @@
     if(!document.getElementById('asClauseCss')){
       var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap'; document.head.appendChild(f);
       var st = document.createElement('style'); st.id = 'asClauseCss';
-      st.textContent = 'body .cla-cq{margin:var(--s5,32px) 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:calc((var(--fs-title,24px) + var(--fs-lead,16px)) / 2);line-height:1.6;color:var(--l1);max-width:960px}'
+      st.textContent = 'body .cla-cq{margin:var(--s5,32px) 0 var(--s5,32px);padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:calc((var(--fs-title,24px) + var(--fs-lead,16px)) / 2);line-height:1.6;color:var(--l1);max-width:960px}'
         + 'body .cla-cq em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
         + '@media (max-width:767px){body .cla-cq{padding-left:14px}body .cla-cq-br{display:none}}';
       document.head.appendChild(st);
