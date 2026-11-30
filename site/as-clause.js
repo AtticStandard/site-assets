@@ -44,40 +44,104 @@
     else idx = code(ct.index) + ', ' + (LEG[ct.leg] || ct.leg) + (ct.form === 'differential' ? ', at a fixed differential to the spot price' : '');
     var c = COPY[ct.id] || { tab:ct.id, buyer:ct.label, terms:ct.label };
     var start = String(ct.start || '2026-06-01'), endYm = String(ct.months[ct.months.length - 1].ym);
-    return { id:ct.id, c:c, fx:fx, st:st, min:min, saved:saved, use:use, unl:unl, lim:lim >= 0 ? [lim, st[lim].lim] : null,
+    return { id:ct.id, ct:ct, c:c, fx:fx, st:st, min:min, saved:saved, use:use, unl:unl, lim:lim >= 0 ? [lim, st[lim].lim] : null,
       end:mname(endYm) + ' ' + endYm.slice(0, 4), fixedTd:+ct.fixed_td, indTd:+ct.indexed_td, reset:+ct.reset || 1,
       commit:(min ? mil(ct.commit) + ' a year minimum spend' : mil(ct.commit) + ' a year') + ' for ' + ct.term + ' months, from ' + longDate(start), idx:idx };
   }
 
-  /* The chart is the shared simulated contract chart (AS.chart.contract in as-fluid.js), the same
-     drawing as on the homepage, with the legend with values above it (site rule C). */
+  /* Simulated contracts, idea C (November 30, 2026). Each contract's chart shows the index or indexes it
+     is priced on, week by week since May, under the price the Clause set each month, so the reader sees
+     what the contract followed. Drawn on the shared chart frame (AS.chart in as-site.js: the weekly
+     timeline, the plot full width, redrawn at phone width by as-fluid.js), with the legend with values
+     above it (site rule C) and nothing written inside the plot. Gold is the price under the Clause, the
+     fixed price at signing is the same line as on the homepage chart, index lines are neutral. No shading. */
+  var LEGN = { output:'Output', input:'Input', cached:'Cached input' };
+  function fmon(ym){ var d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)); while(d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
+  function nym(ym){ var y = +ym.slice(0, 4), m = +ym.slice(5, 7) + 1; if(m > 12){ m = 1; y++; } return y + '-' + (m < 10 ? '0' : '') + m; }
+  function blend(ct){ var acc = {}; (ct.legs || []).forEach(function(l){ (l.series || []).forEach(function(p){ acc[p[0]] = (acc[p[0]] || 0) + Number(p[1]) * Number(l.share); }); });
+    return Object.keys(acc).sort().map(function(d){ return [d, acc[d]]; }); }
+  var TONE = [['var(--l3)', 1.2], ['var(--l4)', 1], ['var(--l5)', 1]];
+  function plan(C){
+    var ct = C.ct, legs = ct.legs || [], st = C.st, one = function(v){ return Number(v).toFixed(1); };
+    var P = { fix:100, fmt:one, lines:[], gold:st.map(function(m){ return [m.ym, Number(m.set)]; }) };
+    var ser = function(l, f){ return (l.series || []).map(function(p){ return [p[0], f ? f(Number(p[1])) : Number(p[1])]; }); };
+    if(ct.form === 'differential'){
+      var d = Number(ct.diff), s0 = Number(ct.rate) - d;
+      P.fix = Number(ct.rate); P.fmt = function(v){ return '$' + Number(v).toFixed(6); };
+      P.lines = [{ n:'Index spot price', pts:ser(legs[0], function(v){ return s0 * v / 100; }) }];
+      P.gold = st.map(function(m){ return [m.ym, s0 * Number(m.set) / 100 + d]; });
+    } else if(ct.index === 'BLEND'){
+      P.lines = legs.map(function(l){ return { n:(NAMES[l.index.split(' ')[1]] || l.index) + ' ' + Math.round(l.share * 100) + '%', pts:ser(l) }; });
+    } else if(ct.id.indexOf('-DEV-') > 0){
+      var k = 1 - (Number(ct.discount) || 0.15);
+      P.fix = 100 * k; P.lines = [{ n:'List price', pts:blend(ct) }];
+      P.gold = st.map(function(m){ return [m.ym, Number(m.set) * k]; });
+    } else if(Number(ct.reset) > 1){
+      P.lines = [{ n:'Index', pts:blend(ct) }];
+    } else {
+      P.lines = legs.map(function(l){ return { n:(LEGN[l.leg] || l.leg) + ' index', pts:ser(l) }; });
+    }
+    return P;
+  }
   function chart(C){
-    var box = $('clChart'), AC = window.AS && window.AS.chart; if(!box || !AC || !AC.contract) return;
-    var lim = C.lim ? C.lim[1] : null, last = C.st[C.st.length - 1], lg = $('clLgd');
-    if(lg){ lg.className = 'as-lgv'; }
-    var S = { fx:C.fx, months:C.st.map(function(m){ return m.ym; }), pay:C.st.map(function(m){ return +m.ix; }),
-      unl:C.unl ? C.unl.map(function(u){ return u == null ? null : u / C.fx * 100; }) : null, lim:lim,
-      ann:C.lim ? [C.lim[0], (lim === 'floor' ? 'Floor' : 'Cap') + ' applied from ' + mname(C.st[C.lim[0]].ym)] : null,
-      end:C.end, note:C.reset > 1 ? 'Set for the quarter' : mname(last.ym) + ' to date', gate:GATE, from:mname(C.st[0].ym), min:C.min };
-    var draw = function(){ var r = AC.contract(S); AC.legend(lg, r.legend); return r.svg; };
+    var box = $('clChart'), AC = window.AS && window.AS.chart, lg = $('clLgd'); if(!box || !AC || !AC.axis || !C.st.length) return;
+    var P = plan(C), last = function(a){ return a[a.length - 1][1]; };
+    var items = [{ k:'line', c:'var(--gold)', n:'Price under the Clause', v:P.fmt(last(P.gold)) }];
+    P.lines.forEach(function(l, i){ if(l.pts.length) items.push({ k:'thin', c:TONE[Math.min(i, 2)][0], n:l.n, v:P.fmt(last(l.pts)) }); });
+    items.push({ k:'line', c:'var(--series-history)', n:'Fixed price at signing', v:P.fmt(P.fix) });
+    if(lg){ lg.className = 'as-lgv'; if(AC.legend) AC.legend(lg, items); }
+    var draw = function(){
+      var c = AC, AX = c.axis('2026-05-04', GATE), all = [P.fix], g = [];
+      P.lines.forEach(function(l){ l.pts.forEach(function(p){ all.push(p[1]); }); });
+      P.gold.forEach(function(s){ all.push(s[1]); });
+      var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.08 || P.fix * 0.01; lo -= pad; hi += pad;
+      var Y = function(v){ return (c.PB - (v - lo) / (hi - lo) * (c.PB - c.PT)).toFixed(1); };
+      var pts = [];
+      P.gold.forEach(function(s, i){
+        var a = fmon(s[0]), b = i < P.gold.length - 1 ? fmon(P.gold[i + 1][0]) : (fmon(nym(s[0])) <= GATE ? fmon(nym(s[0])) : GATE);
+        pts.push([AX.x(a), Y(s[1])], [AX.x(b), Y(s[1])]);
+      });
+      g.push('<line x1="' + pts[0][0].toFixed(1) + '" x2="' + pts[pts.length - 1][0].toFixed(1) + '" y1="' + Y(P.fix) + '" y2="' + Y(P.fix) + '" class="as-s-hist" stroke-width="1.5"></line>');
+      P.lines.slice().reverse().forEach(function(l, r){ var i = P.lines.length - 1 - r, t = TONE[Math.min(i, 2)];
+        g.push('<polyline fill="none" style="stroke: ' + t[0] + '" stroke-width="' + t[1] + '" stroke-linejoin="round" points="' + l.pts.map(function(p){ return AX.x(p[0]).toFixed(1) + ',' + Y(p[1]); }).join(' ') + '"></polyline>'); });
+      g.push('<polyline fill="none" style="stroke: var(--gold)" stroke-width="2.2" stroke-linejoin="round" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1]; }).join(' ') + '"></polyline>');
+      g.push('<circle cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1] + '" r="4" style="fill: var(--gold)"></circle>');
+      g.push(AX.svg());
+      return c.svg(g.join(''), 'The price under the Clause for the ' + C.c.tab.toLowerCase() + ' contract, ' + mname(C.st[0].ym) + ' to ' + longDate(GATE) + ', with the index it follows and the fixed price at signing');
+    };
     if(AC.mount) AC.mount(box, draw); else box.innerHTML = draw();
+  }
+
+  /* The one line that says what the Clause did for this contract (November 30, 2026). */
+  function what(C){
+    var ct = C.ct, floor = C.st.some(function(m){ return m.lim === 'floor' || (m.legs || []).some(function(l){ return l.lim === 'floor'; }); });
+    var fl = floor ? ', down to the floor agreed at signing' : '';
+    if(ct.form === 'differential') return 'The contract opened at the index spot price ' + (Number(ct.diff) < 0 ? 'less' : 'plus') + ' an agreed $' + String(Math.abs(Number(ct.diff))) + ' per 1,000 tokens, and has followed the market since' + fl + '. Prices per 1,000 tokens.';
+    if(ct.index === 'BLEND') return 'The price follows a blend of the three indexes it buys from, at its own weights, and the minimum spend buys more usage as prices fall.';
+    if(ct.id.indexOf('-DEV-') > 0) return 'The 15% discount is kept as a percentage, so the price stays 15% below list as the index moves. List price at signing is 100 on this chart.';
+    if(Number(ct.reset) > 1){
+      var nx = ct.months.filter(function(m){ return !m.st && m.set != null; }), r = Number(ct.reset);
+      return 'Each quarter&rsquo;s price is set from the index before the quarter begins, so every bill is known in advance' +
+        (nx.length ? '; ' + mname(nx[0].ym) + ' to ' + mname(nx[Math.min(r, nx.length) - 1].ym) + ' is already set at ' + Number(nx[0].set).toFixed(1) + ', against 100 at signing.' : '.');
+    }
+    return 'Each part of the price follows its own index, so the fall in cached input shows in the bill directly' + fl + ', rather than averaged into the others.';
   }
 
   function show(i){
     cur = i; var C = LIST[i]; if(!C) return;
     [].slice.call(document.querySelectorAll('#clTabs .cla-vt-b')).forEach(function(b, n){ var on = n === i; b.classList.toggle('cla-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var from = C.st.length ? mname(C.st[0].ym) : 'June', last = C.st[C.st.length - 1], date = longDate(GATE);
+    /* The result under the chart: the figure, one line on what it is, then what the Clause did. */
     if(C.min){
       set('clBig', money(C.use));
-      set('clBigT', 'more usage since ' + from + ' for the same minimum spend (valued at the price at signing)');
+      set('clBigT', 'more usage since ' + from + ' for the same minimum spend, valued at the price at signing');
     } else {
-      var pc = last ? (1 - last.ix / C.fx) * 100 : 0, mo = C.reset > 1 ? 'This quarter&rsquo;s price' : 'This month&rsquo;s price';
       set('clBig', money(Math.abs(C.saved)));
-      /* One line under the figure, as on the homepage: what it is, then the detail in brackets. */
-      mo = C.reset > 1 ? 'this quarter' : 'this month';
-      set('clBigT', (C.saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against the fixed price at signing (' +
-        (Math.abs(pc) < 0.005 ? mo + ' level with it' : mo + ' ' + Math.abs(pc).toFixed(2) + '% ' + (pc > 0 ? 'below' : 'above')) + ')');
+      set('clBigT', (C.saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against the fixed price at signing');
     }
+    var w = $('clWhat'), top = document.querySelector('#cla-s .cla-simtop');
+    if(!w && top){ w = document.createElement('p'); w.id = 'clWhat'; w.className = 'cla-what'; top.appendChild(w); }
+    if(w) w.innerHTML = what(C);
     /* The term end and any floor or cap sit in the key table, not inside the chart (November 17, 2026). */
     set('clKt', '<div>Buyer</div><div>' + esc(C.c.buyer) + '</div><div>Commitment</div><div>' + esc(C.commit) + ', to ' + esc(C.end) + '</div><div>Index</div><div>' + C.idx + '</div>' +
       (C.lim ? '<div>' + (C.lim[1] === 'floor' ? 'Floor' : 'Cap') + '</div><div>Applied from ' + mname(C.st[C.lim[0]].ym) + '</div>' : ''));
@@ -123,7 +187,7 @@
     set('clPub', date);
     drivers(p);
     set('clSrcX', 'Source: Attic Standard, published index levels and listings to ' + date + '. Figures update with each index publication.');
-    set('clSrcS', 'Source: Attic Standard, simulated contracts settled on published index levels to ' + date + '. Figures update with each index publication. Minimum spend: the contract pays the same and receives more usage, valued at the price at signing.');
+    set('clSrcS', 'Source: Attic Standard, simulated contracts settled on published index levels to ' + date + '. Figures update with each index publication.');
     var by = {}; (p.contracts || []).forEach(function(ct){ by[ct.id] = ct; });
     var ids = ORDER.filter(function(id){ return by[id]; }); (p.contracts || []).forEach(function(ct){ if(ids.indexOf(ct.id) < 0) ids.push(ct.id); });
     LIST = ids.map(function(id){ return model(by[id]); });
@@ -247,7 +311,18 @@
       if(top && chartEl) chartEl.parentNode.insertBefore(top, chartEl.nextSibling);
       if(tbl) tbl.style.display = 'none';
       var css = document.createElement('style'); css.id = 'asClauseSimCss';
-      css.textContent = 'body #cla-s .cla-sim>#clKt{margin:0 0 var(--s6,32px)}body #cla-s .cla-simtop{display:block;margin:var(--s5,24px) 0 0}body #cla-s #clSrcS{margin-top:var(--s4,16px)}';
+      /* Type and spacing on the page scale (November 30, 2026): labels 11px, contract facts and
+         captions 13px, the takeaway 16px as the page's lead text; the s-steps between blocks. */
+      css.textContent = 'body #cla-s .cla-sim{gap:0}'
+        + 'body #cla-s .cla-sim>#clKt{margin:0 0 var(--s6,32px);border-top:0;row-gap:var(--s2,8px)}'
+        + 'body #cla-s .cla-kt>div{padding:0;border:0;font-size:13px;line-height:1.5;color:var(--l2)}'
+        + 'body #cla-s .cla-kt>div:nth-child(odd){padding-top:2px;font-size:11px;color:var(--l5)}'
+        + 'body #cla-s .cla-sim>.as-lgv{margin:0 0 12px}'
+        + 'body #cla-s .cla-simtop{display:block;margin:var(--s5,24px) 0 0;max-width:760px}'
+        + 'body #cla-s .cla-bigt{margin:var(--s1,4px) 0 0;font-size:13px;line-height:1.5;color:var(--l3);text-wrap:pretty}'
+        + 'body #cla-s .cla-what{margin:var(--s4,16px) 0 0;font-size:16px;line-height:1.55;color:var(--l2);text-wrap:pretty}'
+        + 'body #cla-s #clSrcS{margin-top:var(--s5,24px)}'
+        + '@media (max-width:560px){body #cla-s .cla-sim>#clKt{grid-template-columns:minmax(0,1fr);row-gap:0}body #cla-s .cla-kt>div:nth-child(odd){margin-top:var(--s3,12px)}body #cla-s .cla-kt>div:first-child{margin-top:0}body #cla-s .cla-big{font-size:32px}}';
       document.head.appendChild(css);
     }
     var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-i', 'cla-n', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
