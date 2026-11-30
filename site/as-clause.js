@@ -395,7 +395,7 @@
     if(setT && !pr.querySelector('.cla-setl')){
       var c = [].map.call(setT.querySelectorAll('.cla-td'), function(e){ return e.textContent.trim(); }).slice(3), L = [];
       for(var k = 0; k + 2 < c.length; k += 3){
-        var fee = c[k + 1], cov = c[k + 2].replace(/, ([^,]*)$/, ' and $1');
+        var fee = c[k + 1], cov = c[k + 2]; if((cov.match(/, /g) || []).length > 1) cov = cov.replace(/, ([^,]*)$/, ' and $1');
         L.push('<p><b>' + esc(c[k]) + '</b>' + (/^none$/i.test(fee) ? 'No setup fee.' : esc(fee) + ', for ' + esc(cov.charAt(0).toLowerCase() + cov.slice(1)) + '.') + '</p>');
       }
       var sl = document.createElement('div'); sl.className = 'cla-setl'; sl.innerHTML = L.join('');
@@ -407,7 +407,7 @@
         + 'body #cla-p .cla-setl p{margin:0;font-size:13px;line-height:1.55;color:var(--l3)}'
         + 'body #cla-p .cla-setl b{display:inline-block;min-width:220px;margin-right:var(--s3,12px);font-weight:600;color:var(--l1)}'
         + 'body #cla-p .cla-nt,body #cla-m .cla-ind,body #cla-m .cla-ind p{font-size:13px;line-height:1.55;color:var(--l3)}'
-        + 'body #cla-p .cla-nt{margin-top:var(--s5,24px)}body #cla-m .cla-ind{margin-top:var(--s6,32px)}body #cla-m .cla-ind b{color:var(--l1)}'
+        + 'body #cla-p .cla-nt{margin-top:var(--s5,24px)}body #cla-m .cla-ind{margin-top:var(--s6,32px);max-width:760px}body #cla-m .cla-ind b{color:var(--l1)}'
         + '@media (max-width:767px){body #cla-p .cla-setl b{display:block;min-width:0;margin:0 0 2px}}';
       document.head.appendChild(pc);
     }
