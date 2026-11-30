@@ -29,15 +29,17 @@
     '/privacy-policy':'How personal data is collected, used and protected. Effective September 1, 2025.',
     '/terms-and-conditions':'The terms for using Attic Standard, its indexes and the Terminal. Effective September 1, 2025.' };
 
-  /* One height on every page: title, one line, and the page link where there is one (the Clause PDF). */
+  /* One height on every page: title, one line, and the page link where there is one (the Clause PDF).
+     The title and its line read as one block (4px, the s1 step, on a 1.15 title line); the link
+     follows one s4 step lower. */
   var CSS = ''
-    + '.as-ih{position:relative!important;display:block!important;box-sizing:border-box;min-height:208px;padding:48px 0 40px!important;border-bottom:0!important}'
-    + '@media (min-width:1024px){.as-ih{height:208px}}'
+    + '.as-ih{position:relative!important;display:block!important;box-sizing:border-box;min-height:196px;padding:48px 0 40px!important;border-bottom:0!important}'
+    + '@media (min-width:1024px){.as-ih{height:196px}}'
     + '.as-ih>*{position:relative;z-index:1}'
     + '.as-ih>dl,.as-ih>[class*="-sheet"]{display:none!important}'
-    + '.as-ih h1{margin:0!important}'
-    + '.as-ih h1+p{margin:10px 0 0!important;max-width:none!important}'
-    + '.as-ih h1~a{display:inline-block;margin-top:14px!important}'
+    + '.as-ih h1{margin:0!important;line-height:1.15!important}'
+    + '.as-ih h1+p{margin:4px 0 0!important;max-width:none!important}'
+    + '.as-ih h1~a{display:inline-block;margin-top:16px!important}'
     + '.as-ih-bg{position:absolute!important;z-index:0!important;top:0;bottom:0;left:0;overflow:hidden;pointer-events:none;border-bottom:1px solid var(--border,#2A2D33)}'
     + '.as-ih-cx>*:not(.as-ih-bg){position:relative;z-index:1}.as-ih-cx .as-ih-bg{border-bottom:0}'
     + '.as-ih-fld{position:absolute;top:0;right:0;bottom:0;width:min(900px,70%);opacity:.7;'
