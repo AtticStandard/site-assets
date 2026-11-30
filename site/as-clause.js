@@ -234,6 +234,13 @@
   function words(){
     var x = $('cla-x'); if(x) x.remove();
     [].slice.call(document.querySelectorAll('a[href="#cla-x"]')).forEach(function(a){ a.remove(); });
+    /* Section order (November 30, 2026): how it works, then the proof (simulated contracts), why it beats
+       today's terms, what each side gets, then the reference sections next to the wording they explain
+       (choosing the index, newer models), the model clause and pricing. Contents and chips follow. */
+    var ORD = ['cla-h', 'cla-s', 'cla-c', 'cla-b', 'cla-i', 'cla-n', 'cla-m', 'cla-p'], main = $('cla-h') && $('cla-h').parentNode;
+    if(main) ORD.forEach(function(id){ var el = $(id); if(el && el.parentNode === main) main.appendChild(el); });
+    [].slice.call(document.querySelectorAll('.cla-toc, .cla-chips')).forEach(function(nav){
+      ORD.forEach(function(id){ var a = nav.querySelector('a[href="#' + id + '"]'); if(a) nav.appendChild(a); }); });
     [].slice.call(document.querySelectorAll('.cla-toc a b')).forEach(function(b, i){ b.textContent = String(i + 1); });
     if(!document.getElementById('asClauseCss')){
       var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap'; document.head.appendChild(f);
