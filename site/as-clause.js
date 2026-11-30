@@ -54,7 +54,7 @@
      what the contract followed. Drawn on the shared chart frame (AS.chart in as-site.js: the weekly
      timeline, the plot full width, redrawn at phone width by as-fluid.js), with the legend with values
      above it (site rule C) and nothing written inside the plot. Gold is the price under the Clause, the
-     fixed price at signing is the same line as on the homepage chart, index lines are neutral. No shading. */
+     fixed price at signing is a dashed reference line, index lines are neutral. No shading. */
   var LEGN = { output:'Output', input:'Input', cached:'Cached input' };
   function fmon(ym){ var d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)); while(d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
   function nym(ym){ var y = +ym.slice(0, 4), m = +ym.slice(5, 7) + 1; if(m > 12){ m = 1; y++; } return y + '-' + (m < 10 ? '0' : '') + m; }
@@ -88,7 +88,7 @@
     var P = plan(C), last = function(a){ return a[a.length - 1][1]; };
     var items = [{ k:'line', c:'var(--gold)', n:'Price under the Clause', v:P.fmt(last(P.gold)) }];
     P.lines.forEach(function(l, i){ if(l.pts.length) items.push({ k:'thin', c:TONE[Math.min(i, 2)][0], n:l.n, v:P.fmt(last(l.pts)) }); });
-    items.push({ k:'line', c:'var(--series-history)', n:'Fixed price at signing', v:P.fmt(P.fix) });
+    items.push({ k:'dash', c:'var(--series-history)', n:'Fixed price at signing', v:P.fmt(P.fix) });
     if(lg){ lg.className = 'as-lgv'; if(AC.legend) AC.legend(lg, items); }
     var draw = function(){
       var c = AC, AX = c.axis('2026-05-04', GATE), all = [P.fix], g = [];
@@ -101,7 +101,7 @@
         var a = fmon(s[0]), b = i < P.gold.length - 1 ? fmon(P.gold[i + 1][0]) : (fmon(nym(s[0])) <= GATE ? fmon(nym(s[0])) : GATE);
         pts.push([AX.x(a), Y(s[1])], [AX.x(b), Y(s[1])]);
       });
-      g.push('<line x1="' + pts[0][0].toFixed(1) + '" x2="' + pts[pts.length - 1][0].toFixed(1) + '" y1="' + Y(P.fix) + '" y2="' + Y(P.fix) + '" class="as-s-hist" stroke-width="1.5"></line>');
+      g.push('<line x1="' + pts[0][0].toFixed(1) + '" x2="' + pts[pts.length - 1][0].toFixed(1) + '" y1="' + Y(P.fix) + '" y2="' + Y(P.fix) + '" class="as-s-hist" stroke-width="1.2" stroke-dasharray="4 4"></line>');
       P.lines.slice().reverse().forEach(function(l, r){ var i = P.lines.length - 1 - r, t = TONE[Math.min(i, 2)];
         g.push('<polyline fill="none" style="stroke: ' + t[0] + '" stroke-width="' + t[1] + '" stroke-linejoin="round" points="' + l.pts.map(function(p){ return AX.x(p[0]).toFixed(1) + ',' + Y(p[1]); }).join(' ') + '"></polyline>'); });
       g.push('<polyline fill="none" style="stroke: var(--gold)" stroke-width="2.2" stroke-linejoin="round" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1]; }).join(' ') + '"></polyline>');
