@@ -34,6 +34,7 @@
     + 'body #hpClause .as-cq-s em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
     + 'body #hpClause .as-ca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:var(--s6,40px) 0 0}'
     + 'body #hpClause .as-ca>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:1px solid var(--border)}'
+    + 'body #hpClause .as-ca .as-gl{display:block;flex:none;margin-bottom:2px;color:var(--l3)}'
     + 'body #hpClause .as-ca b{font-size:var(--fs-lead,16px);font-weight:600;line-height:1.35;color:var(--l1)}'
     + 'body #hpClause .as-ca span{font-size:var(--fs-ui,13px);line-height:1.55;color:var(--l3)}'
     + 'body #hpClause .as-k5w{margin-top:var(--s7,56px)}'
@@ -45,6 +46,11 @@
     + '@media (max-width:767px){body #hpClause .as-cq-br{display:none}body #hpClause .as-cq-s{padding-left:14px}}'
     + '@media (max-width:599px){body #hpClause .as-ca{grid-template-columns:minmax(0,1fr);gap:20px}}';
 
+  /* One small line glyph per driver, shown on its tab here and on the matching answer in the Clause
+     section below (November 30, 2026): turnover, a step up, a range, a fall, three parts. */
+  var GLY = ['<path d="M3 8a5 5 0 0 1 8.6-3.4M12 2.2v3h-3M13 8a5 5 0 0 1-8.6 3.4M4 13.8v-3h3"/>', '<path d="M2 13h4V9h4V5h4"/>',
+    '<path d="M8 2v12M5 2h6M5 14h6"/><circle cx="8" cy="6" r="1.4"/>', '<path d="M2 4l4 4 3-2 5 6"/>', '<path d="M3 13V9M8 13V4M13 13V7"/>'];
+  function glyph(i, s){ return '<svg class="as-gl" width="' + s + '" height="' + s + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + GLY[i] + '</svg>'; }
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function money(n){ return '$' + Math.round(Number(n)).toLocaleString('en-US'); }
@@ -64,7 +70,7 @@
     var q = document.createElement('div'); q.className = 'as-cq';
     q.innerHTML = '<blockquote class="as-cq-s" style="margin:0">' + SENT + '</blockquote>';
     var a = document.createElement('div'); a.className = 'as-ca';
-    a.innerHTML = ANS.map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    a.innerHTML = ANS.map(function(x, i){ return '<div>' + glyph(i, 18) + '<b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
     w.parentNode.insertBefore(q, w); w.parentNode.insertBefore(a, w);
     var lg = $('hpClLg');
     if(lg && !w.querySelector(':scope > .as-lbl')){ var l = document.createElement('span'); l.className = 'as-lbl'; l.textContent = 'Simulated contracts'; w.insertBefore(l, lg); }

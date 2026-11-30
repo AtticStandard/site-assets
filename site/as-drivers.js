@@ -242,10 +242,15 @@ return svg(g.join(''), 'One model priced by ' + p.length + ' vendors: the highes
 
 /* Story tabs: the first driver is selected, its bar full; the reader
 picks the others. Nothing advances on its own. */
+/* One small line glyph per driver, shown on its tab here and on the matching answer in the Clause
+   section below (November 30, 2026): turnover, a step up, a range, a fall, three parts. */
+var GLY = ['<path d="M3 8a5 5 0 0 1 8.6-3.4M12 2.2v3h-3M13 8a5 5 0 0 1-8.6 3.4M4 13.8v-3h3"/>', '<path d="M2 13h4V9h4V5h4"/>',
+  '<path d="M8 2v12M5 2h6M5 14h6"/><circle cx="8" cy="6" r="1.4"/>', '<path d="M2 4l4 4 3-2 5 6"/>', '<path d="M3 13V9M8 13V4M13 13V7"/>'];
+function glyph(i, s){ return '<svg class="as-gl" width="' + s + '" height="' + s + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + GLY[i] + '</svg>'; }
 function tabs(){
 var el = document.getElementById('hpDsTabs');
 el.innerHTML = DRV.map(function(d, i){
-return '<button class="as-ds-t" role="tab" type="button" aria-selected="false" data-i="' + i + '"><span class="as-ds-bar"><span class="as-ds-fill"></span></span><span class="as-ds-n">' + d.name + '</span><span class="as-ds-v">&nbsp;</span><span class="as-ds-s">&nbsp;</span></button>';
+return '<button class="as-ds-t" role="tab" type="button" aria-selected="false" data-i="' + i + '"><span class="as-ds-bar"><span class="as-ds-fill"></span></span><span class="as-ds-n">' + glyph(i, 14) + d.name + '</span><span class="as-ds-v">&nbsp;</span><span class="as-ds-s">&nbsp;</span></button>';
 }).join('');
 el.addEventListener('click', function(e){ var b = e.target.closest('.as-ds-t'); if(!b) return; stop(); show(+b.getAttribute('data-i')); });
 el.addEventListener('keydown', function(e){
@@ -357,7 +362,7 @@ DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk)
 if(FIG.turnover) FIG.turnover.d = '(models added or pulled in 13 weeks)';
 if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input fall against input)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
-  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
   document.head.appendChild(st); }
 figs(); show(sel);
 if(auto) requestAnimationFrame(loop);
