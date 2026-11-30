@@ -200,3 +200,9 @@ body .mc > .mc-spot ~ .ix-chw{order:6}
 body .as-st + .as-ss,body h2.as-st + p{margin-top:12px}
 .as-cd-steps b{font-size:13px}
 .as-cl-l{font-size:13px}
+
+/* No awkward breaks (November 30, 2026): a link inside running text stays on one line, moving whole to
+   the next line rather than splitting (phones excepted, where a long link must be free to wrap), and
+   paragraphs avoid a lone last word. */
+body p,body li{text-wrap:pretty}
+@media (min-width:600px){ body p a:not(.as-btn),body li a:not(.as-btn){white-space:nowrap} }
