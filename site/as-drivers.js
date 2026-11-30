@@ -281,6 +281,14 @@ b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1
 nm.style.color = on ? 'var(--l1)' : '';
 f.style.animation = 'none'; f.style.width = on && !auto ? '100%' : '0';
 });
+/* When the tab row runs past the screen (phones), bring the selected tab into view as the chart
+   changes, so the figure under the chart is always the one it shows (November 30, 2026). Only the
+   row scrolls sideways; the page does not move. */
+var row = document.getElementById('hpDsTabs'), tb = bs[i];
+if(row && tb && row.scrollWidth > row.clientWidth + 2){
+  var rr = row.getBoundingClientRect(), br = tb.getBoundingClientRect();
+  if(br.left < rr.left + 1 || br.right > rr.right - 1) row.scrollTo({ left:Math.max(0, row.scrollLeft + br.left - rr.left), behavior:'smooth' });
+}
 var k = DRV[i].k;
 var tx = document.getElementById('hpDsText'); if(tx){ tx.hidden = !(FUSE[k] && TXT[k]); if(!tx.hidden) tx.innerHTML = TXT[k]; }
 note(k);
