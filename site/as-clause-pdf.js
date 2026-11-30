@@ -69,7 +69,7 @@
   function fmon(ym){ var d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)); while(d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
   function nym(ym){ var y = +ym.slice(0, 4), m = +ym.slice(5, 7) + 1; if(m > 12){ m = 1; y++; } return y + '-' + (m < 10 ? '0' : '') + m; }
   function chart(ct, gate){
-    var W = 672, H = 150, T = 8, B = 22, d0 = Date.parse('2026-05-04'), d1 = Date.parse(gate);
+    var W = 672, H = 124, T = 6, B = 22, d0 = Date.parse('2026-05-04'), d1 = Date.parse(gate);
     var X = function(iso){ return 2 + (Date.parse(iso) - d0) / (d1 - d0) * (W - 4); };
     var st = ct.months.filter(function(m){ return m.st && m.set != null; }), legs = ct.legs || [], all = [100];
     legs.forEach(function(l){ (l.series || []).forEach(function(q){ all.push(+q[1]); }); }); st.forEach(function(m){ all.push(+m.set); });
