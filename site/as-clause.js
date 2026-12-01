@@ -314,6 +314,7 @@
       /* Type and spacing on the page scale (November 30, 2026): labels 11px, contract facts and
          captions 13px, the result figure 24px as on the homepage, the takeaway 16px as the page's lead text; the s-steps between blocks. */
       css.textContent = 'body #cla-s .cla-sim{gap:0}'
+        + 'body #cla-s #clTabs{max-width:100%;overflow-x:auto;scrollbar-width:none}body #cla-s #clTabs::-webkit-scrollbar{display:none}body #cla-s #clTabs>*{flex:none}'
         + 'body #cla-s .cla-sim>#clKt{margin:0 0 var(--s6,32px);border-top:0;row-gap:var(--s2,8px)}'
         + 'body #cla-s .cla-kt>div{padding:0;border:0;font-size:13px;line-height:1.5;color:var(--l2)}'
         + 'body #cla-s .cla-kt>div:nth-child(odd){padding-top:2px;font-size:11px;color:var(--l5)}'
@@ -330,6 +331,12 @@
        mark it, as gold marks the contract price above); two cells say only what every simulated contract
        bears out (quarterly pricing and floors; a differential as well as a discount); on phones each row is
        a short block with every way of buying named, The Clause last, in place of a two-column cut. */
+    /* Pre-launch review (December 1, 2026): the contract selector scrolls within the column instead of running
+       under the contents list, and the chosen contract is brought into view; How it compares switches to its
+       stacked layout whenever its column is narrower than 760px (tablets), not only on phones; the opening
+       sentence drops its line break below 1200px and balances its lines. */
+    var tabs = $('clTabs');
+    if(tabs && !tabs._sc){ tabs._sc = true; tabs.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button'); if(b && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left:Math.max(0, b.offsetLeft - 24), behavior:'smooth' }); }); }
     var cmp = document.querySelector('#cla-c .cla-cmp');
     if(cmp && !cmp._done){ cmp._done = true;
       var cells = [].slice.call(cmp.children), heads = cells.slice(0, 5).map(function(h){ return h.textContent.trim(); });
@@ -339,8 +346,8 @@
       if(r1) r1[4].textContent = 'The index, plus or minus your agreed terms';
       if(r2) r2[4].textContent = 'From the next billing period, as far as the index moves';
       var cc = document.createElement('style'); cc.id = 'asClauseCmpCss';
-      cc.textContent = 'body #cla-c .cla-cmp .cla-c{background:none}'
-        + '@media (max-width:767px){body #cla-c .cla-cmp{display:block;border-top:0}'
+      cc.textContent = 'body #cla-c .cla-cmp .cla-c{background:none}body #cla-c{container-type:inline-size}'
+        + '@container (max-width:760px){body #cla-c .cla-cmp{display:block;border-top:0}'
         + 'body #cla-c .cla-cmp>.cla-h{display:none}'
         + 'body #cla-c .cla-cmp>.cla-rl{display:block;margin:var(--s5,24px) 0 0;padding:0 0 var(--s2,8px);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--l1)}'
         + 'body #cla-c .cla-cmp>.cla-rl:nth-child(6){margin-top:var(--s2,8px)}'
@@ -423,7 +430,7 @@
       var st = document.createElement('style'); st.id = 'asClauseCss';
       st.textContent = 'body .cla-cq{margin:var(--s5,32px) 0 var(--s5,32px);padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:calc((var(--fs-title,24px) + var(--fs-lead,16px)) / 2);line-height:1.6;color:var(--l1);max-width:960px}'
         + 'body .cla-cq em{font-style:normal;color:var(--gold);box-shadow:inset 0 -1px 0 rgba(212,175,55,.6)}'
-        + '@media (max-width:767px){body .cla-cq{padding-left:14px}body .cla-cq-br{display:none}}';
+        + 'body .cla-cq{text-wrap:balance}@media (max-width:1199px){body .cla-cq-br{display:none}}@media (max-width:767px){body .cla-cq{padding-left:14px}}';
       document.head.appendChild(st);
     }
     var h = $('cla-h'), lede = h && h.querySelector('.cla-lede');
