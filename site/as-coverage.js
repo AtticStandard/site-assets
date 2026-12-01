@@ -286,7 +286,7 @@
     list.forEach(function(c){
       var p = capXY(c.country); if(!p) return;
       var el = document.createElement('span'); el.className = 'cvm-lb';
-      el.innerHTML = '<span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span>';
+      el.innerHTML = '<span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + shr(c.skus, tot) + '</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span>';
       layer.appendChild(el);
       var bw = el.offsetWidth / sc, bh = el.offsetHeight / sc, g = c._halo * .6 + 4, hit = null;
       var cand = [[0, g + 12, 'b'], [0, -(g + 12) - bh, 't'], [g + 14, -bh / 2, 'r'], [-(g + 14) - bw, -bh / 2, 'l'], [0, g + 40, 'b'], [0, -(g + 40) - bh, 't'],
