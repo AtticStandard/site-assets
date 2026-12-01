@@ -139,18 +139,135 @@
     var tm = 0; t.querySelector('input').addEventListener('input', function(){ var v = this.value; clearTimeout(tm); tm = setTimeout(function(){ q = v.trim().toLowerCase(); draw(); }, 120); });
   }
 
+  /* ---------- concept A (December 1, 2026): the market field ----------
+     The page drops its tables. Every vendor is a block sized by its SKUs, in its channel's column, in the
+     dotted vendor texture of the homepage field; the field is the vendor directory (select a block for the
+     coverage assessment, or find a vendor by name). Type of model and country follow as one full-width
+     strip each, the same width, with an even legend under it. Sections: At a glance, The market, By type
+     of model, By country, Inclusion criteria. */
+  var ORDER = [['cov-g', 'At a glance'], ['cov-c', 'The market'], ['cov-m', 'By type of model'], ['cov-w', 'By country'], ['cov-i', 'Inclusion criteria']];
+  var CHO = ['Inference Platform', 'Model Developer', 'Cloud Marketplace', 'Neocloud'], FV = [], fsel = null, fq = '';
+  function restructure(){
+    var g = $('cov-g'); if(!g || $('cvField')) return;
+    var host = g.parentNode, at = g.nextSibling;
+    ORDER.slice(1).forEach(function(x){ var e = $(x[0]); if(e){ host.insertBefore(e, at); at = e.nextSibling; } });
+    var v = $('cov-v'); if(v) v.parentNode.removeChild(v);
+    var c = $('cov-c');
+    if(c){
+      c.querySelector('h2').textContent = 'The market, vendor by vendor';
+      var ld = c.querySelector('.cov-lede'); if(ld) ld.innerHTML = 'Every tracked vendor, sized by its SKUs and placed in the channel that carries most of them. Prices are not shown here: Attic Standard publishes market indexes, not individual vendors&rsquo; prices.';
+      [].slice.call(c.querySelectorAll('.cov-stk, #covChn')).forEach(function(e){ e.parentNode.removeChild(e); });
+      var f = document.createElement('div'); f.className = 'cvf'; f.id = 'cvField';
+      f.innerHTML = '<div class="cvf-cols"></div><div class="cvf-tools"><label class="cov-srch">' + LENS + '<input type="search" placeholder="Find a vendor" aria-label="Find a vendor" autocomplete="off"></label>'
+        + '<p class="cvf-read" aria-live="polite">Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.</p></div><div class="cvf-pan"></div>';
+      c.insertBefore(f, c.querySelector('.cov-src'));
+    }
+    [['cov-m', 'covMod'], ['cov-w', 'covCty']].forEach(function(x){ var b = $(x[1]); if(b){ b.className = 'cvs'; b.innerHTML = ''; } });
+    var toc = document.querySelector('.cov-toc'), a0 = toc && toc.querySelector('a');
+    if(toc && a0){ var tpl = a0.cloneNode(true); tpl.classList.remove('w--current');
+      [].slice.call(toc.querySelectorAll('a')).forEach(function(a){ a.parentNode.removeChild(a); });
+      ORDER.forEach(function(x, i){ var a = tpl.cloneNode(true); a.setAttribute('href', '#' + x[0]); a.classList.toggle('cov-on', !i); a.querySelector('b').textContent = i + 1; a.querySelector('span').textContent = x[1]; toc.appendChild(a); }); }
+    var ch = document.querySelector('.cov-chips');
+    if(ch) ch.innerHTML = ORDER.map(function(x, i){ return '<a href="#' + x[0] + '"' + (i ? '' : ' class="cov-on"') + '>' + esc(x[1]) + '</a>'; }).join('');
+  }
+  function squarify(items, x, y, w, h){
+    var out = [], tot = items.reduce(function(a, it){ return a + it.v; }, 0); if(!tot) return out;
+    var sc = w * h / tot, rest = items.map(function(it){ return { k:it.k, a:it.v * sc }; });
+    function worst(row, side){ var s = 0, mx = 0, mn = Infinity; row.forEach(function(r){ s += r.a; mx = Math.max(mx, r.a); mn = Math.min(mn, r.a); }); return Math.max(side * side * mx / (s * s), s * s / (side * side * mn)); }
+    while(rest.length){
+      var side = Math.min(w, h), row = [rest[0]], i = 1;
+      while(i < rest.length && worst(row.concat([rest[i]]), side) <= worst(row, side)){ row.push(rest[i]); i++; }
+      rest = rest.slice(i); var s = row.reduce(function(a, r){ return a + r.a; }, 0);
+      if(w >= h){ var cw = s / h, yy = y; row.forEach(function(r){ var hh = r.a / cw; out.push({ k:r.k, x:x, y:yy, w:cw, h:hh }); yy += hh; }); x += cw; w -= cw; }
+      else { var rh = s / w, xx = x; row.forEach(function(r){ var ww = r.a / rh; out.push({ k:r.k, x:xx, y:y, w:ww, h:rh }); xx += ww; }); y += rh; h -= rh; }
+    }
+    return out;
+  }
+  function fieldDraw(){
+    var f = $('cvField'), cols = f && f.querySelector('.cvf-cols'); if(!cols || !FV.length) return;
+    var tot = FV.reduce(function(a, v){ return a + v.skus; }, 0), narrow = cols.clientWidth < 720;
+    var chs = CHO.map(function(k){ var vs = FV.filter(function(v){ return v.channel === k; }); return { k:k, vs:vs, skus:vs.reduce(function(a, v){ return a + v.skus; }, 0) }; }).filter(function(c){ return c.skus; });
+    cols.classList.toggle('cvf-st', narrow);
+    cols.innerHTML = chs.map(function(c){ var n = CH[c.k] || [c.k, c.k];
+      return '<div class="cvf-c" style="flex:' + c.skus + ' 1 0"><div class="cvf-h"><p class="cov-lbl">' + esc(n[1]) + '</p><span><b>' + Math.round(c.skus / tot * 100) + '%</b> of SKUs &middot; ' + c.vs.length + ' vendors</span></div><div class="cvf-b"></div></div>'; }).join('');
+    var boxes = [].slice.call(cols.querySelectorAll('.cvf-b'));
+    chs.forEach(function(c, ci){
+      var b = boxes[ci], W = Math.max(b.clientWidth, 40), H = narrow ? Math.max(120, Math.round(c.skus / tot * 760)) : 440, P = 1.5;
+      var h = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + esc((CH[c.k] || [c.k, c.k])[1]) + '"><defs><pattern id="cvfDots' + ci + '" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1b1e23"/><circle cx="3" cy="3" r="1.05" fill="#4a505a"/></pattern></defs>';
+      squarify(c.vs.map(function(v){ return { k:v, v:v.skus }; }), 0, 0, W, H).forEach(function(r){
+        var v = r.k, i = FV.indexOf(v), bw = Math.max(r.w - 2 * P, 1), bh = Math.max(r.h - 2 * P, 1), on = fsel === v ? ' cvf-on' : '', dim = fq && String(v.name).toLowerCase().indexOf(fq) < 0 ? ' cvf-dim' : '';
+        h += '<g class="cvf-v' + on + dim + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(v.name) + ', ' + int(v.skus) + ' SKUs"><rect fill="url(#cvfDots' + ci + ')" x="' + (r.x + P).toFixed(1) + '" y="' + (r.y + P).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '"/>';
+        if(bw > 76 && bh > 36){ var mxc = Math.floor((bw - 18) / 6.7), nm = String(v.name); if(nm.length > mxc) nm = nm.slice(0, Math.max(mxc - 1, 3)) + '…';
+          h += '<rect class="cvf-tg" x="' + (r.x + P + .5).toFixed(1) + '" y="' + (r.y + P + .5).toFixed(1) + '" width="' + Math.min(nm.length * 6.9 + 16, bw - 1).toFixed(1) + '" height="36"/><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 19).toFixed(1) + '" class="cvf-n">' + esc(nm) + '</text><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 33).toFixed(1) + '" class="cvf-k">' + int(v.skus) + ' SKUs</text>'; }
+        h += '</g>'; });
+      b.innerHTML = h + '</svg>';
+    });
+  }
+  function fieldRead(v){
+    var r = $('cvField') && $('cvField').querySelector('.cvf-read'); if(!r) return;
+    if(!v){ r.innerHTML = fq ? FV.filter(function(x){ return String(x.name).toLowerCase().indexOf(fq) >= 0; }).length + ' vendors match. Press Enter to open the first.' : 'Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.'; return; }
+    r.innerHTML = '<b>' + esc(v.name) + '</b> &middot; ' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs';
+  }
+  function fieldOpen(v, scroll){
+    var slot = $('cvField') && $('cvField').querySelector('.cvf-pan'); if(!slot) return;
+    fsel = fsel === v ? null : v; slot.innerHTML = '';
+    if(fsel){ var hd = document.createElement('div'); hd.className = 'cvf-ph';
+      hd.innerHTML = logo(v) + '<div><b>' + esc(v.name) + '</b><span>' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs</span></div><button type="button" class="cvf-x" aria-label="Close">Close</button>';
+      hd.querySelector('.cvf-x').addEventListener('click', function(){ fieldOpen(fsel); });
+      slot.appendChild(hd); slot.appendChild(panel(v)); if(scroll) setTimeout(function(){ slot.scrollIntoView({ block:'nearest', behavior:'smooth' }); }, 60); }
+    fieldDraw();
+  }
+  function fieldInit(){
+    var f = $('cvField'); if(!f) return;
+    FV = V.slice();
+    var cols = f.querySelector('.cvf-cols');
+    function pick(e){ var g = e.target.closest && e.target.closest('.cvf-v'); return g ? FV[+g.getAttribute('data-i')] : null; }
+    cols.addEventListener('mouseover', function(e){ fieldRead(pick(e)); });
+    cols.addEventListener('mouseleave', function(){ fieldRead(null); });
+    cols.addEventListener('focusin', function(e){ fieldRead(pick(e)); });
+    cols.addEventListener('click', function(e){ var v = pick(e); if(v) fieldOpen(v, true); });
+    cols.addEventListener('keydown', function(e){ if(e.key !== 'Enter' && e.key !== ' ') return; var v = pick(e); if(v){ e.preventDefault(); fieldOpen(v, true); } });
+    var inp = f.querySelector('input'), tm = 0;
+    inp.addEventListener('input', function(){ var x = this.value; clearTimeout(tm); tm = setTimeout(function(){ fq = x.trim().toLowerCase(); fieldDraw(); fieldRead(null); }, 120); });
+    inp.addEventListener('keydown', function(e){ if(e.key !== 'Enter') return; var m = FV.filter(function(x){ return fq && String(x.name).toLowerCase().indexOf(fq) >= 0; })[0]; if(m){ e.preventDefault(); if(fsel !== m) fieldOpen(m, true); } });
+    var lastW = 0;
+    if(window.ResizeObserver) new ResizeObserver(function(){ var w = cols.clientWidth; if(Math.abs(w - lastW) > 2){ lastW = w; fieldDraw(); } }).observe(cols);
+    fieldDraw();
+    var hsh = location.hash.replace(/^#v-/, ''), hit = hsh && FV.filter(function(v){ return slug(v) === hsh; })[0];
+    if(hit) setTimeout(function(){ fieldOpen(hit, true); }, 200);
+  }
+  function stripA(id, segs, rest){
+    var box = $(id); if(!box || !segs.length) return;
+    var tot = segs.reduce(function(a, x){ return a + x.v; }, 0), n = Math.max(segs.length, 4);
+    box.innerHTML = '<div class="cvs-bar">' + segs.map(function(x, i){ return '<i style="flex:' + x.v + ' 1 0;background:' + (RAMP[i] || RAMP[5]) + '" title="' + esc(x.n) + '"></i>'; }).join('') + '</div>'
+      + '<div class="cvs-lg" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + segs.map(function(x, i){ return '<div><b><i style="background:' + (RAMP[i] || RAMP[5]) + '"></i>' + (100 * x.v / tot).toFixed(1) + '%</b><p class="cov-lbl">' + esc(x.n) + '</p><span>' + x.d + '</span></div>'; }).join('') + '</div>';
+    if(rest && rest.length){ var r = document.createElement('p'); r.className = 'cvs-rest cov-hide'; r.innerHTML = rest.map(function(x){ return '<span><b>' + (100 * x.v / tot).toFixed(1) + '%</b> ' + esc(x.n) + '</span>'; }).join('');
+      box.appendChild(r); var m = more('Show the ' + rest.length + ' other countries', function(){ r.classList.remove('cov-hide'); m.remove(); }); m.className = 'cov-more cvs-more'; box.appendChild(m); }
+  }
+  function stripsA(p){
+    var md = (p.modalities || []).slice().sort(function(a, b){ return b.skus - a.skus; });
+    stripA('covMod', md.map(function(m){ return { n:m.modality, v:+m.skus, d:int(m.skus) + ' SKUs &middot; ' + esc((UNITS[m.modality] || '').replace(/: .*/, '')) }; }));
+    var ct = (p.countries || []).slice().sort(function(a, b){ return b.skus - a.skus; }), top = ct.slice(0, 2), rest = ct.slice(2);
+    var segs = top.map(function(c){ return { n:c.country, v:+c.skus, d:int(c.vendors) + ' vendors &middot; ' + int(c.skus) + ' SKUs' }; });
+    if(rest.length) segs.push({ n:rest.length + ' other countries', v:rest.reduce(function(a, c){ return a + +c.skus; }, 0), d:rest.reduce(function(a, c){ return a + +c.vendors; }, 0) + ' vendors &middot; ' + int(rest.reduce(function(a, c){ return a + +c.skus; }, 0)) + ' SKUs' });
+    stripA('covCty', segs, rest.map(function(c){ return { n:c.country, v:+c.skus }; }));
+  }
+
   function fill(p){
     GATE = p.gate; var date = longDate(GATE);
     set('covPub', date); [].slice.call(document.querySelectorAll('.cov-d')).forEach(function(e){ e.textContent = date; });
-    glance(p.summary || {}); countries(p.countries); modalities(p.modalities); channels(p.channels);
+    glance(p.summary || {});
+    if($('cvField')) stripsA(p); else { countries(p.countries); modalities(p.modalities); channels(p.channels); }
     V = (p.vendors || []).slice().sort(function(a, b){ return b.skus - a.skus || String(a.name).localeCompare(b.name); });
     var h = location.hash.replace(/^#v-/, ''), hit = h && V.filter(function(v){ return slug(v) === h; })[0];
     if(hit){ open = hit.name; all = true; }
+    if($('cvField')){ fieldInit(); return; }
     draw();
     if(hit) setTimeout(function(){ var e = $('v-' + slug(hit)); if(e) e.scrollIntoView({ block:'center' }); }, 300);
   }
 
   function init(){
+    restructure();
     tools();
     var links = [].slice.call(document.querySelectorAll('.cov-toc a, .cov-chips a')), chips = document.querySelector('.cov-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });

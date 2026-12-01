@@ -398,3 +398,55 @@ select.cov-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 .cov-mix{height:14px;gap:4px;border-radius:0;overflow:visible}
 .cov-mix i{border-radius:3px}
 .cov-fact2 .as-lgv{margin-top:8px}
+
+/* CONCEPT A (December 1, 2026): the market field and the strips. Neutral tones for categories; the field's
+   blocks carry the dotted vendor texture of the homepage field. */
+.cvf{display:flex;flex-direction:column;gap:var(--s4)}
+.cvf-cols{display:flex;gap:12px;align-items:flex-start}
+.cvf-c{min-width:0;display:flex;flex-direction:column;gap:12px}
+.cvf-h{display:flex;flex-direction:column;gap:4px;min-height:40px}
+.cvf-h .cov-lbl{margin:0;color:var(--l1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvf-h span{font-size:12px;color:var(--l4);line-height:1.4}
+.cvf-h b{color:var(--l2);font-weight:600}
+.cvf-b{width:100%;min-width:0}
+.cvf-b svg{display:block}
+.cvf-v{cursor:pointer;outline:none}
+.cvf-v>rect:first-child{stroke:var(--border);stroke-width:1}
+.cvf-v:hover>rect:first-child,.cvf-v:focus-visible>rect:first-child{stroke:var(--l3)}
+.cvf-v.cvf-on>rect:first-child{stroke:var(--l1);stroke-width:2}
+.cvf-v.cvf-dim{opacity:.22}
+.cvf-tg{fill:var(--bg);fill-opacity:.82}
+.cvf-n{font-family:var(--font-sans);font-size:12px;font-weight:600;fill:var(--l1)}
+.cvf-k{font-family:var(--font-sans);font-size:11px;fill:var(--l4)}
+.cvf-st{flex-direction:column;gap:var(--s5)}
+.cvf-st .cvf-c{flex:none!important;width:100%}
+.cvf-tools{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
+.cvf-tools .cov-srch{width:240px;flex:none}
+.cvf-read{margin:0;font-size:13px;color:var(--l4);line-height:1.5;min-width:0;flex:1}
+.cvf-read b{color:var(--l1);font-weight:600}
+.cvf-pan:empty{display:none}
+.cvf-pan{display:flex;flex-direction:column;gap:var(--s4);padding-top:var(--s5);border-top:1px solid var(--border)}
+.cvf-ph{display:flex;align-items:center;gap:var(--s3)}
+.cvf-ph>div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.cvf-ph b{font-size:16px;font-weight:600;color:var(--l1)}
+.cvf-ph span{font-size:13px;color:var(--l4)}
+.cvf-x{all:unset;cursor:pointer;font-size:13px;color:var(--accent)}
+.cvf-pan .cov-pan{padding:0!important;border:0!important;background:none!important}
+.cvs{display:flex;flex-direction:column;gap:var(--s4)}
+.cvs-bar{display:flex;gap:3px;height:28px}
+.cvs-bar i{display:block;min-width:2px}
+.cvs-lg{display:grid;gap:var(--s5)}
+.cvs-lg>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cvs-lg b{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;line-height:1.1;color:var(--l1);font-variant-numeric:tabular-nums}
+.cvs-lg b i{flex:none;width:10px;height:10px;border-radius:2px}
+.cvs-lg .cov-lbl{margin:6px 0 0;color:var(--l2)}
+.cvs-lg span{font-size:12px;line-height:1.45;color:var(--l4)}
+.cvs-rest{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:13px;color:var(--l3)}
+.cvs-rest b{color:var(--l1);font-weight:600;font-variant-numeric:tabular-nums}
+.cvs-more{display:inline-flex;gap:8px;align-self:flex-start;cursor:pointer;font-size:13px;color:var(--accent)}
+.cvs .cov-hide{display:none}
+@media (max-width:767px){
+  .cvs-lg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--s4)}
+  .cvs-lg b{font-size:20px}
+  .cvf-tools .cov-srch{width:100%}
+}
