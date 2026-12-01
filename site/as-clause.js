@@ -338,7 +338,7 @@
     var tabs = $('clTabs');
     if(tabs && !tabs._sc){ tabs._sc = true; tabs.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button'); if(b && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left:Math.max(0, tabs.scrollLeft + b.getBoundingClientRect().left - tabs.getBoundingClientRect().left - 24), behavior:'smooth' }); }); }
     var cmp = document.querySelector('#cla-c .cla-cmp');
-    if(cmp && !cmp._done){ cmp._done = true;
+    if(cmp && !cmp._done){ cmp._done = true; txt($('cla-c'), 'Committed spend', 'Commitment discount');
       var cells = [].slice.call(cmp.children), heads = cells.slice(0, 5).map(function(h){ return h.textContent.trim(); });
       cells.forEach(function(c, i){ if(i >= 5 && i % 5) c.setAttribute('data-k', heads[i % 5]); });
       var row = function(name){ for(var i = 5; i < cells.length; i += 5) if(cells[i].textContent.trim() === name) return cells.slice(i, i + 5); return null; };
