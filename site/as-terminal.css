@@ -525,3 +525,24 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 
 /* November 30, 2026: the note under the subscription table runs the full width, so its sentence and link sit on one line. */
 #tml-s .tml-nt{max-width:none}
+
+/* THE FOUR TABS (December 1, 2026): one section per homepage tab, text left and the screen right,
+   top-aligned; stacked under 991px. */
+.tml-blk.tml-tb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s7);align-items:start}
+.tml-ta{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tml-ta h2{margin:var(--s2) 0 0;font-size:var(--fs-title);font-weight:600;line-height:1.3;color:var(--l1);text-wrap:balance}
+.tml-ta .tml-ld{margin:var(--s3) 0 0;font-size:16px;line-height:1.6;color:var(--l2);text-wrap:pretty}
+.tml-ta .tml-sl{margin:var(--s6) 0 10px}
+.tml-gets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tml-gets li{position:relative;padding-left:18px;font-size:14px;line-height:1.5;color:var(--l2)}
+.tml-gets li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--l4)}
+.tml-wu{display:flex;flex-direction:column;gap:8px}
+.tml-wu p{margin:0;font-size:14px;line-height:1.5;color:var(--l3)}
+.tml-wu b{font-weight:600;color:var(--l1);margin-right:8px}
+.tml-pg a.tml-more{display:inline-block;margin-top:var(--s6);font-size:13px}
+.tml-tf{margin:4px 0 0;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:#111317;min-width:0}
+.tml-tbar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--border)}
+.tml-tbar i{width:8px;height:8px;border-radius:50%;background:#3a3f47}
+.tml-tbar em{margin-left:10px;font-style:normal;font-size:11px;color:var(--l5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tml-tf img{display:block;width:100%;height:auto}
+@media (max-width:991px){.tml-blk.tml-tb{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.tml-tf{max-width:640px}}

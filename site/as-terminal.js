@@ -62,39 +62,61 @@
     if(!window.fetch) return;
     fetch(STRIP, { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:'{}' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d && d.points) draw(d); }).catch(function(){});
   }
-  /* OVERVIEW (November 30, 2026): a list of the Terminal's views beside one screen, in the homepage order.
-     The selected view shows its screen; picking another swaps it. Each view can carry a short list of
-     what it shows (pts), drawn under its line when selected; empty until the Terminal enhancements land. */
-  var VIEWS = [
-    { n:'Contract tracking and settlement', d:'Once a contract is priced on the Clause, the Terminal shows each bill against its index and the price you signed.', img:'contracts-settlement.jpg', pts:[],
-      alt:'The Terminal view of a simulated $10 million contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill under the Clause against the fixed price at signing' },
-    { n:'Pricing history', d:'How the market price of each model in your contract has moved, with your own rate drawn against it.', img:'models-history.jpg', pts:[],
-      alt:'The Terminal price history for one model: the market price by week, the range across vendors and your own price as a dashed line' },
-    { n:'Vendor comparison', d:'Every vendor selling the same model, ranked by price, with your rate among them, so you know where your contract sits before you sign or renew.', img:'models-vendors.jpg', pts:[],
-      alt:'The Terminal week table for one model: every vendor, cheapest first, with your own price as a marked row among them' },
-    { n:'Market landscape', d:'How each part of the market is structured: how many vendors compete in it, how far their prices differ and how often they change them.', img:'indexes-behavior.jpg', pts:[],
-      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration, repricing and volatility' }];
+  /* THE FOUR TABS (December 1, 2026): the page is about what the Terminal delivers, anchored on the four
+     tabs the homepage shows. Each tab is its own section: the question it answers, what a subscriber gets
+     in it, who uses it for what, at most one link, and the same screen the homepage shows, kept moderate.
+     The overview list and the pricing intelligence figures leave the page (coverage lives on Coverage). */
+  var TABS = [
+    { id:'tml-t1', n:'Contract tracking and settlement', c:'Contract settlement', q:'Is this period’s bill right?',
+      d:'Once a contract is priced on the Clause, its page in the Terminal settles each period from the published index, so both sides work from the same figures.',
+      g:['The value settled each period, against the value signed', 'Each part of the price beside its own index level', 'Every bill since signing, against the fixed price at signing', 'The terms as signed, and how much of the term has run'],
+      w:[['Buyer', 'Checks each bill against the published index level before paying it.'], ['Vendor', 'Issues each invoice from the same figure the buyer checks it against.'], ['Advisor', 'Shows a client how a drafted clause settles, period by period.']],
+      img:'contracts-settlement.jpg', bar:'Terminal · Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
+      alt:'The Terminal view of a simulated contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill against the fixed price at signing' },
+    { id:'tml-t2', n:'Pricing history', c:'Pricing history', q:'What has this model cost since we signed?',
+      d:'The record behind every price in your contract: how each model’s market price has moved since it went on sale, with your own rate against it.',
+      g:['The market price of each model at every publication', 'The range between the lowest and highest vendor', 'Your own rate drawn against the market', 'Every lasting price change, dated, with its size'],
+      w:[['Buyer', 'Sees whether a rate kept pace with the market before it comes up for renewal.'], ['Vendor', 'Sees how its list price moved against everyone selling the same model.'], ['Advisor', 'Documents the price history behind a renewal or a dispute.']],
+      img:'models-history.jpg', bar:'Terminal · Models · Price history', l:null,
+      alt:'The Terminal price history for one model: the market price at each publication, the range across vendors and your own price against it' },
+    { id:'tml-t3', n:'Vendor comparison', c:'Vendor comparison', q:'Who sells this model for less, and where does our rate rank?',
+      d:'Before you sign or renew, the whole market for the model you are buying, not one vendor’s list.',
+      g:['Every vendor selling the same model, lowest price first', 'Your own rate as a marked row among them', 'Each listing as published: plan, unit, price and source', 'The model’s specifications beside its prices'],
+      w:[['Buyer', 'Checks a quoted rate against every vendor before signing.'], ['Vendor', 'Sees where its price ranks for each model it sells.'], ['Advisor', 'Benchmarks a client’s quote against the market.']],
+      img:'models-vendors.jpg', bar:'Terminal · Models · Vendors', l:null,
+      alt:'The Terminal table for one model: every vendor, lowest price first, with your own price as a marked row among them' },
+    { id:'tml-t4', n:'Market landscape', c:'Market landscape', q:'How settled are prices in this part of the market?',
+      d:'The structure behind each index, so you know how much a segment’s prices tend to move before you commit to it.',
+      g:['How many vendors compete, by type of vendor', 'How far their prices differ for the same model', 'How concentrated the segment is among its largest vendors', 'How often prices change, and by how much'],
+      w:[['Buyer', 'Judges how much a segment’s prices move before committing for longer.'], ['Vendor', 'Sees how crowded its segment is and how often rivals reprice.'], ['Advisor', 'Explains a segment’s price risk to a client.']],
+      img:'indexes-behavior.jpg', bar:'Terminal · Indexes · Flagship', l:['How to read the inference market', '/primer'],
+      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration and repricing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-  function views(){
-    var box = document.querySelector('#tml-o .tml-v3'); if(!box || !SRC) return;
-    var IMG = SRC.replace(/\/site\/[^\/]*$/, '/site/img/terminal/');
-    var lede = document.querySelector('#tml-o p');
-    if(lede && /One subscription opens the market/.test(lede.textContent)) lede.textContent = 'Follow each contract against its index, and the market behind every model you buy: every vendor’s price, the indexes those prices make and where your own price sits.';
-    box.className = 'tml-vw';
-    box.innerHTML = '<div class="tml-vl" role="tablist" aria-label="Terminal views">' + VIEWS.map(function(v, i){
-        return '<button type="button" role="tab" id="tmlT' + i + '" aria-controls="tmlP" aria-selected="' + (i ? 'false' : 'true') + '" class="tml-vi' + (i ? '' : ' tml-on') + '"><b>' + esc(v.n) + '</b><span>' + esc(v.d) + '</span>'
-          + (v.pts.length ? '<ul>' + v.pts.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</button>'; }).join('') + '</div>'
-      + '<div class="tml-vs" id="tmlP" role="tabpanel" aria-labelledby="tmlT0"><div class="tml-fr">' + VIEWS.map(function(v, i){
-        return '<img src="' + IMG + v.img + '" alt="' + esc(v.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"' + (i ? ' hidden' : '') + '>'; }).join('') + '</div></div>';
-    var tabs = [].slice.call(box.querySelectorAll('.tml-vi')), imgs = [].slice.call(box.querySelectorAll('.tml-fr img')), panel = box.querySelector('.tml-vs');
-    function pick(k){ tabs.forEach(function(t, i){ t.classList.toggle('tml-on', i === k); t.setAttribute('aria-selected', i === k ? 'true' : 'false'); t.tabIndex = i === k ? 0 : -1; });
-      imgs.forEach(function(im, i){ im.hidden = i !== k; }); panel.setAttribute('aria-labelledby', 'tmlT' + k); }
-    tabs.forEach(function(t, i){ t.addEventListener('click', function(){ pick(i); });
-      t.addEventListener('keydown', function(e){ if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); var k = (i + (e.key === 'ArrowDown' ? 1 : tabs.length - 1)) % tabs.length; pick(k); tabs[k].focus(); }); });
-    pick(0);
+  function sections(){
+    var o = $('tml-o'), sub = $('tml-s'); if(!o || !sub || !SRC || $('tml-t1')) return;
+    var IMG = SRC.replace(/\/site\/[^\/]*$/, '/site/img/terminal/'), host = sub.parentNode;
+    TABS.forEach(function(t, i){
+      var s = document.createElement('section'); s.className = 'tml-blk tml-tb'; s.id = t.id;
+      s.innerHTML = '<div class="tml-ta"><p class="tml-lbl">' + esc(t.n) + '</p><h2>' + esc(t.q) + '</h2><p class="tml-ld">' + esc(t.d) + '</p>'
+        + '<p class="tml-lbl tml-sl">What you get</p><ul class="tml-gets">' + t.g.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+        + '<p class="tml-lbl tml-sl">Who uses it</p><div class="tml-wu">' + t.w.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join('') + '</div>'
+        + (t.l ? '<a class="tml-more" href="' + t.l[1] + '">' + esc(t.l[0]) + ' →</a>' : '') + '</div>'
+        + '<figure class="tml-tf"><div class="tml-tbar"><i></i><i></i><i></i><em>' + esc(t.bar) + '</em></div><img src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></figure>';
+      host.insertBefore(s, sub);
+    });
+    [o, $('tml-i')].forEach(function(e){ if(e) e.parentNode.removeChild(e); });
+    var nav = TABS.map(function(t){ return [t.id, t.c]; }).concat([['tml-s', 'Subscription']]);
+    var toc = document.querySelector('.tml-toc'), first = toc && toc.querySelector('a');
+    if(toc && first){ var tpl = first.cloneNode(true); [].slice.call(toc.querySelectorAll('a')).forEach(function(a){ a.parentNode.removeChild(a); });
+      nav.forEach(function(x, i){ var a = tpl.cloneNode(true); a.setAttribute('href', '#' + x[0]); a.classList.toggle('tml-on', !i); a.querySelector('b').textContent = i + 1; a.querySelector('span').textContent = x[1]; toc.appendChild(a); }); }
+    var chips = document.querySelector('.tml-chips');
+    if(chips) chips.innerHTML = nav.map(function(x, i){ return '<a href="#' + x[0] + '"' + (i ? '' : ' class="tml-on"') + '>' + esc(x[1]) + '</a>'; }).join('');
+    [].slice.call(document.querySelectorAll('.tml-sheet dd')).forEach(function(d){ if(/Procurement, finance/.test(d.textContent)) d.textContent = 'Buyers, vendors and advisors'; });
+    var cov = sub.querySelector('.tml-x:not(.tml-h)');
+    if(cov) cov.textContent = 'Contract tracking and settlement, pricing history, vendor comparison and the market landscape, with a citation for every figure';
   }
   function init(){
-    shot(); pub(); counts(); strip(); views();
+    sections(); shot(); pub(); counts(); strip();
     var links = [].slice.call(document.querySelectorAll('.tml-toc a, .tml-chips a')), chips = document.querySelector('.tml-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
