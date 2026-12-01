@@ -59,8 +59,8 @@ var FTXT = {
   drift:'Since May the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale in May is down 0.8%. The fall came from models launched since, which a contract tied to its May models does not get.' };
 var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
 /* The legend opens on what a block is, the same on all five tabs (December 1, 2026): a small block of
-   points in the field's own grey, named Vendor, with each point one of its SKUs. */
-var VBLK = { k:'block', c:COL.base, n:'Vendor', note:'each point is one of its SKUs' };
+   points in the field's own grey, named Vendor (pricing SKUs). */
+var VBLK = { k:'block', c:COL.base, n:'Vendor (pricing SKUs)' };
 var FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; });
 function sq(items, x, y, w, h){
   var out = [], it = items.slice();
