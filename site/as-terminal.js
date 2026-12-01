@@ -91,6 +91,8 @@
       w:[['Buyer', 'Judges how much a segment’s prices move before committing for longer.'], ['Vendor', 'Sees how crowded its segment is and how often rivals reprice.'], ['Advisor', 'Explains a segment’s price risk to a client.']],
       img:'indexes-behavior.jpg', bar:'Terminal · Indexes · Flagship', l:['How to read the inference market', '/primer'],
       alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration and repricing' }];
+  var OVR = ['The Terminal is where subscribers work with the prices Attic Standard publishes: every vendor’s price for every model it tracks, the indexes those prices make, and the contracts priced against them.',
+    'It has four views, each answering a question that buyers, vendors and advisors ask before a contract is signed and while it runs. Every figure carries its source and publication date, so it can be cited.'];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function sections(){
     var o = $('tml-o'), sub = $('tml-s'); if(!o || !sub || !SRC || $('tml-t1')) return;
@@ -101,11 +103,14 @@
         + '<p class="tml-lbl tml-sl">What you get</p><ul class="tml-gets">' + t.g.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
         + '<p class="tml-lbl tml-sl">Who uses it</p><div class="tml-wu">' + t.w.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join('') + '</div>'
         + (t.l ? '<a class="tml-more" href="' + t.l[1] + '">' + esc(t.l[0]) + ' →</a>' : '') + '</div>'
-        + '<figure class="tml-tf"><div class="tml-tbar"><i></i><i></i><i></i><em>' + esc(t.bar) + '</em></div><img src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></figure>';
+        + '<figure class="tml-tf"><div class="tml-tbar" aria-hidden="true"><i></i><i></i><i></i></div><div class="tml-scr"><img src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></div></figure>';
       host.insertBefore(s, sub);
     });
-    [o, $('tml-i')].forEach(function(e){ if(e) e.parentNode.removeChild(e); });
-    var nav = TABS.map(function(t){ return [t.id, t.c]; }).concat([['tml-s', 'Subscription']]);
+    /* A short overview stays on top for readers who land on this page first: what the Terminal is, and
+       how the four sections below are arranged. */
+    o.innerHTML = '<h2>Overview</h2><p class="tml-lede">' + esc(OVR[0]) + '</p><p class="tml-lede">' + esc(OVR[1]) + '</p>';
+    var ii = $('tml-i'); if(ii) ii.parentNode.removeChild(ii);
+    var nav = [['tml-o', 'Overview']].concat(TABS.map(function(t){ return [t.id, t.c]; }), [['tml-s', 'Subscription']]);
     var toc = document.querySelector('.tml-toc'), first = toc && toc.querySelector('a');
     if(toc && first){ var tpl = first.cloneNode(true); [].slice.call(toc.querySelectorAll('a')).forEach(function(a){ a.parentNode.removeChild(a); });
       nav.forEach(function(x, i){ var a = tpl.cloneNode(true); a.setAttribute('href', '#' + x[0]); a.classList.toggle('tml-on', !i); a.querySelector('b').textContent = i + 1; a.querySelector('span').textContent = x[1]; toc.appendChild(a); }); }
