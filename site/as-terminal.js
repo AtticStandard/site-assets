@@ -114,6 +114,7 @@
     var chips = document.querySelector('.tml-chips');
     if(chips) chips.innerHTML = nav.map(function(x, i){ return '<a href="#' + x[0] + '"' + (i ? '' : ' class="tml-on"') + '>' + esc(x[1]) + '</a>'; }).join('');
     [].slice.call(document.querySelectorAll('.tml-sheet dd')).forEach(function(d){ if(/Procurement, finance/.test(d.textContent)) d.textContent = 'Buyers, vendors and advisors'; });
+    var nt = sub.querySelector('.tml-nt'); if(nt) nt.parentNode.removeChild(nt);
     var cov = sub.querySelector('.tml-x:not(.tml-h)');
     if(cov) cov.textContent = 'Market landscape, vendor comparison, pricing history and contract settlement, with the source cited for every figure';
   }

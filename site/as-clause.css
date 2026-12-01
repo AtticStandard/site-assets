@@ -321,3 +321,6 @@
   .cla-tb2>div:nth-child(3n){display:none}
   .cla-tb2>div{padding-right:12px;white-space:normal}
 }
+/* Pricing tables (December 1, 2026): one rule under the column heads only, as on the Terminal page. */
+.cla-tb2{border-top:0}
+.cla-tb2>div:not(.cla-th){border-bottom:0}
