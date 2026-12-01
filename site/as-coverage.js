@@ -290,7 +290,7 @@
     if(!w || !layer || !svg || getComputedStyle(layer).display === 'none') return;
     var sc = svg.getBoundingClientRect().width / 1016; if(!sc) return;
     var placed = [], marks = list.map(function(c){ var p = capXY(c.country); return p ? { x:p[0], y:p[1], r:c._halo * .55 } : null; }).filter(Boolean);
-    layer.innerHTML = ''; leads.innerHTML = '';
+    layer.innerHTML = ''; leads.innerHTML = ''; var miss = 0;
     list.forEach(function(c){
       var p = capXY(c.country); if(!p) return;
       var el = document.createElement('span'); el.className = 'cvm-lb';
@@ -310,13 +310,15 @@
           || marks.some(function(m){ return m.x + m.r > R.l && m.x - m.r < R.r && m.y + m.r > R.t && m.y - m.r < R.b; });
         if(!bad) hit = { L:L, T:T, R:R, side:k[2] };
       }
-      if(!hit){ layer.removeChild(el); return; }
+      if(!hit){ layer.removeChild(el); miss++; return; }
       placed.push(hit.R);
       el.style.left = ((hit.L + 8) / 1016 * 100).toFixed(3) + '%'; el.style.top = ((hit.T + 8) / 407 * 100).toFixed(3) + '%';
       var ex = hit.side === 'r' ? hit.L : hit.side === 'l' ? hit.L + bw : p[0], ey = hit.side === 'b' ? hit.T : hit.side === 't' ? hit.T + bh : Math.max(hit.T, Math.min(p[1], hit.T + bh));
       var d = Math.hypot(ex - p[0], ey - p[1]) || 1, sx = p[0] + (ex - p[0]) / d * c._halo * .6, sy = p[1] + (ey - p[1]) / d * c._halo * .6;
       leads.insertAdjacentHTML('beforeend', '<line class="mk-lead" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/><circle class="mk-lead-end" cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r=".76"/>');
     });
+    /* Where the map is too small to label every country, the list under it shows them all. */
+    box.classList.toggle('cvm-all', miss > 0);
   }
   function countryMap(list){
     var box = $('covCty'); if(!box || !list || !list.length) return;
