@@ -209,13 +209,32 @@
       r.innerHTML = fq ? (nm ? nm + (nm === 1 ? ' vendor matches. Press Enter to open it.' : ' vendors match. Press Enter to open the first.') : 'No vendor matches this search.') : 'Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.'; return; }
     r.innerHTML = '<b>' + esc(v.name) + '</b> &middot; ' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs';
   }
+  /* The assessment under the field (December 1, 2026): one line for the vendor (name, channel, country,
+     models, SKUs, then the copy link), then one grid: labels on the left, and every bar starting on the same
+     line and ending on the same line, inside a measure that does not stretch on wide screens. */
+  function fieldPanel(v){
+    var mix = Object.keys(v.mix || {}).map(function(m){ return [m, +v.mix[m]]; }).sort(function(a, b){ return b[1] - a[1]; }), mt = mix.reduce(function(a, m){ return a + m[1]; }, 0) || 1;
+    var c = (v.contrib || []).slice().sort(function(a, b){ return b[1] - a[1]; });
+    var h = '<div class="cvp-r"><p class="cov-lbl">Tracked since</p><div class="cvp-c"><span class="cvp-t">' + esc(longDate(v.since)) + ', captured at source from the vendor&rsquo;s own published rates</span></div></div>'
+      + '<div class="cvp-r"><p class="cov-lbl">Models by modality</p><div class="cvp-c"><div class="cvp-g"><div class="cvs-bar cvp-mix">' + mix.map(function(m, i){ return '<i style="flex:' + m[1] + ' 1 0;background:' + (RAMP[i] || RAMP[5]) + '"></i>'; }).join('') + '</div></div>'
+      + '<p class="cvp-lg">' + mix.map(function(m, i){ return '<span><i style="background:' + (RAMP[i] || RAMP[5]) + '"></i>' + esc(m[0]) + ' <b>' + int(m[1]) + '</b></span>'; }).join('') + '</p></div></div>';
+    if(c.length){
+      h += '<div class="cvp-r"><p class="cov-lbl">Contribution to published indexes</p><div class="cvp-c"><div class="cvp-g cvp-hd"><span>Share of basket SKUs</span><span></span><span>Models in basket</span></div></div></div>';
+      c.forEach(function(r, i){ h += '<div class="cvp-r cvp-ix' + (i >= 5 ? ' cov-hide cvp-more' : '') + '"><div class="cvp-n">' + ixName(r[0]) + '</div><div class="cvp-c"><div class="cvp-g"><em><i style="width:' + Math.max(+r[1], .4).toFixed(2) + '%"></i></em><span>' + (+r[1]).toFixed(1) + '%</span><span><b>' + int(r[2]) + '</b> of ' + int(r[3]) + '</span></div></div></div>'; });
+    } else h += '<div class="cvp-r"><p class="cov-lbl">Index baskets</p><div class="cvp-c"><span class="cvp-t">' + esc(v.reason || 'This vendor’s prices are tracked, and its models are not yet admitted to an index basket.') + '</span></div></div>';
+    var p = document.createElement('div'); p.className = 'cvp'; p.id = 'v-' + slug(v); p.innerHTML = h;
+    if(c.length > 5){ var m = more('Show the other ' + (c.length - 5) + ' indexes', function(){ [].slice.call(p.querySelectorAll('.cvp-more')).forEach(function(e){ e.classList.remove('cov-hide'); }); m.remove(); }); m.className = 'cov-more cvs-more cvp-sh'; p.appendChild(m); }
+    return p;
+  }
   function fieldOpen(v, scroll){
     var slot = $('cvField') && $('cvField').querySelector('.cvf-pan'); if(!slot) return;
     fsel = fsel === v ? null : v; slot.innerHTML = '';
     if(fsel){ var hd = document.createElement('div'); hd.className = 'cvf-ph';
-      hd.innerHTML = logo(v) + '<div><b>' + esc(v.name) + '</b><span>' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs</span></div><button type="button" class="cvf-x" aria-label="Close">Close</button>';
-      hd.querySelector('.cvf-x').addEventListener('click', function(){ fieldOpen(fsel); });
-      slot.appendChild(hd); slot.appendChild(panel(v)); if(scroll) setTimeout(function(){ slot.scrollIntoView({ block:'nearest', behavior:'smooth' }); }, 60); }
+      hd.innerHTML = logo(v) + '<b>' + esc(v.name) + '</b><span>' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs</span><button type="button" class="cvf-cp">Copy link to this vendor</button>';
+      hd.querySelector('.cvf-cp').addEventListener('click', function(){ var url = location.origin + location.pathname + '#v-' + slug(v), b = this;
+        var ok = function(){ b.textContent = 'Link copied'; setTimeout(function(){ b.textContent = 'Copy link to this vendor'; }, 1600); };
+        if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function(){ history.replaceState(null, '', '#v-' + slug(v)); ok(); }); else { history.replaceState(null, '', '#v-' + slug(v)); ok(); } });
+      slot.appendChild(hd); slot.appendChild(fieldPanel(v)); if(scroll) setTimeout(function(){ slot.scrollIntoView({ block:'nearest', behavior:'smooth' }); }, 60); }
     fieldDraw();
   }
   function fieldInit(){
