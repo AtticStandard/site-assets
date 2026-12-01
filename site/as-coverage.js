@@ -146,21 +146,26 @@
      coverage assessment, or find a vendor by name). Type of model and country follow as one full-width
      strip each, the same width, with an even legend under it. Sections: At a glance, The market, By type
      of model, By country, Inclusion criteria. */
-  var ORDER = [['cov-g', 'At a glance'], ['cov-w', 'By country'], ['cov-c', 'The market'], ['cov-m', 'By type of model'], ['cov-i', 'Inclusion criteria']];
+  var ORDER = [['cov-g', 'At a glance'], ['cov-w', 'Countries'], ['cov-c', 'Vendors'], ['cov-m', 'Modalities'], ['cov-i', 'Inclusion criteria']];
+  /* Titles and subtitles as on the other inner pages: a plain noun title, then one sentence (December 1, 2026). */
+  var HEADS = { 'cov-g':['At a glance', 'Every list price is captured at source from the vendor that sets it, and verified before publication.'],
+                'cov-w':['Countries', 'Where the vendors behind the indexes are headquartered, each marked by its share of SKUs.'],
+                'cov-c':['Vendors', 'Every tracked vendor, sized by its SKUs and grouped by the channel that carries most of them.'],
+                'cov-m':['Modalities', 'Each modality is priced in the unit its vendors bill in, so prices are compared only within it.'],
+                'cov-i':['Inclusion criteria', 'What a vendor needs for its prices to enter coverage.'] };
   var CHO = ['Inference Platform', 'Model Developer', 'Cloud Marketplace', 'Neocloud'], FV = [], fsel = null, fq = '';
   function restructure(){
     var g = $('cov-g'); if(!g || $('cvField')) return;
     var host = g.parentNode, at = g.nextSibling;
     ORDER.slice(1).forEach(function(x){ var e = $(x[0]); if(e){ host.insertBefore(e, at); at = e.nextSibling; } });
     var v = $('cov-v'); if(v) v.parentNode.removeChild(v);
+    Object.keys(HEADS).forEach(function(id){ var e = $(id); if(!e) return; var h2 = e.querySelector('h2'), ld = e.querySelector('.cov-lede'); if(h2) h2.textContent = HEADS[id][0]; if(ld) ld.textContent = HEADS[id][1]; });
     var c = $('cov-c');
     if(c){
-      c.querySelector('h2').textContent = 'The market, vendor by vendor';
-      var ld = c.querySelector('.cov-lede'); if(ld) ld.innerHTML = 'Every tracked vendor, sized by its SKUs and placed in the channel that carries most of them. Prices are not shown here: Attic Standard publishes market indexes, not individual vendors&rsquo; prices.';
       [].slice.call(c.querySelectorAll('.cov-stk, #covChn')).forEach(function(e){ e.parentNode.removeChild(e); });
       var f = document.createElement('div'); f.className = 'cvf'; f.id = 'cvField';
       f.innerHTML = '<div class="cvf-cols"></div><div class="cvf-tools"><label class="cov-srch">' + LENS + '<input type="search" placeholder="Find a vendor" aria-label="Find a vendor" autocomplete="off"></label>'
-        + '<p class="cvf-read" aria-live="polite">Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.</p></div><div class="cvf-pan"></div>';
+        + '<p class="cvf-read" aria-live="polite">Select a vendor for its coverage assessment. Individual vendors&rsquo; prices are not shown: Attic Standard publishes market indexes.</p></div><div class="cvf-pan"></div>';
       c.insertBefore(f, c.querySelector('.cov-src'));
     }
     [['cov-m', 'covMod'], ['cov-w', 'covCty']].forEach(function(x){ var b = $(x[1]); if(b){ b.className = 'cvs'; b.innerHTML = ''; } });
@@ -207,7 +212,7 @@
   function fieldRead(v){
     var r = $('cvField') && $('cvField').querySelector('.cvf-read'); if(!r) return;
     if(!v){ var nm = FV.filter(function(x){ return String(x.name).toLowerCase().indexOf(fq) >= 0; }).length;
-      r.innerHTML = fq ? (nm ? nm + (nm === 1 ? ' vendor matches. Press Enter to open it.' : ' vendors match. Press Enter to open the first.') : 'No vendor matches this search.') : 'Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.'; return; }
+      r.innerHTML = fq ? (nm ? nm + (nm === 1 ? ' vendor matches. Press Enter to open it.' : ' vendors match. Press Enter to open the first.') : 'No vendor matches this search.') : 'Select a vendor for its coverage assessment. Individual vendors&rsquo; prices are not shown: Attic Standard publishes market indexes.'; return; }
     r.innerHTML = '<b>' + esc(v.name) + '</b> &middot; ' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs';
   }
   /* The assessment under the field (December 1, 2026): one line for the vendor (name, channel, country,
