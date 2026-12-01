@@ -275,6 +275,7 @@
               'Netherlands':[4.9, 52.37, 'Amsterdam'], 'South Korea':[126.98, 37.57, 'Seoul'], 'United Kingdom':[-0.13, 51.51, 'London'], 'Japan':[139.69, 35.69, 'Tokyo'],
               'Singapore':[103.8, 1.35, 'Singapore'], 'Italy':[12.5, 41.9, 'Rome'], 'Russia':[94.7, 59.6, 'Russia'], 'India':[77.2, 28.6, 'New Delhi'],
               'Luxembourg':[6.13, 49.61, 'Luxembourg'], 'Canada':[-75.7, 45.4, 'Ottawa'], 'Israel':[35.2, 31.8, 'Jerusalem'] };
+  function shr(v, t){ var x = 100 * v / t; return x < .05 ? '&lt;0.1%' : x.toFixed(1) + '%'; }
   function capXY(n){ var c = CAP[n]; return c ? [474.9 + 2.794 * c[0], 234.7 - 2.794 * c[1]] : null; }
   function mapLabels(box, list, tot){
     var w = box.querySelector('.cvm-w'), layer = box.querySelector('.cvm-l'), leads = box.querySelector('.cvm-leads'), svg = box.querySelector('svg');
@@ -314,7 +315,7 @@
     list.forEach(function(c){ lit[c.country] = c; var f = Math.sqrt(c.skus / mx); c._halo = f < .2 ? 7.1 : 7.1 + 22.6 * f; c._ring = c._halo * .512; c._core = Math.max(2, 2 + 3.2 * f); });
     box.className = 'cvm';
     box.innerHTML = '<div class="cvm-w"><svg class="cvm-svg" viewBox="-8 -8 1016 407" role="img" aria-label="Countries where tracked vendors are headquartered, each marked on its capital and sized by its SKUs"></svg><div class="cvm-l"></div></div>'
-      + '<div class="cvm-list">' + list.map(function(c){ return '<div><b>' + esc(c.country) + '</b><span>' + (100 * c.skus / tot).toFixed(1) + '% of SKUs &middot; ' + int(c.vendors) + ' vendor' + (+c.vendors === 1 ? '' : 's') + '</span></div>'; }).join('') + '</div>';
+      + '<div class="cvm-list">' + list.map(function(c){ return '<div><b>' + esc(c.country) + '</b><span>' + shr(c.skus, tot) + ' of SKUs &middot; ' + int(c.vendors) + ' vendor' + (+c.vendors === 1 ? '' : 's') + '</span></div>'; }).join('') + '</div>';
     var base = SRC.replace(/\/site\/[^\/]*$/, '/site/data/world-geometry.json');
     fetch(base).then(function(r){ return r.json(); }).then(function(g){
       var svg = box.querySelector('svg'), h = '<g>';
