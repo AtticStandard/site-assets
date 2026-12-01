@@ -66,31 +66,32 @@
      tabs the homepage shows. Each tab is its own section: the question it answers, what a subscriber gets
      in it, who uses it for what, at most one link, and the same screen the homepage shows, kept moderate.
      The overview list and the pricing intelligence figures leave the page (coverage lives on Coverage). */
+  /* Ordered from the market to the contract, as on the homepage. */
   var TABS = [
-    { id:'tml-t1', n:'Contract tracking and settlement', c:'Contract settlement', q:'Is this period’s bill right?',
-      d:'Once a contract is priced on the Clause, its page in the Terminal settles each period from the published index, so both sides work from the same figures.',
-      g:['The value settled each period, against the value signed', 'Each part of the price beside its own index level', 'Every bill since signing, against the fixed price at signing', 'The terms as signed, and how much of the term has run'],
-      w:[['Buyer', 'Checks each bill against the published index level before paying it.'], ['Vendor', 'Issues each invoice from the same figure the buyer checks it against.'], ['Advisor', 'Shows a client how a drafted clause settles, period by period.']],
-      img:'contracts-settlement.jpg', bar:'Terminal · Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
-      alt:'The Terminal view of a simulated contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill against the fixed price at signing' },
-    { id:'tml-t2', n:'Pricing history', c:'Pricing history', q:'What has this model cost since we signed?',
-      d:'The record behind every price in your contract: how each model’s market price has moved since it went on sale, with your own rate against it.',
-      g:['The market price of each model at every publication', 'The range between the lowest and highest vendor', 'Your own rate drawn against the market', 'Every lasting price change, dated, with its size'],
-      w:[['Buyer', 'Sees whether a rate kept pace with the market before it comes up for renewal.'], ['Vendor', 'Sees how its list price moved against everyone selling the same model.'], ['Advisor', 'Documents the price history behind a renewal or a dispute.']],
-      img:'models-history.jpg', bar:'Terminal · Models · Price history', l:null,
-      alt:'The Terminal price history for one model: the market price at each publication, the range across vendors and your own price against it' },
-    { id:'tml-t3', n:'Vendor comparison', c:'Vendor comparison', q:'Who sells this model for less, and where does our rate rank?',
+    { id:'tml-t1', n:'Market landscape', c:'Market landscape', q:'How settled are prices in this part of the market?',
+      d:'The structure behind each index, so you know how much a segment’s prices tend to move before you commit to it.',
+      g:['How many vendors compete, by type of vendor', 'How far their prices differ for the same model', 'How concentrated the segment is among its largest vendors', 'How often prices change, and by how much'],
+      w:[['Buyer', 'Judges how much a segment’s prices move before committing for longer.'], ['Vendor', 'Sees how crowded its segment is and how often rivals reprice.'], ['Advisor', 'Explains a segment’s price risk to a client.']],
+      img:'indexes-behavior.jpg', bar:'Terminal · Indexes · Flagship', l:['How to read the inference market', '/primer'],
+      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration and repricing' },
+    { id:'tml-t2', n:'Vendor comparison', c:'Vendor comparison', q:'Who sells this model for less, and where does our rate rank?',
       d:'Before you sign or renew, the whole market for the model you are buying, not one vendor’s list.',
       g:['Every vendor selling the same model, lowest price first', 'Your own rate as a marked row among them', 'Each listing as published: plan, unit, price and source', 'The model’s specifications beside its prices'],
       w:[['Buyer', 'Checks a quoted rate against every vendor before signing.'], ['Vendor', 'Sees where its price ranks for each model it sells.'], ['Advisor', 'Benchmarks a client’s quote against the market.']],
       img:'models-vendors.jpg', bar:'Terminal · Models · Vendors', l:null,
       alt:'The Terminal table for one model: every vendor, lowest price first, with your own price as a marked row among them' },
-    { id:'tml-t4', n:'Market landscape', c:'Market landscape', q:'How settled are prices in this part of the market?',
-      d:'The structure behind each index, so you know how much a segment’s prices tend to move before you commit to it.',
-      g:['How many vendors compete, by type of vendor', 'How far their prices differ for the same model', 'How concentrated the segment is among its largest vendors', 'How often prices change, and by how much'],
-      w:[['Buyer', 'Judges how much a segment’s prices move before committing for longer.'], ['Vendor', 'Sees how crowded its segment is and how often rivals reprice.'], ['Advisor', 'Explains a segment’s price risk to a client.']],
-      img:'indexes-behavior.jpg', bar:'Terminal · Indexes · Flagship', l:['How to read the inference market', '/primer'],
-      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration and repricing' }];
+    { id:'tml-t3', n:'Pricing history', c:'Pricing history', q:'What has this model cost since we signed?',
+      d:'The record behind every price in your contract: how each model’s market price has moved since it went on sale, with your own rate against it.',
+      g:['The market price of each model at every publication', 'The range between the lowest and highest vendor', 'Your own rate drawn against the market', 'Every lasting price change, dated, with its size'],
+      w:[['Buyer', 'Sees whether a rate kept pace with the market before it comes up for renewal.'], ['Vendor', 'Sees how its list price moved against everyone selling the same model.'], ['Advisor', 'Documents the price history behind a renewal or a dispute.']],
+      img:'models-history.jpg', bar:'Terminal · Models · Price history', l:null,
+      alt:'The Terminal price history for one model: the market price at each publication, the range across vendors and your own price against it' },
+    { id:'tml-t4', n:'Contract tracking and settlement', c:'Contract settlement', q:'Is this period’s bill right?',
+      d:'Once a contract is priced on the Clause, its page in the Terminal settles each period from the published index, so both sides work from the same figures.',
+      g:['The value settled each period, against the value signed', 'Each part of the price beside its own index level', 'Every bill since signing, against the fixed price at signing', 'The terms as signed, and how much of the term has run'],
+      w:[['Buyer', 'Checks each bill against the published index level before paying it.'], ['Vendor', 'Issues each invoice from the same figure the buyer checks it against.'], ['Advisor', 'Shows a client how a drafted clause settles, period by period.']],
+      img:'contracts-settlement.jpg', bar:'Terminal · Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
+      alt:'The Terminal view of a simulated contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function sections(){
     var o = $('tml-o'), sub = $('tml-s'); if(!o || !sub || !SRC || $('tml-t1')) return;
