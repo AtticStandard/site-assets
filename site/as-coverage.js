@@ -266,29 +266,67 @@
     box.innerHTML = '<div class="cvk-st">' + segs.map(function(x, i){ return '<i style="width:calc(' + (100 * x.v / tot).toFixed(2) + '% - 3px);background:' + (RAMP[i] || RAMP[5]) + '"></i>'; }).join('') + '</div>'
       + '<div class="cvk-key">' + segs.map(function(x, i){ return '<span class="k"><s style="background:' + (RAMP[i] || RAMP[5]) + '"></s>' + esc(x.n) + ' <b>' + (100 * x.v / tot).toFixed(1) + '%</b> <u>' + x.d + '</u></span>'; }).join('') + '</div>';
   }
-  /* By country: the map of the Indexes page. Every country with a tracked vendor is lit; the six largest by
-     SKUs are labelled on the map, as on the Indexes page; all of them are listed under it. Anchors and
-     label places are in the map's own units (viewBox -8 -8 1016 407). */
-  var MAPL = { 'United States':[222, 128, 160, 158], 'China':[770, 130, 722, 156], 'France':[484, 103, 466, 118, 1], 'Germany':[505, 92, 548, 62],
-               'Netherlands':[491, 89, 478, 30, 1], 'South Korea':[831, 132, 878, 118] };
+  /* By country: the map of the Indexes page, drawn the same way. Countries with a tracked vendor are lit; a
+     marker sits on each capital, sized by the country's SKUs (core, ring and halo, with the pulse), and each
+     marker carries a label on a lead, placed where it collides with no other label or marker. The map is
+     equirectangular (x = 474.9 + 2.794 lon, y = 234.7 - 2.794 lat, viewBox -8 -8 1016 407). On tablets and
+     phones the labels give way to the list under the map, as on the Indexes page. */
+  var CAP = { 'United States':[-77.04, 38.9, 'Washington DC'], 'China':[116.4, 39.9, 'Beijing'], 'France':[2.35, 48.86, 'Paris'], 'Germany':[13.4, 52.52, 'Berlin'],
+              'Netherlands':[4.9, 52.37, 'Amsterdam'], 'South Korea':[126.98, 37.57, 'Seoul'], 'United Kingdom':[-0.13, 51.51, 'London'], 'Japan':[139.69, 35.69, 'Tokyo'],
+              'Singapore':[103.8, 1.35, 'Singapore'], 'Italy':[12.5, 41.9, 'Rome'], 'Russia':[94.7, 59.6, 'Russia'], 'India':[77.2, 28.6, 'New Delhi'],
+              'Luxembourg':[6.13, 49.61, 'Luxembourg'], 'Canada':[-75.7, 45.4, 'Ottawa'], 'Israel':[35.2, 31.8, 'Jerusalem'] };
+  function capXY(n){ var c = CAP[n]; return c ? [474.9 + 2.794 * c[0], 234.7 - 2.794 * c[1]] : null; }
+  function mapLabels(box, list, tot){
+    var w = box.querySelector('.cvm-w'), layer = box.querySelector('.cvm-l'), leads = box.querySelector('.cvm-leads'), svg = box.querySelector('svg');
+    if(!w || !layer || !svg || getComputedStyle(layer).display === 'none') return;
+    var sc = svg.getBoundingClientRect().width / 1016; if(!sc) return;
+    var placed = [], marks = list.map(function(c){ var p = capXY(c.country); return p ? { x:p[0], y:p[1], r:c._halo * .55 } : null; }).filter(Boolean);
+    layer.innerHTML = ''; leads.innerHTML = '';
+    list.forEach(function(c){
+      var p = capXY(c.country); if(!p) return;
+      var el = document.createElement('span'); el.className = 'cvm-lb';
+      el.innerHTML = '<span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span>';
+      layer.appendChild(el);
+      var bw = el.offsetWidth / sc, bh = el.offsetHeight / sc, g = c._halo * .6 + 4, hit = null;
+      var cand = [[0, g + 12, 'b'], [0, -(g + 12) - bh, 't'], [g + 14, -bh / 2, 'r'], [-(g + 14) - bw, -bh / 2, 'l'], [0, g + 40, 'b'], [0, -(g + 40) - bh, 't'],
+                  [g + 46, -bh / 2, 'r'], [-(g + 46) - bw, -bh / 2, 'l'], [g + 30, g + 26, 'r'], [-(g + 30) - bw, g + 26, 'l'], [g + 30, -(g + 26) - bh, 'r'], [-(g + 30) - bw, -(g + 26) - bh, 'l'],
+                  [-(g + 80) - bw, -bh / 2, 'l'], [g + 80, -bh / 2, 'r'], [0, -(g + 70) - bh, 't'], [0, g + 70, 'b']];
+      for(var i = 0; i < cand.length && !hit; i++){
+        var k = cand[i], L = k[2] === 'b' || k[2] === 't' ? p[0] - bw / 2 : p[0] + k[0], T = k[2] === 'b' || k[2] === 't' ? p[1] + k[1] : p[1] + k[1];
+        var R = { l:L - 3, t:T - 3, r:L + bw + 3, b:T + bh + 3 };
+        if(R.l < -8 || R.r > 1008 || R.t < -8 || R.b > 399) continue;
+        var bad = placed.some(function(q){ return R.l < q.r && q.l < R.r && R.t < q.b && q.t < R.b; })
+          || marks.some(function(m){ return m.x + m.r > R.l && m.x - m.r < R.r && m.y + m.r > R.t && m.y - m.r < R.b; });
+        if(!bad) hit = { L:L, T:T, R:R, side:k[2] };
+      }
+      if(!hit){ layer.removeChild(el); return; }
+      placed.push(hit.R);
+      el.style.left = ((hit.L + 8) / 1016 * 100).toFixed(3) + '%'; el.style.top = ((hit.T + 8) / 407 * 100).toFixed(3) + '%';
+      var ex = hit.side === 'r' ? hit.L : hit.side === 'l' ? hit.L + bw : p[0], ey = hit.side === 'b' ? hit.T : hit.side === 't' ? hit.T + bh : Math.max(hit.T, Math.min(p[1], hit.T + bh));
+      var d = Math.hypot(ex - p[0], ey - p[1]) || 1, sx = p[0] + (ex - p[0]) / d * c._halo * .6, sy = p[1] + (ey - p[1]) / d * c._halo * .6;
+      leads.insertAdjacentHTML('beforeend', '<line class="mk-lead" x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/><circle class="mk-lead-end" cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r=".76"/>');
+    });
+  }
   function countryMap(list){
     var box = $('covCty'); if(!box || !list || !list.length) return;
     list = list.slice().sort(function(a, b){ return b.skus - a.skus; });
-    var tot = list.reduce(function(a, c){ return a + +c.skus; }, 0), lit = {};
-    list.forEach(function(c){ lit[c.country] = c; });
+    var tot = list.reduce(function(a, c){ return a + +c.skus; }, 0), mx = +list[0].skus, lit = {};
+    list.forEach(function(c){ lit[c.country] = c; var f = Math.sqrt(c.skus / mx); c._halo = f < .2 ? 7.1 : 7.1 + 22.6 * f; c._ring = c._halo * .512; c._core = Math.max(2, 2 + 3.2 * f); });
     box.className = 'cvm';
-    box.innerHTML = '<div class="cvm-w"><svg class="cvm-svg" viewBox="-8 -8 1016 407" role="img" aria-label="Countries where tracked vendors are headquartered"></svg><div class="cvm-l"></div></div>'
+    box.innerHTML = '<div class="cvm-w"><svg class="cvm-svg" viewBox="-8 -8 1016 407" role="img" aria-label="Countries where tracked vendors are headquartered, each marked on its capital and sized by its SKUs"></svg><div class="cvm-l"></div></div>'
       + '<div class="cvm-list">' + list.map(function(c){ return '<div><b>' + esc(c.country) + '</b><span>' + (100 * c.skus / tot).toFixed(1) + '% of SKUs &middot; ' + int(c.vendors) + ' vendor' + (+c.vendors === 1 ? '' : 's') + '</span></div>'; }).join('') + '</div>';
     var base = SRC.replace(/\/site\/[^\/]*$/, '/site/data/world-geometry.json');
     fetch(base).then(function(r){ return r.json(); }).then(function(g){
       var svg = box.querySelector('svg'), h = '<g>';
-      Object.keys(g).forEach(function(n){ h += '<path class="cvm-c' + (lit[n] ? ' lit' : '') + '" d="' + g[n] + '"><title>' + esc(n) + '</title></path>'; });
-      h += '</g><g class="cvm-leads">';
-      var lab = '';
-      list.slice(0, 6).forEach(function(c){ var m = MAPL[c.country]; if(!m) return;
-        h += '<line x1="' + m[0] + '" y1="' + m[1] + '" x2="' + m[2] + '" y2="' + m[3] + '"/><circle cx="' + m[0] + '" cy="' + m[1] + '" r="2"/>';
-        lab += '<span class="cvm-lb" style="left:' + ((m[2] + 8) / 1016 * 100).toFixed(3) + '%;top:' + ((m[3] + 8) / 407 * 100).toFixed(3) + '%' + (m[4] ? ';transform:translateX(-100%)' : '') + '"><span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span></span>'; });
-      svg.innerHTML = h + '</g>'; box.querySelector('.cvm-l').innerHTML = lab;
+      Object.keys(g).forEach(function(n){ h += '<path class="cvm-c' + (lit[n] ? ' lit' : '') + '" d="' + g[n] + '"></path>'; });
+      h += '</g><g class="cvm-leads"></g><g class="cvm-marks">';
+      list.forEach(function(c, i){ var p = capXY(c.country); if(!p) return; var x = p[0].toFixed(1), y = p[1].toFixed(1);
+        h += '<g><title>' + esc(c.country + ' (' + CAP[c.country][2] + ') · ' + int(c.skus) + ' SKUs · ' + (100 * c.skus / tot).toFixed(1) + '% of SKUs · ' + c.vendors + ' vendors') + '</title>'
+          + '<circle class="mk-pulse" cx="' + x + '" cy="' + y + '" r="' + c._core.toFixed(1) + '" style="animation-delay:' + (i * .26).toFixed(2) + 's"/><circle class="mk-halo" cx="' + x + '" cy="' + y + '" r="' + c._halo.toFixed(1) + '"/>'
+          + '<circle class="mk-ring" vector-effect="non-scaling-stroke" cx="' + x + '" cy="' + y + '" r="' + c._ring.toFixed(1) + '"/><circle class="mk-core" cx="' + x + '" cy="' + y + '" r="' + c._core.toFixed(1) + '"/></g>'; });
+      svg.innerHTML = h + '</g>';
+      var run = function(){ mapLabels(box, list, tot); }; run();
+      if(window.ResizeObserver){ var lw = 0; new ResizeObserver(function(){ var ww = svg.getBoundingClientRect().width; if(Math.abs(ww - lw) > 4){ lw = ww; run(); } }).observe(svg); }
     }).catch(function(){ var w = box.querySelector('.cvm-w'); if(w) w.parentNode.removeChild(w); });
   }
   function stripsA(p){
