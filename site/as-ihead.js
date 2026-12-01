@@ -49,6 +49,19 @@
     if(history.replaceState) history.replaceState(null, '', '#' + id);
   }, true);
 
+  /* Layout fixes from the pre-launch review at phone, tablet and desktop widths (December 1, 2026), loaded on
+     every page: the homepage Terminal section's column could not shrink below its content on phones; the
+     index market selector ran past the screen on phones (it now scrolls within itself, like the driver tabs);
+     the Terminal page's subscription table kept every cell on one line at tablet widths. */
+  (function(){
+    if(document.getElementById('asSiteFix')) return;
+    var fx = document.createElement('style'); fx.id = 'asSiteFix';
+    fx.textContent = '@media (max-width:991px){body #hpTerm .as-tm{grid-template-columns:minmax(0,1fr)}body #hpTerm .as-tm-l{min-width:0}}'
+      + '@media (max-width:767px){body .isel-mk{max-width:100%;overflow-x:auto;scrollbar-width:none}body .isel-mk::-webkit-scrollbar{display:none}body .isel-mk>*{flex:none}}'
+      + '@media (max-width:1199px){body .tml-tb2.tml-set>div{white-space:normal}}';
+    (document.head || document.documentElement).appendChild(fx);
+  })();
+
   var key = MAP[location.pathname.replace(/\/+$/, '')];
   if(!key) return;
 
