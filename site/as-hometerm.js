@@ -17,13 +17,13 @@ var ONECOL = window.matchMedia ? window.matchMedia('(max-width:991px)') : { matc
 /* Order (December 1, 2026): from the market to the contract, the way a buyer works: the market landscape,
    then vendors, then a model's history, ending on contract settlement. */
 var PTS = [
-  { n:'Market landscape', d:'How each part of the market is structured: how many vendors compete in it, how far their prices differ and how often they change them.',
+  { n:'Market landscape', d:'The conditions behind each index: the depth of vendor competition and the stability of prices over time.',
     img:'indexes-behavior.jpg', t:'Terminal · Indexes · Flagship', alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration, repricing and volatility' },
-  { n:'Vendor comparison', d:'Every vendor selling the same model, ranked by price, with your rate among them, so you know where it sits before you sign or renew.',
+  { n:'Vendor comparison', d:'Every listing for a given model, with your rate positioned among them, ahead of signature or renewal.',
     img:'models-vendors.jpg', t:'Terminal · Models · Week of November 23, 2026', alt:'The Terminal week table for one model: every vendor, cheapest first, with the subscriber’s own price as a marked row among them' },
-  { n:'Pricing history', d:'How the market price of each model you buy has moved since it went on sale, with your own rate drawn against it.',
+  { n:'Pricing history', d:'The market price of each model from first listing to the latest publication, with your rate set against it.',
     img:'models-history.jpg', t:'Terminal · Models · Price history', alt:'The Terminal price history for one model: the market price by week, the range across vendors and the subscriber’s own price as a dashed line' },
-  { n:'Contract tracking and settlement', c:1, d:'Once a contract is priced on the Clause, the Terminal settles each period from the published index and shows each bill against the price you signed.',
+  { n:'Contract tracking and settlement', c:1, d:'For contracts priced on the Clause, settlement at every billing date, with buyer and vendor working from the same figures.',
     img:'contracts-settlement.jpg', t:'Terminal · Contracts', alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and each bill under the Clause against the fixed price' }];
 
 /* The section's styles, kept with it (homepage only). */
