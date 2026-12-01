@@ -160,6 +160,9 @@
     ORDER.slice(1).forEach(function(x){ var e = $(x[0]); if(e){ host.insertBefore(e, at); at = e.nextSibling; } });
     var v = $('cov-v'); if(v) v.parentNode.removeChild(v);
     Object.keys(HEADS).forEach(function(id){ var e = $(id); if(!e) return; var h2 = e.querySelector('h2'), ld = e.querySelector('.cov-lede'); if(h2) h2.textContent = HEADS[id][0]; if(ld) ld.textContent = HEADS[id][1]; });
+    /* Source lines name what each section counts. */
+    [['cov-w', 'vendors and SKUs by country'], ['cov-c', 'vendors and SKUs by channel'], ['cov-m', 'SKUs by modality']].forEach(function(x){ var e = $(x[0]), sr = e && e.querySelector('.cov-src'); if(!sr) return;
+      var d = sr.querySelector('.cov-d'), dt = d ? d.textContent : ''; sr.innerHTML = 'Source: Attic Standard, ' + x[1] + ' as of <span class="cov-d">' + esc(dt) + '</span>. Figures update with each index publication.'; });
     var c = $('cov-c');
     if(c){
       [].slice.call(c.querySelectorAll('.cov-stk, #covChn')).forEach(function(e){ e.parentNode.removeChild(e); });
@@ -337,7 +340,7 @@
   }
   function stripsA(p){
     var md = (p.modalities || []).slice().sort(function(a, b){ return b.skus - a.skus; });
-    stackA('covMod', md.map(function(m){ return { n:m.modality, v:+m.skus, d:int(m.skus) + ' SKUs, ' + esc((UNITS[m.modality] || '').replace(/: .*/, '').toLowerCase()) }; }));
+    stackA('covMod', md.map(function(m){ return { n:m.modality, v:+m.skus, d:int(m.skus) + ' SKUs' }; }));
     countryMap(p.countries);
   }
 
