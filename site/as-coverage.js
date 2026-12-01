@@ -205,7 +205,8 @@
   }
   function fieldRead(v){
     var r = $('cvField') && $('cvField').querySelector('.cvf-read'); if(!r) return;
-    if(!v){ r.innerHTML = fq ? FV.filter(function(x){ return String(x.name).toLowerCase().indexOf(fq) >= 0; }).length + ' vendors match. Press Enter to open the first.' : 'Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.'; return; }
+    if(!v){ var nm = FV.filter(function(x){ return String(x.name).toLowerCase().indexOf(fq) >= 0; }).length;
+      r.innerHTML = fq ? (nm ? nm + (nm === 1 ? ' vendor matches. Press Enter to open it.' : ' vendors match. Press Enter to open the first.') : 'No vendor matches this search.') : 'Each block is one vendor, sized by its SKUs. Select a vendor for its coverage assessment.'; return; }
     r.innerHTML = '<b>' + esc(v.name) + '</b> &middot; ' + esc((CH[v.channel] || [v.channel])[0]) + ' &middot; ' + esc(v.country || '') + ' &middot; ' + int(v.models) + ' models &middot; ' + int(v.skus) + ' SKUs';
   }
   function fieldOpen(v, scroll){
