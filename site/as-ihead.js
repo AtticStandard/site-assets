@@ -52,13 +52,17 @@
   /* Layout fixes from the pre-launch review at phone, tablet and desktop widths (December 1, 2026), loaded on
      every page: the homepage Terminal section's column could not shrink below its content on phones; the
      index market selector ran past the screen on phones (it now scrolls within itself, like the driver tabs);
-     the Terminal page's subscription table kept every cell on one line at tablet widths. */
+     the Terminal page's subscription table kept every cell on one line at tablet widths; on the Coverage page
+     at tablet widths the vendor type selector ran under the contents list and the vendor directory squeezed
+     the vendor name to nothing (the channel column now drops there, as on phones). */
   (function(){
     if(document.getElementById('asSiteFix')) return;
     var fx = document.createElement('style'); fx.id = 'asSiteFix';
     fx.textContent = '@media (max-width:991px){body #hpTerm .as-tm{grid-template-columns:minmax(0,1fr)}body #hpTerm .as-tm-l{min-width:0}}'
       + '@media (max-width:767px){body .isel-mk{max-width:100%;overflow-x:auto;scrollbar-width:none}body .isel-mk::-webkit-scrollbar{display:none}body .isel-mk>*{flex:none}}'
-      + '@media (max-width:1199px){body .tml-tb2.tml-set>div{white-space:normal}}';
+      + '@media (max-width:1199px){body .tml-tb2.tml-set>div{white-space:normal}}'
+      + '@media (min-width:768px) and (max-width:991px){body .cov-vtw{overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}body .cov-vtw::-webkit-scrollbar{display:none}'
+      +   'body .cov-vd{grid-template-columns:38px minmax(0,1fr) 120px 64px 64px 72px 20px}body .cov-vd>:nth-child(8n+3){display:none}body .cov-vd>.cov-nm{min-width:0;white-space:normal;line-height:1.3}body .cov-vd>.cov-nm *{white-space:normal}}';
     (document.head || document.documentElement).appendChild(fx);
   })();
 
