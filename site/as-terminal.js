@@ -66,7 +66,8 @@
      tabs the homepage shows. Each tab is its own section: the question it answers, what a subscriber gets
      in it, who uses it for what, at most one link, and the same screen the homepage shows, kept moderate.
      The overview list and the pricing intelligence figures leave the page (coverage lives on Coverage). */
-  /* Ordered from the market to the contract, as on the homepage. */
+  /* Ordered from the market to the contract, as on the homepage. Each section is titled with the view's name,
+     its question is the subtitle, and its contents answer it (December 1, 2026); d is the homepage description. */
   var TABS = [
     { id:'tml-t1', n:'Market landscape', c:'Market landscape', q:'Which market segments carry the greatest price risk?',
       d:'The conditions behind each index: the depth of vendor competition and the stability of prices over time.',
@@ -98,7 +99,7 @@
     var IMG = SRC.replace(/\/site\/[^\/]*$/, '/site/img/terminal/'), host = sub.parentNode;
     TABS.forEach(function(t, i){
       var s = document.createElement('section'); s.className = 'tml-blk tml-tb'; s.id = t.id;
-      s.innerHTML = '<div class="tml-ta"><p class="tml-lbl">' + esc(t.n) + '</p><h2>' + esc(t.q) + '</h2><p class="tml-ld">' + esc(t.d) + '</p>'
+      s.innerHTML = '<div class="tml-ta"><h2>' + esc(t.n) + '</h2><p class="tml-ld">' + esc(t.q) + '</p>'
         + '<p class="tml-lbl tml-sl">In this view</p><ul class="tml-gets">' + t.g.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
         + '<p class="tml-lbl tml-sl">Used by</p><div class="tml-wu">' + t.w.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join('') + '</div>'
         + (t.l ? '<a class="tml-more" href="' + t.l[1] + '">' + esc(t.l[0]) + ' →</a>' : '') + '</div>'
