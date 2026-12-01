@@ -473,3 +473,31 @@ select.cov-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
   .cvs-lg b{font-size:20px}
   .cvf-tools .cov-srch{width:100%}
 }
+/* By type of model: the composition stack and key of the Indexes page. */
+.cvk-st{display:flex;gap:var(--s1);height:14px}
+.cvk-st i{display:block;height:100%;border-radius:3px;min-width:2px}
+.cvk-key{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin-top:var(--s4)}
+.cvk-key .k{display:flex;align-items:baseline;gap:var(--s2);font-size:var(--fs-ui);color:var(--l4)}
+.cvk-key .k s{width:8px;height:8px;border-radius:2px;display:inline-block;text-decoration:none}
+.cvk-key .k b{color:var(--l1);font-weight:600;font-variant-numeric:tabular-nums}
+.cvk-key .k u{text-decoration:none;font-size:13px;color:var(--l4)}
+/* By country: the map of the Indexes page, with its labels and leads; the full list under it. */
+.cvm{display:flex;flex-direction:column;gap:var(--s5)}
+.cvm-w{position:relative}
+.cvm-svg{display:block;width:100%;height:auto}
+.cvm-c{fill:var(--surface-raised);stroke:var(--surface-raised);stroke-width:.4;stroke-linejoin:round}
+.cvm-c.lit{fill:rgb(42,85,169);stroke:rgb(42,85,169)}
+.cvm-leads line{stroke:var(--l5);stroke-width:.9}
+.cvm-leads circle{fill:var(--l2)}
+.cvm-l{position:absolute;inset:0;pointer-events:none}
+.cvm-lb{position:absolute;font-family:var(--font-sans);font-size:var(--fs-label);line-height:14px;white-space:nowrap;background:rgba(24,26,31,.88);border-radius:4px;padding:3px 7px}
+.cvm-lb .n{display:block;color:var(--l2);font-weight:600;letter-spacing:.4px}
+.cvm-lb .r{display:block;margin-top:3px;font-size:var(--fs-label);color:var(--l4);line-height:13px}
+.cvm-lb .v{color:var(--l1);font-weight:600;font-variant-numeric:tabular-nums}
+.cvm-lb .s{color:var(--l5)}
+.cvm-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4) var(--s5)}
+.cvm-list>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cvm-list b{font-size:13px;font-weight:600;color:var(--l2)}
+.cvm-list span{font-size:12px;color:var(--l4);font-variant-numeric:tabular-nums}
+@media (max-width:991px){.cvm-l,.cvm-leads{display:none}.cvm-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.cvm-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

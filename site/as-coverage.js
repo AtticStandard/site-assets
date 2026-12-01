@@ -5,6 +5,7 @@
    even if the data cannot be loaded. */
 (function(){
   'use strict';
+  var SRC = (document.currentScript && document.currentScript.src) || '';
   var API = 'https://jonncmzxvxzwyaznokba.supabase.co/rest/v1/rpc/get_coverage_page', KEY = 'sb_publishable_SHTwtIYuHKMP3W5fhrwx2A_Byi9IVtF';
   var MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var CH = { 'Model Developer':['Model developer','Model developers','Their own models, at their own list price','#C9CDD3',0],
@@ -145,7 +146,7 @@
      coverage assessment, or find a vendor by name). Type of model and country follow as one full-width
      strip each, the same width, with an even legend under it. Sections: At a glance, The market, By type
      of model, By country, Inclusion criteria. */
-  var ORDER = [['cov-g', 'At a glance'], ['cov-c', 'The market'], ['cov-m', 'By type of model'], ['cov-w', 'By country'], ['cov-i', 'Inclusion criteria']];
+  var ORDER = [['cov-g', 'At a glance'], ['cov-w', 'By country'], ['cov-c', 'The market'], ['cov-m', 'By type of model'], ['cov-i', 'Inclusion criteria']];
   var CHO = ['Inference Platform', 'Model Developer', 'Cloud Marketplace', 'Neocloud'], FV = [], fsel = null, fq = '';
   function restructure(){
     var g = $('cov-g'); if(!g || $('cvField')) return;
@@ -256,21 +257,44 @@
     var hsh = location.hash.replace(/^#v-/, ''), hit = hsh && FV.filter(function(v){ return slug(v) === hsh; })[0];
     if(hit) setTimeout(function(){ fieldOpen(hit, true); }, 200);
   }
-  function stripA(id, segs, rest){
+  /* By type of model: the composition stack of the Indexes page (14px, parts largest first in --bar-1..,
+     a 4px gap), with its key under it: swatch, name, share, then the SKUs and the unit. */
+  function stackA(id, segs){
     var box = $(id); if(!box || !segs.length) return;
-    var tot = segs.reduce(function(a, x){ return a + x.v; }, 0), n = Math.max(segs.length, 4);
-    box.innerHTML = '<div class="cvs-bar">' + segs.map(function(x, i){ return '<i style="flex:' + x.v + ' 1 0;background:' + (RAMP[i] || RAMP[5]) + '" title="' + esc(x.n) + '"></i>'; }).join('') + '</div>'
-      + '<div class="cvs-lg" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + segs.map(function(x, i){ return '<div><b><i style="background:' + (RAMP[i] || RAMP[5]) + '"></i>' + (100 * x.v / tot).toFixed(1) + '%</b><p class="cov-lbl">' + esc(x.n) + '</p><span>' + x.d + '</span></div>'; }).join('') + '</div>';
-    if(rest && rest.length){ var r = document.createElement('p'); r.className = 'cvs-rest cov-hide'; r.innerHTML = rest.map(function(x){ return '<span><b>' + (100 * x.v / tot).toFixed(1) + '%</b> ' + esc(x.n) + '</span>'; }).join('');
-      box.appendChild(r); var m = more('Show the ' + rest.length + ' other countries', function(){ r.classList.remove('cov-hide'); m.remove(); }); m.className = 'cov-more cvs-more'; box.appendChild(m); }
+    var tot = segs.reduce(function(a, x){ return a + x.v; }, 0);
+    box.className = 'cvk';
+    box.innerHTML = '<div class="cvk-st">' + segs.map(function(x, i){ return '<i style="width:calc(' + (100 * x.v / tot).toFixed(2) + '% - 3px);background:' + (RAMP[i] || RAMP[5]) + '"></i>'; }).join('') + '</div>'
+      + '<div class="cvk-key">' + segs.map(function(x, i){ return '<span class="k"><s style="background:' + (RAMP[i] || RAMP[5]) + '"></s>' + esc(x.n) + ' <b>' + (100 * x.v / tot).toFixed(1) + '%</b> <u>' + x.d + '</u></span>'; }).join('') + '</div>';
+  }
+  /* By country: the map of the Indexes page. Every country with a tracked vendor is lit; the six largest by
+     SKUs are labelled on the map, as on the Indexes page; all of them are listed under it. Anchors and
+     label places are in the map's own units (viewBox -8 -8 1016 407). */
+  var MAPL = { 'United States':[222, 128, 160, 158], 'China':[770, 130, 722, 156], 'France':[484, 103, 388, 112], 'Germany':[505, 92, 548, 62],
+               'Netherlands':[491, 89, 430, 40], 'South Korea':[831, 132, 878, 118] };
+  function countryMap(list){
+    var box = $('covCty'); if(!box || !list || !list.length) return;
+    list = list.slice().sort(function(a, b){ return b.skus - a.skus; });
+    var tot = list.reduce(function(a, c){ return a + +c.skus; }, 0), lit = {};
+    list.forEach(function(c){ lit[c.country] = c; });
+    box.className = 'cvm';
+    box.innerHTML = '<div class="cvm-w"><svg class="cvm-svg" viewBox="-8 -8 1016 407" role="img" aria-label="Countries where tracked vendors are headquartered"></svg><div class="cvm-l"></div></div>'
+      + '<div class="cvm-list">' + list.map(function(c){ return '<div><b>' + esc(c.country) + '</b><span>' + (100 * c.skus / tot).toFixed(1) + '% of SKUs &middot; ' + int(c.vendors) + ' vendor' + (+c.vendors === 1 ? '' : 's') + '</span></div>'; }).join('') + '</div>';
+    var base = SRC.replace(/\/site\/[^\/]*$/, '/site/data/world-geometry.json');
+    fetch(base).then(function(r){ return r.json(); }).then(function(g){
+      var svg = box.querySelector('svg'), h = '<g>';
+      Object.keys(g).forEach(function(n){ h += '<path class="cvm-c' + (lit[n] ? ' lit' : '') + '" d="' + g[n] + '"><title>' + esc(n) + '</title></path>'; });
+      h += '</g><g class="cvm-leads">';
+      var lab = '';
+      list.slice(0, 6).forEach(function(c){ var m = MAPL[c.country]; if(!m) return;
+        h += '<line x1="' + m[0] + '" y1="' + m[1] + '" x2="' + m[2] + '" y2="' + m[3] + '"/><circle cx="' + m[0] + '" cy="' + m[1] + '" r="2"/>';
+        lab += '<span class="cvm-lb" style="left:' + ((m[2] + 8) / 1016 * 100).toFixed(3) + '%;top:' + ((m[3] + 8) / 407 * 100).toFixed(3) + '%"><span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span></span>'; });
+      svg.innerHTML = h + '</g>'; box.querySelector('.cvm-l').innerHTML = lab;
+    }).catch(function(){ var w = box.querySelector('.cvm-w'); if(w) w.parentNode.removeChild(w); });
   }
   function stripsA(p){
     var md = (p.modalities || []).slice().sort(function(a, b){ return b.skus - a.skus; });
-    stripA('covMod', md.map(function(m){ return { n:m.modality, v:+m.skus, d:int(m.skus) + ' SKUs &middot; ' + esc((UNITS[m.modality] || '').replace(/: .*/, '')) }; }));
-    var ct = (p.countries || []).slice().sort(function(a, b){ return b.skus - a.skus; }), top = ct.slice(0, 2), rest = ct.slice(2);
-    var segs = top.map(function(c){ return { n:c.country, v:+c.skus, d:int(c.vendors) + ' vendors &middot; ' + int(c.skus) + ' SKUs' }; });
-    if(rest.length) segs.push({ n:rest.length + ' other countries', v:rest.reduce(function(a, c){ return a + +c.skus; }, 0), d:rest.reduce(function(a, c){ return a + +c.vendors; }, 0) + ' vendors &middot; ' + int(rest.reduce(function(a, c){ return a + +c.skus; }, 0)) + ' SKUs' });
-    stripA('covCty', segs, rest.map(function(c){ return { n:c.country, v:+c.skus }; }));
+    stackA('covMod', md.map(function(m){ return { n:m.modality, v:+m.skus, d:int(m.skus) + ' SKUs, ' + esc((UNITS[m.modality] || '').replace(/: .*/, '').toLowerCase()) }; }));
+    countryMap(p.countries);
   }
 
   function fill(p){
