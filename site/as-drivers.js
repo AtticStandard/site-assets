@@ -58,6 +58,9 @@ var FTXT = {
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
   drift:'Since May the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale in May is down 0.8%. The fall came from models launched since, which a contract tied to its May models does not get.' };
 var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
+/* The legend opens on what a block is, the same on all five tabs (December 1, 2026): a small block of
+   points in the field's own grey, named Vendor, with each point one of its SKUs. */
+var VBLK = { k:'block', c:COL.base, n:'Vendor', note:'each point is one of its SKUs' };
 var FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; });
 function sq(items, x, y, w, h){
   var out = [], it = items.slice();
@@ -356,13 +359,13 @@ try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driv
 });
 /* The field takes over every tab it has data for; drift only while its white line is the index the
    field lights (November 29, 2026). */
-DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = FLG[k]; FUSE[k] = true;
+DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = [VBLK].concat(FLG[k]); FUSE[k] = true;
   if(FFIG[k]) FIG[k] = FFIG[k]; if(FTXT[k]) TXT[k] = FTXT[k]; });
 /* Short brackets (November 29, 2026). */
 if(FIG.turnover) FIG.turnover.d = '(models added or pulled in 13 weeks)';
 if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input fall against input)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
-  st.textContent = '#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
+  st.textContent = '#hpDrivers .as-lg-k.k-block{width:13px;height:13px;border-radius:0;background:radial-gradient(circle,#4a505a 1.15px,transparent 1.6px) 0 0/4.33px 4.33px}#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
   document.head.appendChild(st); }
 figs(); show(sel);
 if(auto) requestAnimationFrame(loop);
