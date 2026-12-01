@@ -269,8 +269,8 @@
   /* By country: the map of the Indexes page. Every country with a tracked vendor is lit; the six largest by
      SKUs are labelled on the map, as on the Indexes page; all of them are listed under it. Anchors and
      label places are in the map's own units (viewBox -8 -8 1016 407). */
-  var MAPL = { 'United States':[222, 128, 160, 158], 'China':[770, 130, 722, 156], 'France':[484, 103, 388, 112], 'Germany':[505, 92, 548, 62],
-               'Netherlands':[491, 89, 430, 40], 'South Korea':[831, 132, 878, 118] };
+  var MAPL = { 'United States':[222, 128, 160, 158], 'China':[770, 130, 722, 156], 'France':[484, 103, 466, 118, 1], 'Germany':[505, 92, 548, 62],
+               'Netherlands':[491, 89, 478, 30, 1], 'South Korea':[831, 132, 878, 118] };
   function countryMap(list){
     var box = $('covCty'); if(!box || !list || !list.length) return;
     list = list.slice().sort(function(a, b){ return b.skus - a.skus; });
@@ -287,7 +287,7 @@
       var lab = '';
       list.slice(0, 6).forEach(function(c){ var m = MAPL[c.country]; if(!m) return;
         h += '<line x1="' + m[0] + '" y1="' + m[1] + '" x2="' + m[2] + '" y2="' + m[3] + '"/><circle cx="' + m[0] + '" cy="' + m[1] + '" r="2"/>';
-        lab += '<span class="cvm-lb" style="left:' + ((m[2] + 8) / 1016 * 100).toFixed(3) + '%;top:' + ((m[3] + 8) / 407 * 100).toFixed(3) + '%"><span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span></span>'; });
+        lab += '<span class="cvm-lb" style="left:' + ((m[2] + 8) / 1016 * 100).toFixed(3) + '%;top:' + ((m[3] + 8) / 407 * 100).toFixed(3) + '%' + (m[4] ? ';transform:translateX(-100%)' : '') + '"><span class="n">' + esc(c.country.toUpperCase()) + '</span><span class="r">SKUs <span class="v">' + (100 * c.skus / tot).toFixed(1) + '%</span><span class="s"> &middot; </span>Vendors <span class="v">' + int(c.vendors) + '</span></span></span>'; });
       svg.innerHTML = h + '</g>'; box.querySelector('.cvm-l').innerHTML = lab;
     }).catch(function(){ var w = box.querySelector('.cvm-w'); if(w) w.parentNode.removeChild(w); });
   }
