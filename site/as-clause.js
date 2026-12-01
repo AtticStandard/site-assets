@@ -336,7 +336,7 @@
        stacked layout whenever its column is narrower than 760px (tablets), not only on phones; the opening
        sentence drops its line break below 1200px and balances its lines. */
     var tabs = $('clTabs');
-    if(tabs && !tabs._sc){ tabs._sc = true; tabs.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button'); if(b && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left:Math.max(0, b.offsetLeft - 24), behavior:'smooth' }); }); }
+    if(tabs && !tabs._sc){ tabs._sc = true; tabs.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button'); if(b && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left:Math.max(0, tabs.scrollLeft + b.getBoundingClientRect().left - tabs.getBoundingClientRect().left - 24), behavior:'smooth' }); }); }
     var cmp = document.querySelector('#cla-c .cla-cmp');
     if(cmp && !cmp._done){ cmp._done = true;
       var cells = [].slice.call(cmp.children), heads = cells.slice(0, 5).map(function(h){ return h.textContent.trim(); });
