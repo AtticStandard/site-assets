@@ -45,7 +45,7 @@
         SWAP.forEach(function(x){ if(v.indexOf(x[0]) >= 0){ v = v.split(x[0]).join(x[1]); hit = true; } }); if(hit) t.nodeValue = v; });
     });
     var nm = [].slice.call(document.querySelectorAll('.abo-nm')).filter(function(x){ return x.textContent.trim() === 'Contact'; })[0], cv = nm && nm.nextElementSibling;
-    var form = cv && cv.querySelector('a'); if(cv && form){ form.textContent = 'contact form'; var sp = cv.querySelector('span') || cv; sp.textContent = ''; sp.appendChild(document.createTextNode('The ')); sp.appendChild(form); sp.appendChild(document.createTextNode(' on every page')); }
+    var form = cv && cv.querySelector('a'); if(cv && form){ form.textContent = 'contact form'; var sp = cv.querySelector('span') || cv; sp.textContent = ''; sp.appendChild(document.createTextNode('The ')); sp.appendChild(form); }
     [].slice.call(document.querySelectorAll('span')).forEach(function(s){ if(/with the settlement written out month by month\./.test(s.textContent)) s.textContent = s.textContent.replace('with the settlement written out month by month.', 'with every settlement written out.'); });
   }
   function init(){
