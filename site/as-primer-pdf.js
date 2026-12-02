@@ -16,7 +16,7 @@
   + ".blk{padding-top:18px}\n"
   + ".lb{font-size:9px;font-weight:700;letter-spacing:1.8px;color:#6b6b6b;text-transform:uppercase}\n"
   + "h1{font-size:31px;font-weight:900;color:#111;line-height:1.15;margin-top:28px;letter-spacing:-.2px}\n"
-  + ".sub{font-size:13.5px;line-height:1.55;color:#444;margin-top:10px;max-width:640px}\n"
+  + ".sub{font-size:13.5px;line-height:1.55;color:#444;margin-top:10px}\n"
   + ".figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:22px}\n"
   + ".figs div{border-top:1px solid #CFCFCF;padding-top:8px;display:flex;flex-direction:column;gap:2px}\n"
   + ".figs b{font-size:21px;font-weight:700;color:#111;line-height:1.1;font-variant-numeric:tabular-nums}\n"
@@ -24,11 +24,11 @@
   + ".fn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:10px}\n"
   + ".pt{padding-top:6px}\n"
   + ".pt h2{font-size:19px;font-weight:900;color:#111;line-height:1.25;margin-top:6px}\n"
-  + ".pt p:not(.lb){font-size:11px;line-height:1.5;color:#444;margin-top:6px;max-width:600px}\n"
+  + ".pt p:not(.lb){font-size:11px;line-height:1.5;color:#444;margin-top:6px}\n"
   + ".sc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px}\n"
   + ".sc .n{font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums;padding-top:3px}\n"
   + ".sc h3{font-size:15px;font-weight:700;color:#111;line-height:1.3;margin-bottom:4px}\n"
-  + ".sc p{font-size:10.5px;line-height:1.6;color:#444;max-width:620px}\n"
+  + ".sc p{font-size:10.5px;line-height:1.6;color:#444;}\n"
   + ".sc p+p{margin-top:5px}\n"
   + ".st{display:flex;gap:3px;height:10px;margin-top:10px}.st i{display:block;height:100%;border-radius:2px;min-width:2px}\n"
   + ".key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:9.5px;color:#555}\n"
@@ -47,17 +47,17 @@
   + ".lbk{margin-top:28px}\n"
   + ".blk .cq{margin:10px 0 0;padding:2px 0 2px 16px;border-left:2px solid #B08A3E;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;color:#111;max-width:640px}\n"
   + ".cq sub{font-size:.62em}\n"
-  + ".blk .qn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:8px;max-width:620px}\n"
-  + ".blk .ind{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:18px;max-width:640px}.ind b{color:#111}.ind a{color:#1F5FE0;text-decoration:none;font-weight:600}\n"
-  + ".cta{margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}\n"
+  + ".blk .qn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:8px;}\n"
+  + ".blk .ind{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:18px}.ind b{color:#111}.ind a{color:#1F5FE0;text-decoration:none;font-weight:600}\n"
+  + ".cta{margin-top:28px;display:block}\n"
   + ".cta h2{font-size:19px;font-weight:900;color:#111;line-height:1.25;margin:0}\n"
-  + ".cta p{font-size:11px;line-height:1.5;color:#444;margin-top:6px;max-width:440px}\n"
-  + ".cta a{text-decoration:none;font-size:11.5px;font-weight:700;color:#1F5FE0;border-bottom:1.5px solid #1F5FE0;padding-bottom:1px;white-space:nowrap}\n"
+  + ".cta p{font-size:11px;line-height:1.5;color:#444;margin-top:6px}\n"
+  + ".cta a{display:block;width:max-content;margin:8px 0 0 auto;text-decoration:none;font-size:9.5px;font-weight:600;color:#1F5FE0;white-space:nowrap}\n"
   + ".row{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:6px;padding-bottom:12px;border-bottom:1px solid #ECECEC}\n"
   + ".row .rl{display:contents}.row .rl .n{grid-column:1;grid-row:1 / span 2;padding-top:3px}.row .rl h3,.row .rl p,.row .rv{grid-column:2}\n"
   + ".rl .n{display:block;font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums}\n"
   + ".rl h3{font-size:15px;font-weight:700;color:#111;line-height:1.3;margin-bottom:4px}\n"
-  + ".rl p{font-size:10.5px;line-height:1.6;color:#444;max-width:620px}\n"
+  + ".rl p{font-size:10.5px;line-height:1.6;color:#444;}\n"
   + ".rv{padding-top:10px;max-width:600px;--pv-ink:#111;--pv-mid:#555;--pv-dim:#8a8f96;--pv-line:#CFCFCF;--pv-soft:#ECECEC;--pv-bg:#fff;--pv-fs:10px}\n"
   + ".rv .pv-src{margin-top:18px}\n"
   + ".gl{display:grid;grid-template-columns:150px minmax(0,1fr);margin-top:4px;border-top:1px solid #CFCFCF}.gl b,.gl span{padding:8px 0;border-bottom:1px solid #ECECEC;font-size:10.5px;line-height:1.6}.gl b{color:#111}.gl span{color:#444}\n"
@@ -120,7 +120,7 @@
     b.push('<div class="pt"><p class="lb">Reference</p><h2>Glossary</h2><p>Terms used in this primer.</p></div><div class="gl">' + C.glossary.map(function(g){ return '<b>' + g[0] + '</b><span>' + g[1] + '</span>'; }).join('') + '</div>');
     b.push('<div class="lbk"><p class="lb">The Clause in one line</p><p class="cq">' + c.formula + '</p><p class="qn">' + c.formulaNote + '</p></div>'
       + '<p class="ind"><b>' + a.title + '.</b> ' + a.p + ' <a href="' + a.link[1] + '">' + a.link[0] + '</a></p>'
-      + '<div class="cta"><div><h2>' + c.title + '</h2><p>' + c.p + '</p></div><a href="https://atticstandard.com/clause">atticstandard.com/clause</a></div>');
+      + '<div class="cta"><div><h2>' + c.title + '</h2><p>' + c.p + '</p></div><a href="https://atticstandard.com/clause">atticstandard.com/clause &rarr;</a></div>');
     return b;
   }
   function sheet(){ var d = document.createElement('div'); d.className = 'sheet';
