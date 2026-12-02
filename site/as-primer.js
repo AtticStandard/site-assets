@@ -19,6 +19,7 @@
     one: {
       id: 'pr-b', part: 'Part One', title: 'The market',
       lead: 'What is priced, who sells it, in which units, and how a price reference reads it.',
+      /* Key figures: on the PDF cover only, where the document stands alone. */
       figs: [['vendors', 'Vendors'], ['models', 'Models'], ['skus', 'SKUs'], ['countries', 'Countries']],
       figNote: 'Tracked by Attic Standard as of {gate}.',
       secs: [
@@ -201,7 +202,6 @@
     var b = $('#pr-b', pg);
     if(b){ var o = COPY.one;
       b.innerHTML = '<h2>' + o.part + ': ' + o.title + '</h2><p class="pr-lead">' + o.lead + '</p>'
-        + '<div class="pr-figs">' + o.figs.map(function(f){ return '<div><b data-pk="' + f[0] + '">' + val(f[0]) + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>'
         + '<div class="pr-one">' + o.secs.map(function(r){ return '<div class="pr-row" id="' + r.id + '"><div class="pr-rl"><span class="pr-n">' + r.n + '</span><h3>' + r.h + '</h3>' + ps(r.p) + '</div><div class="pr-rv">' + vis(r.vis) + '</div></div>'; }).join('') + '</div>'; }
     /* Part Two: headings, numbers and wording; the screenshots stay as they are */
     var t = $('#pr-t', pg);
