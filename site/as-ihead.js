@@ -7,7 +7,7 @@
      coverage     the world in dots, countries where indexed vendors are headquartered lit
      clause       contract lines, one clause in gold, its price stepping with the index
      terminal     the market field, every SKU a point
-     primer       one index read as a guided tour, four numbered stops
+     primer       the market, then one index read section by section
      methodology  many prices drawn into one point
      about        the ancient Attic standard: routes from Athens across the Mediterranean
      contact      Athens and New York, joined
@@ -73,7 +73,7 @@
   var LEDE = {
     clause:'Ties your AI contract to an Attic Standard index, so your bill follows the market price.',
     terminal:'Where the market price of AI inference is monitored, down to every vendor, model and SKU.',
-    primer:'A guided tour of the indexes, for anyone new to AI inference prices.',
+    primer:'A primer on pricing, benchmarks and market structure.',
     about:'The independent price reporting agency for AI inference.',
     '/privacy-policy':'How personal data is collected, used and protected. Effective September 1, 2025.',
     '/terms-and-conditions':'The terms for using Attic Standard, its indexes and the Terminal. Effective September 1, 2025.' };

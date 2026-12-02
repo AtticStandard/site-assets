@@ -12,7 +12,7 @@
   var COPY = {
     title: 'How to read the inference market',
     sub: 'A primer on pricing, benchmarks and market structure.',
-    pdfLink: 'Download this page (PDF)',
+    pdfLink: 'Download the primer (PDF)',
     sheet: [['Figures as of', '<b>{gate}</b>'],
             ['Contents', 'Part One, the market; Part Two, reading an index'],
             ['For', 'Buyers, vendors and advisors new to AI inference prices']],
@@ -195,7 +195,7 @@
     /* Hero */
     var h1 = $('.pr-h1', pg); if(h1) h1.textContent = COPY.title;
     var sub = $('.pr-hsub', pg); if(sub){ sub.textContent = COPY.sub;
-      if(!$('#prPrint')){ var a = document.createElement('a'); a.id = 'prPrint'; a.href = '#'; a.className = 'pr-pdfl'; a.innerHTML = COPY.pdfLink + ' &darr;'; sub.parentNode.insertBefore(a, sub.nextSibling); } }
+ }
     var sh = $('.pr-sheet', pg); if(sh) sh.innerHTML = COPY.sheet.map(function(r){ return '<div class="pr-r"><dt class="pr-lbl">' + r[0] + '</dt><dd>' + fill(r[1]) + '</dd></div>'; }).join('');
     /* Part One, in place of the former introduction */
     var b = $('#pr-b', pg);
@@ -226,7 +226,10 @@
     if(chips) chips.innerHTML = COPY.one.secs.concat(COPY.two.secs).map(function(s){ return '<a href="#' + s.id + '">' + s.n + ' ' + s.h + '</a>'; }).join('');
     /* Close */
     var cl = $('.pr-cl', pg);
-    if(cl){ var ct = $('.pr-cl-t', cl), cp = $('.pr-cl-p', cl); if(ct) ct.textContent = COPY.close.title; if(cp) cp.innerHTML = COPY.close.p; }
+    if(cl){ var ct = $('.pr-cl-t', cl), cp = $('.pr-cl-p', cl); if(ct) ct.textContent = COPY.close.title; if(cp) cp.innerHTML = COPY.close.p;
+      var ca = $('.as-cl-a', cl), il = ca && $('a[href="/indexes"]', ca);
+      if(ca && !$('[data-pr-pdf]', ca)){ var dl = (il || ca.lastElementChild).cloneNode(true); dl.setAttribute('href', '#'); dl.setAttribute('data-pr-pdf', '');
+        dl.childNodes[0].nodeValue = COPY.pdfLink; ca.appendChild(dl); } }
     document.documentElement.classList.add('pr-ok');
     watch();
   }
