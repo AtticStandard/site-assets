@@ -8,6 +8,7 @@
   /* Document titles are set in Roboto Black (900), the weight the site itself does not load. */
   if(!document.getElementById('asDocFont')){ var fl = document.createElement('link'); fl.id = 'asDocFont'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap'; document.head.appendChild(fl); }
   var CSS = ":host{all:initial;display:block}\n"
+  + ".sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}\n"
   + ".sheet{font-size:12px;line-height:1.6;width:816px;height:1056px;background:#fff;flex:none;position:relative;overflow:hidden;font-family:var(--font-sans,'Roboto',Arial,sans-serif);color:#1b1b1b;padding:40px 72px 0;box-sizing:border-box}\n"
   + ".sheet *{box-sizing:border-box}.sheet p,.sheet h1,.sheet h2,.sheet h3{margin:0}\n"
   + ".rh{display:flex;justify-content:space-between;align-items:flex-end;font-size:10px;padding-bottom:9px;border-bottom:1px solid #CFCFCF;color:#555}\n"
