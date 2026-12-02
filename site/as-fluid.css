@@ -220,3 +220,25 @@ body .as-ih h1 + p{max-width:760px !important;text-wrap:pretty}
    divider that closes the page, the same space the last section leaves under its own text, on every
    page with a contents list. */
 body :is(.pr-toc,.tml-toc,.cov-toc,.cla-toc,.mth-toc,.abo-toc,.lgl-toc){padding-bottom:var(--s7)}
+
+/* Lines and measure, one rule for every page (December 2, 2026, set on the Methodology page).
+   Cards and list items sit open on the page, separated by space, with no rule above each one.
+   A table keeps one rule, under its column heads; a list without heads has none. A section keeps
+   the divider above it, and a box frames only reproduced material (screens, documents, contract
+   wording). Words, cards and tables hold to the 880px measure of the step rails; charts and data
+   explorers keep the full content width. Sequences of steps read down one rail (.as-hw-*). */
+body .abo-g3>div,body .cov-gl>div,body .cla-bn-b,body .as-ca>div{border-top:0!important;padding-top:0!important}
+body .abo-blk ul>li,body .cla-ind{border-top:0!important}
+body .abo-tb2,body .cla-cmp,body .cov-crit,body .pr-fam,body .pr-rt{border-top:0!important}
+body .abo-tb2>*:not(.abo-h),body .cla-cmp>*:not(.cla-h),body .cov-crit>*,body .pr-fam>*,body .pr-rt>*:not(.pr-h){border-bottom:0!important}
+body .as-pb-pl,body .as-pb-rs{border-bottom:0!important}
+body .as-pb-pr,body .as-pb-r{border-top:0!important}
+body :is(.abo-g3,.abo-pay,.abo-tb2,.abo-lnk,.abo-fq,.cla-cq,.cla-cmp,.cla-src,.cla-bn,.cla-mc,.cla-tb2,.cla-sub2,.cla-setl,.cov-gl,.cov-src,.cov-crit,.tml-tb2,.tml-src){max-width:880px}
+body .as-hw-w{max-width:880px;margin:0 0 var(--s5)}
+body .as-hw-row{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:20px;padding-bottom:var(--s6)}
+body .as-hw-row:before{content:"";position:absolute;left:13.5px;top:28px;bottom:0;border-left:1px solid var(--border)}
+body .as-hw-row.last{padding-bottom:0}body .as-hw-row.last:before{display:none}
+body .as-hw-n{position:relative;z-index:1;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:1px solid var(--l4);background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--l2)}
+body .as-hw-t b{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--l1);padding-top:3px}
+body .as-hw-t p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--l3);text-wrap:balance;max-width:none}
+@media (max-width:767px){body .as-hw-row{column-gap:16px}}

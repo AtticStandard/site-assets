@@ -48,8 +48,17 @@
     var form = cv && cv.querySelector('a'); if(cv && form){ form.textContent = 'contact form'; var sp = cv.querySelector('span') || cv; sp.textContent = ''; sp.appendChild(document.createTextNode('The ')); sp.appendChild(form); }
     [].slice.call(document.querySelectorAll('span')).forEach(function(s){ if(/with the settlement written out month by month\./.test(s.textContent)) s.textContent = s.textContent.replace('with the settlement written out month by month.', 'with every settlement written out.'); });
   }
+  /* What we do (December 2, 2026): the four steps read down one rail, as on the Methodology and Clause pages. */
+  function rail(){
+    var fl = document.querySelector('.abo-flow4'); if(!fl || fl._r) return; fl._r = true;
+    var it = [].slice.call(fl.children);
+    var o = it.map(function(e, i){ var b = e.querySelector('b'), s = e.querySelector('span');
+      return '<div class="as-hw-row' + (i === it.length - 1 ? ' last' : '') + '"><span class="as-hw-n">' + (i + 1) + '</span><div class="as-hw-t"><b>' + (b ? b.innerHTML : '') + '</b><p>' + (s ? s.innerHTML : '') + '</p></div></div>'; }).join('');
+    var w = document.createElement('div'); w.className = 'as-hw-w'; w.innerHTML = o;
+    fl.parentNode.insertBefore(w, fl); fl.style.display = 'none';
+  }
   function init(){
-    words(); pub(); counts();
+    words(); rail(); pub(); counts();
     var links = [].slice.call(document.querySelectorAll('.abo-toc a, .abo-chips a')), chips = document.querySelector('.abo-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
