@@ -242,3 +242,7 @@ body .as-hw-n{position:relative;z-index:1;width:28px;height:28px;box-sizing:bord
 body .as-hw-t b{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--l1);padding-top:3px}
 body .as-hw-t p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--l3);text-wrap:balance;max-width:none}
 @media (max-width:767px){body .as-hw-row{column-gap:16px}}
+/* Same day: section subtitles at one line height everywhere (the homepage had 1.4), and the close line
+   12px under its headline on every page (the Indexes close sat 8px under it). */
+body .as-ss{line-height:1.55}
+body h2 + .as-close-p{margin-top:12px!important}
