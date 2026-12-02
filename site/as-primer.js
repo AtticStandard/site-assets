@@ -24,7 +24,7 @@
       figNote: 'Source: Attic Standard, coverage as of {gate}.',
       secs: [
         { n: '1.1', id: 'pr-m1', h: 'An operating cost', vis: 'cost',
-          p: ['Training a model is paid for once. Serving it is paid for on every request, so as AI moves into production, inference becomes its operating cost and the one that grows fastest when a product succeeds.'] },
+          p: ['Training a model is paid for once. Serving it is paid for on every request: as AI moves into production, inference becomes its operating cost, and the one that grows fastest when a product succeeds.'] },
         { n: '1.2', id: 'pr-m2', h: 'Four routes to market', vis: 'routes',
           p: ['Models reach buyers through four routes, and the same model is often sold through several of them at different prices.'] },
         { n: '1.3', id: 'pr-m3', h: 'Units of trade', vis: 'units',

@@ -31,8 +31,8 @@
     function item(t){ var b = bs.filter(function(x){ return x.textContent.trim() === t; })[0]; return b ? b.parentNode : null; }
     function span(el, txt){ var s = el && el.querySelector('span'); if(s) s.textContent = txt; }
     var c = item('Contracts on the benchmark'), t = item('The Terminal');
-    span(t, 'A yearly subscription per seat for pricing intelligence: every vendor\u2019s price for every model, its history and your own price against the market.');
-    span(c, 'A yearly subscription for each contract written on an index, set by the commitment it states and never by the level an index publishes. It includes the contract\u2019s page and one Terminal seat.');
+    span(t, 'An annual subscription per seat for pricing intelligence: each vendor\u2019s price for each model, its history and the subscriber\u2019s own price against the market.');
+    span(c, 'An annual subscription for each contract written on an index, set by the commitment it states and never by the level an index publishes, including the contract\u2019s page and one Terminal seat.');
     if(c && t && c.parentNode === t.parentNode && c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) c.parentNode.insertBefore(t, c);
     /* December 2, 2026: one-sentence subtitle, no "spend" in our voice, no settlement cadence, and no
        email address in the company facts (the contact form instead). */
@@ -90,7 +90,7 @@
     /* 5. Who we are: the founder and the name */
     if(f){
       var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
-      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded by an information economist, and named after a standard of trust from ancient Athens.'), fh.nextSibling);
+      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded by an information economist, and named after a monetary standard of ancient Athens.'), fh.nextSibling);
       if(nm){ f.appendChild(el('p', 'abo-sub2', 'The name'));
         [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ f.appendChild(x); });
         nm.remove(); }
@@ -105,8 +105,47 @@
         if(b){ b.textContent = n; if(sp) sp.textContent = NAMES[id]; } else a.textContent = NAMES[id]; });
     });
   }
+
+  /* House voice (December 2, 2026): formal, third-person wording in the PRA voice; the three conditions read as the
+     cause of the gap the opening sentence names, and the closing line states the consequence. */
+  var FORMAL = [
+    ['Energy, metals and freight are bought against independent benchmarks that both sides of a contract accept, while AI inference, one of the fastest-growing infrastructure markets, had none.', 'Energy, metals and freight are bought against independent benchmarks that both sides of a contract accept, while AI inference, one of the fastest-growing infrastructure markets, had none. Three features of the market account for the gap.'],
+    ['Units of each vendor’s choosing', 'Units set by each vendor', '='],
+    ['Tokens, images, seconds of video and characters, with cached tiers, context bands and modes that differ from one vendor to the next.', 'Prices are quoted in tokens, images, seconds of video or characters, with cached tiers, context bands and modes that differ from one vendor to the next.'],
+    ['Prices that move after signing', 'Prices revised after signing', '='],
+    ['Rates are cut, raised and repackaged, and each change is announced by the vendor it suits.', 'Rates are reduced, increased and repackaged, and each revision is announced by the vendor that makes it.'],
+    ['Contracts that outlast the rate card', 'Commitments that outlast the rate card', '='],
+    ['Multi-year commitments are signed at a rate fixed on the day, with no neutral series to check it against.', 'Multi-year commitments are signed at the rate of the day, with no independent series against which to assess it.'],
+    ['One job, the job of a price reporting agency: record the price of AI inference and publish it as a reference both sides can accept.', 'Attic Standard performs the function of a price reporting agency: it records the price of AI inference and publishes it as a reference that both parties to a contract can accept.'],
+    ['A benchmark is only useful if no one can buy a figure in it, so our business is built around that constraint.', 'A benchmark is credible only if no party can influence its figures, and the business of Attic Standard is structured on that principle.'],
+    ['A one-time setup where a contract needs a blend or an index of its own, built under the same methodology.', 'A one-time setup fee where a contract requires a blend of indexes or an index of its own, constructed under the same methodology.'],
+    ['What it never takes', 'What it never accepts', '='],
+    ['Early sight of a figure', 'Advance sight of a figure', '='],
+    ['No vendor, client or salesperson sees an assessment before it is published.', 'No vendor, client or member of the commercial team sees an assessment before it is published.'],
+    ['One published figure, read by both sides of a contract and the people around it.', 'A single published figure, used by both parties to a contract and by those who advise them.'],
+    ['Check a quote against the market before signing, and put the commitment on an index so its price follows the market.', 'Assess a quotation against the market before signing, and link the commitment to an index so that its price follows the market.'],
+    ['Budget inference against a published series rather than a vendor’s rate card, and see where the market has moved.', 'Budget for inference against a published series rather than a vendor’s rate card, and track how the market has moved.'],
+    ['Model wording that ties a commitment to an index, with every settlement written out.', 'Model contract wording that links a commitment to an index, with each settlement set out in full.'],
+    ['Inclusion is free and decided under published admission rules. A price can be queried and corrected at source.', 'Inclusion is free of charge and decided under published admission rules, and any price can be queried and corrected at source.'],
+    ['Benchmark what a client pays for inference against an independent reference rather than a sample of quotes.', 'Benchmark a client’s inference prices against an independent reference rather than a sample of quotations.'],
+    ['Index levels and market measures may be cited with attribution, each with its publication date.', 'Index levels and market measures may be cited with attribution and their publication date.'],
+    ['Quoting a figure', 'Citation', '='],
+    ['Credit Attic Standard and the publication date with any index level you quote.', 'Any index level cited should credit Attic Standard and state its publication date.']
+  ];
+  function formal(){
+    var root = document.querySelector('.abo-main') || document.body;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var x = t.nodeValue.replace(/ /g, ' '), hit = false;
+      FORMAL.forEach(function(p){ if(p[2] === '='){ if(x.trim() === p[0]){ x = x.replace(p[0], p[1]); hit = true; } } else if(x.indexOf(p[0]) > -1){ x = x.split(p[0]).join(p[1]); hit = true; } });
+      if(hit) t.nodeValue = x; });
+    /* the consequence, in one formal sentence */
+    var nt = document.querySelector('#abo-w .abo-nt'); if(nt) nt.innerHTML = 'As a result, a buyer had no independent means of establishing what every other infrastructure market takes for granted: <b>whether a price is fair</b>.';
+    /* the paragraph that drew a comparison with other services leaves; the principle stays */
+    [].forEach.call(document.querySelectorAll('#abo-i .abo-nt'), function(p){ if(/price comparison services/.test(p.textContent)) p.textContent = 'A figure that can be influenced commercially cannot serve as a reference for either party to a contract.'; });
+  }
   function init(){
-    words(); restructure(); pub(); counts();
+    words(); restructure(); formal(); pub(); counts();
     var links = [].slice.call(document.querySelectorAll('.abo-toc a, .abo-chips a')), chips = document.querySelector('.abo-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
