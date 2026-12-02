@@ -54,7 +54,10 @@
       ['Eight provisions. The optional ones are switched on in Schedule A.', 'Eight provisions, of which the optional ones are activated in Schedule A.'],
       ['One subscription per contract, billed yearly and set by the commitment in Schedule A. No fee depends on the level an index publishes.', 'One subscription per contract, billed annually and set by the commitment in Schedule A, with no fee dependent on the level an index publishes.'],
       ['for blend weights from your own use, tested on the published history.', 'for blend weights derived from the buyer’s own usage, tested on the published history.'],
-      ['We take your models, terms and volumes, and set out the index and wording your contract would use.', 'From the models, terms and volumes provided, Attic Standard sets out the index and wording the contract would use.']
+      ['We take your models, terms and volumes, and set out the index and wording your contract would use.', 'From the models, terms and volumes provided, Attic Standard sets out the index and wording the contract would use.'],
+      ['Minimum spend', 'Minimum commitment', '='],
+      ['states the commitment as a Minimum Spend, the Buyer commits', 'states the commitment as a value (the Minimum Commitment), the Buyer commits'],
+      ['minimum spend', 'minimum commitment']
     ],
     '/coverage': [
       ['What a vendor needs for its prices to enter coverage.', 'The conditions a vendor must meet for its prices to enter coverage.'],

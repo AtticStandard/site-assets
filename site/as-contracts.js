@@ -14,7 +14,7 @@
     'ILLUS-FLG-2026-06':{ tab:'Enterprise', terms:'$10M a year, flagship models' },
     'ILLUS-CMP-2026-06':{ tab:'Product team', terms:'$3M a year, compact models' },
     'ILLUS-COR-2026-06':{ tab:'AI agent company', terms:'$6M a year, core models' },
-    'ILLUS-BLD-2026-06':{ tab:'Enterprise, three years', terms:'$25M a year minimum spend' },
+    'ILLUS-BLD-2026-06':{ tab:'Enterprise, three years', terms:'$25M a year minimum commitment' },
     'ILLUS-DEV-2026-06':{ tab:'Software company', terms:'$5M a year, model developers' }};
   var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 

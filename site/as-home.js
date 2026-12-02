@@ -116,7 +116,7 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', strip);
 })();
 
-/* Minimum-spend simulated contract: the buyer pays the same and receives more usage, so the
+/* Minimum-commitment simulated contract: the buyer pays the same and receives more usage, so the
    homepage shows that usage, valued at the price at signing, exactly as the Clause page does. */
 (function(){
   var AS = window.AS; if(!AS || !AS.hp) return;
@@ -130,7 +130,7 @@
     function fix(){
       if(!/three years/i.test(lbl.textContent)) return;
       var big = document.getElementById('hpClBig'), d = document.getElementById('hpClD');
-      var t = '$' + use.toLocaleString('en-US'), dt = 'more usage from ' + from + ' to ' + date + ', for the same minimum spend, valued at the price at signing.';
+      var t = '$' + use.toLocaleString('en-US'), dt = 'more usage from ' + from + ' to ' + date + ', for the same minimum commitment, valued at the price at signing.';
       if(big && big.textContent !== t) big.textContent = t;
       if(d && d.textContent !== dt) d.textContent = dt;
     }

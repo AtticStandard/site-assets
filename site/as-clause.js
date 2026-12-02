@@ -14,7 +14,7 @@
     'ILLUS-FLG-2026-06':{ tab:'Enterprise', buyer:'An enterprise buying flagship models through a cloud marketplace', terms:'$10M a year, flagship models, priced by component' },
     'ILLUS-CMP-2026-06':{ tab:'Product team', buyer:'A product team buying compact models, at a fixed differential to the market', terms:'$3M a year, compact models, fixed differential' },
     'ILLUS-COR-2026-06':{ tab:'AI agent company', buyer:'An AI agent company, mostly cached input, priced a quarter ahead', terms:'$6M a year, core models, priced a quarter ahead' },
-    'ILLUS-BLD-2026-06':{ tab:'Enterprise, three years', buyer:'An enterprise with a minimum spend and a substitution right', terms:'$25M a year minimum spend, blend of three indexes' },
+    'ILLUS-BLD-2026-06':{ tab:'Enterprise, three years', buyer:'An enterprise with a minimum commitment and a substitution right', terms:'$25M a year minimum commitment, blend of three indexes' },
     'ILLUS-DEV-2026-06':{ tab:'Software company', buyer:'A software company buying direct from model developers, at list price less 15%', terms:'$5M a year, model developers, 15% discount kept' }};
   var ARR = '<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h18M13 1l5 5-5 5"/></svg>';
 
@@ -46,7 +46,7 @@
     var start = String(ct.start || '2026-06-01'), endYm = String(ct.months[ct.months.length - 1].ym);
     return { id:ct.id, ct:ct, c:c, fx:fx, st:st, min:min, saved:saved, use:use, unl:unl, lim:lim >= 0 ? [lim, st[lim].lim] : null,
       end:mname(endYm) + ' ' + endYm.slice(0, 4), fixedTd:+ct.fixed_td, indTd:+ct.indexed_td, reset:+ct.reset || 1,
-      commit:(min ? mil(ct.commit) + ' a year minimum spend' : mil(ct.commit) + ' a year') + ' for ' + ct.term + ' months, from ' + longDate(start), idx:idx };
+      commit:(min ? mil(ct.commit) + ' a year minimum commitment' : mil(ct.commit) + ' a year') + ' for ' + ct.term + ' months, from ' + longDate(start), idx:idx };
   }
 
   /* Simulated contracts, idea C (November 30, 2026). Each contract's chart shows the index or indexes it
@@ -117,7 +117,7 @@
     var ct = C.ct, floor = C.st.some(function(m){ return m.lim === 'floor' || (m.legs || []).some(function(l){ return l.lim === 'floor'; }); });
     var fl = floor ? ', down to the floor agreed at signing' : '';
     if(ct.form === 'differential') return 'The contract opened at the index spot price ' + (Number(ct.diff) < 0 ? 'less' : 'plus') + ' an agreed $' + String(Math.abs(Number(ct.diff))) + ' per 1,000 tokens, and has followed the market since' + fl + '. Prices per 1,000 tokens.';
-    if(ct.index === 'BLEND') return 'The price follows a blend of the three indexes it buys from, at its own weights, and the minimum spend buys more usage as prices fall.';
+    if(ct.index === 'BLEND') return 'The price follows a blend of the three indexes it buys from, at its own weights, and the minimum commitment buys more usage as prices fall.';
     if(ct.id.indexOf('-DEV-') > 0) return 'The 15% discount is kept as a percentage, so the price stays 15% below list as the index moves. List price at signing is 100 on this chart.';
     if(Number(ct.reset) > 1){
       var nx = ct.months.filter(function(m){ return !m.st && m.set != null; }), r = Number(ct.reset);
@@ -134,7 +134,7 @@
     /* The result under the chart: the figure, one line on what it is, then what the Clause did. */
     if(C.min){
       set('clBig', money(C.use));
-      set('clBigT', 'more usage since ' + from + ' for the same minimum spend, valued at the price at signing');
+      set('clBigT', 'more usage since ' + from + ' for the same minimum commitment, valued at the price at signing');
     } else {
       set('clBig', money(Math.abs(C.saved)));
       set('clBigT', (C.saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against the fixed price at signing');
