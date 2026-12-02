@@ -96,7 +96,7 @@
     var co = $('abo-c');
     if(co){
       var tb = co.querySelector('.abo-sg'), ch = co.querySelector('h2');
-      var sent = el('p', 'abo-lede', 'Attic Standard is based in Athens, Greece, and any index level cited from its publications should credit Attic Standard and state its publication date.');
+      var sent = el('p', 'abo-lede', 'Attic Standard is based in Athens, Greece.');
       if(tb) tb.parentNode.replaceChild(sent, tb); else if(ch) ch.parentNode.insertBefore(sent, ch.nextSibling);
       if(nm){ co.appendChild(el('p', 'abo-sub2', 'The name'));
         [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ co.appendChild(x); });
