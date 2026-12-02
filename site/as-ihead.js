@@ -175,6 +175,7 @@
     + '.as-ih-cx .as-ih-fld{height:340px;bottom:auto}'
     + '.as-ih-fld img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}'
     + '.as-ih-cx .cx-bg{display:none!important}'
+    + '.as-ih-fld-coverage img{object-position:right top}'
     + '@media (max-width:767px){.as-ih{padding:36px 0!important;min-height:0}.as-ih-fld{width:100%;opacity:.3}}';
 
   function place(sec, bg){
@@ -192,7 +193,7 @@
     if(line && p && p.tagName === 'P') p.textContent = line;
     if(key === 'contact' && getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
     var bg = document.createElement('div'); bg.className = 'as-ih-bg'; bg.setAttribute('aria-hidden', 'true');
-    bg.innerHTML = '<div class="as-ih-fld"><img src="' + BASE + key + '.svg" alt="" decoding="async"></div>';
+    bg.innerHTML = '<div class="as-ih-fld as-ih-fld-' + key + '"><img src="' + BASE + key + '.svg" alt="" decoding="async"></div>';
     sec.insertBefore(bg, sec.firstChild);
     place(sec, bg);
     var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ place(sec, bg); }, 80); });
