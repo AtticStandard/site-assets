@@ -122,7 +122,8 @@
         put('eSv', money(Math.abs(saved)));
         put('eSvt', (saved >= 0 ? 'saved' : 'paid above') + ' since ' + from + ' against the fixed price at signing');
         var ch = chart(ct, g); put('eChart', ch.svg); put('eKey', ch.key);
-        put('eCommit', mil(ct.commit) + ' a year for ' + ct.term + ' months, from ' + esc(longDate(String(ct.start || '2026-06-01'))));
+        var eYm = ct.months && ct.months.length ? String(ct.months[ct.months.length - 1].ym) : '';
+        put('eCommit', mil(ct.commit) + ' a year for ' + ct.term + ' months, from ' + esc(longDate(String(ct.start || '2026-06-01'))) + (eYm ? ', to ' + MONTH[+eYm.slice(5, 7) - 1] + ' ' + eYm.slice(0, 4) : ''));
       }
     });
     return g;
