@@ -46,6 +46,11 @@
     e.preventDefault(); e.stopPropagation();
     /* December 2, 2026: where a section's number sits above its title (the Primer's 1.1, 2.4), the number is what lands 48px under the header. */
     var h = t.querySelector('.pr-n, .pr-sn, h1, h2, h3') || t;
+    /* The first entry under a heading (the Primer's 1.1 under Part One, 2.1 under Part Two) lands that heading
+       instead, so the reader sees where the part begins; any other entry lands its own number or title. */
+    var sec = t.closest('section'), sh = sec && sec !== t ? sec.querySelector('h2') : null;
+    if(sh && !t.contains(sh)){ var p = t.previousElementSibling, cls = t.classList[0];
+      if(!(p && cls && p.classList.contains(cls))) h = sh; }
     window.scrollTo({ top:Math.max(0, h.getBoundingClientRect().top + window.scrollY - hh - 48), behavior:'smooth' });
     if(history.replaceState) history.replaceState(null, '', '#' + id);
   }, true);
