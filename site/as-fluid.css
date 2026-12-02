@@ -246,3 +246,9 @@ body .as-hw-t p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--l3);t
    12px under its headline on every page (the Indexes close sat 8px under it). */
 body .as-ss{line-height:1.55}
 body h2 + .as-close-p{margin-top:12px!important}
+
+/* SUBTITLES, REVISED THE SAME DAY: a subtitle runs to the 880px measure shared by every block on the page, and
+   wraps where the line is full rather than being balanced into two equal halves, so a sentence that nearly fits
+   one line no longer breaks early and a short one never wraps. Page heroes keep 760px beside their picture. */
+body .as-ss,body .as-close-p,body :is(section,div):has(> .as-cl-a) > div > p.as-prose:not(.as-x),
+body :is(.abo-lede,.cla-lede,.cov-lede,.lgl-lede,.mth-lede,.tml-lede),body .pr-pg .pr-blk>.pr-lead{max-width:880px !important;text-wrap:pretty !important}
