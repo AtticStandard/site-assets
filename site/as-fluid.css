@@ -215,3 +215,8 @@ body .as-ss,
 body .as-close-p,
 body :is(section,div):has(> .as-cl-a) > div > p.as-prose:not(.as-x),
 body .as-ih h1 + p{max-width:760px !important;text-wrap:pretty}
+
+/* CONTENTS LISTS (December 2, 2026): the sticky contents beside an inner page stop 48px above the
+   divider that closes the page, the same space the last section leaves under its own text, on every
+   page with a contents list. */
+body :is(.pr-toc,.tml-toc,.cov-toc,.cla-toc,.mth-toc,.abo-toc,.lgl-toc){padding-bottom:var(--s7)}
