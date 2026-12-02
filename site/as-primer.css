@@ -183,3 +183,5 @@ html:not(.pr-ok) .pr-main,html:not(.pr-ok) .pr-toc,html:not(.pr-ok) .pr-hsub,htm
   .pr-pg .pr-stop{padding:var(--s5) 0}
   .pr-row{padding:var(--s5) 0}
 }
+.pr-pg .pr-blk>.pr-lead,.pr-pg .pr-rl p,.pr-pg .pr-sb p,.pr-pg .pr-cl-p{text-wrap:pretty}
+.pr-pg .pr-blk>h2,.pr-pg .pr-rl h3,.pr-pg .pr-sb h3,.pr-pg .pr-cl-t{text-wrap:balance}
