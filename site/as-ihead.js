@@ -17,6 +17,77 @@
   var BASE = 'https://cdn.jsdelivr.net/gh/AtticStandard/site-assets@a1892b38c0f56b361ca199cf6a13412c82df7797/site/ihead/';
   var MAP = { '/indexes':'indexes', '/coverage':'coverage', '/clause':'clause', '/terminal':'terminal', '/primer':'primer',
     '/methodology':'methodology', '/about':'about', '/contact':'contact', '/privacy-policy':'legal', '/terms-and-conditions':'legal' };
+
+  /* House voice (December 2, 2026): formal, third-person wording in the PRA voice on every page; copy written in
+     the page embeds is corrected here until each page is next edited. Pairs are exact text; a pair marked '=' must
+     match a whole text node. */
+  var VOICE = {
+    '/': [
+      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'It converts published vendor rates into indexes on which AI contracts settle, so that the contract price follows the market.'],
+      ['The price of AI inference keeps moving, before and after you buy.', 'The price of AI inference moves continuously, before and after purchase.'],
+      ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave a fixed-price contract exposed.'],
+      ['The Attic Standard Clause keeps your AI contract at the market price.', 'The Attic Standard Clause keeps an AI contract at the market price.'],
+      ['Your bill follows an Attic Standard index, at a price neither side sets, for the whole term.', 'The contract price follows an Attic Standard index, which neither party sets, for the full term.'],
+      ['A rise at one vendor moves your bill only as far as it moves the market behind the index.', 'A price increase at one vendor affects the bill only to the extent that it moves the market behind the index.'],
+      ['The rate can open at the index spot price plus an agreed amount, instead of one vendor’s list.', 'The starting rate can be set at the index spot price plus an agreed amount, rather than at one vendor’s list price.'],
+      ['A move to a cheaper successor carries its lower list price into your bill.', 'A move to a lower-priced successor carries its lower list price into the bill.'],
+      ['Your contract can settle on a published, blended or custom index, and start from its spot price.', 'A contract can settle on a published, blended or custom index, and start from its spot price.'],
+      ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every published figure can be traced to the prices behind it.'],
+      ['The instrument, not a participant: no capacity resold, no requests routed, no margin earned on prices, and no vendor sees a figure before publication.', 'Attic Standard resells no capacity, routes no requests and earns no margin on prices, and no vendor sees a figure before publication.'],
+      ['See your contract against the market it follows.', 'Every contract, measured against the market it follows.'],
+      ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
+    ],
+    '/clause': [
+      ['Ties your AI contract to an Attic Standard index, so your bill follows the market price.', 'Links an AI contract to an Attic Standard index, so that the price paid follows the market.'],
+      ['Set up once before you sign. From then on your price moves with the index, down as well as up.', 'Terms are set once before signing, after which the contract price moves with the index, down as well as up.'],
+      ['Name the vendor and the models in your contract. We match them to that vendor’s published prices.', 'The contract names the vendor and its models, which are matched to that vendor’s published prices.'],
+      ['or the vendor’s list price less your discount.', 'or the vendor’s list price less the agreed discount.'],
+      ['The price moves with the average index level over the period. Both sides follow each settlement in the Terminal.', 'The price moves with the average index level over the period, and both parties follow each settlement in the Terminal.'],
+      ['Each way of buying inference today ties the price to one vendor. The Clause ties it to the market.', 'Each current way of buying inference ties the price to one vendor, whereas the Clause ties it to the market.'],
+      ['Only if this vendor cuts', 'Only if this vendor reduces its price', '='],
+      ['In full, at once', 'In full, immediately', '='],
+      ['Renegotiate', 'Renegotiated', '='],
+      ['Move volume, price carried across', 'Volume moved, price carried across', '='],
+      ['The index, plus or minus your agreed terms', 'The index, adjusted by the agreed terms', '='],
+      ['Contract wording for counsel to adapt. A starting point, not legal advice.', 'Contract wording for counsel to adapt, provided as a starting point and not as legal advice.'],
+      ['Eight provisions. The optional ones are switched on in Schedule A.', 'Eight provisions, of which the optional ones are activated in Schedule A.'],
+      ['One subscription per contract, billed yearly and set by the commitment in Schedule A. No fee depends on the level an index publishes.', 'One subscription per contract, billed annually and set by the commitment in Schedule A, with no fee dependent on the level an index publishes.'],
+      ['for blend weights from your own use, tested on the published history.', 'for blend weights derived from the buyer’s own usage, tested on the published history.'],
+      ['We take your models, terms and volumes, and set out the index and wording your contract would use.', 'From the models, terms and volumes provided, Attic Standard sets out the index and wording the contract would use.']
+    ],
+    '/coverage': [
+      ['What a vendor needs for its prices to enter coverage.', 'The conditions a vendor must meet for its prices to enter coverage.'],
+      ['If the vendors you buy from are covered here, the Terminal shows their prices model by model, and the Clause can tie your contract to their market.', 'Where a buyer’s vendors are covered, the Terminal shows their prices model by model, and the Clause can link the contract to their market.']
+    ],
+    '/terminal': [
+      ['One subscription per seat, billed yearly. No fee depends on the level an index publishes.', 'One subscription per seat, billed annually, with no fee dependent on the level an index publishes.'],
+      ['$1,500 a month, billed yearly', '$1,500 a month, billed annually', '='],
+      ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'In a 30-minute session, the models in use are run through the Terminal to show where each price sits against the market.']
+    ],
+    '/methodology': [
+      ['Settle on a number both sides can trace.', 'Settle on a figure both parties can trace.'],
+      ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'In a 30-minute session, a published index level is traced back to its prices, with the settlement the Clause would produce on it.'],
+      ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance']
+    ]
+  };
+  (function(){
+    var path = location.pathname.replace(/\/+$/, '') || '/', L = VOICE[path]; if(!L) return;
+    function run(){
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, list = [];
+      while((n = w.nextNode())){ var pe = n.parentNode; if(pe && pe.closest && pe.closest('#atomHeader, footer, .atom-footer, script, style')) continue; list.push(n); }
+      list.forEach(function(t){ var v = t.nodeValue, x = v.replace(/ /g, ' '), hit = false;
+        L.forEach(function(p){ if(p[2] === '='){ if(x.trim() === p[0]){ x = x.replace(p[0], p[1]); hit = true; } }
+          else if(x.indexOf(p[0]) > -1){ x = x.split(p[0]).join(p[1]); hit = true; } });
+        if(hit) t.nodeValue = x; });
+    }
+    var tmr = null, until = Date.now() + 10000;
+    function soon(){ clearTimeout(tmr); tmr = setTimeout(run, 120); }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    window.addEventListener('load', run);
+    if(window.MutationObserver){ var mo = new MutationObserver(function(){ if(Date.now() > until){ mo.disconnect(); return; } soon(); });
+      var start = function(){ mo.observe(document.body, { childList:true, subtree:true }); };
+      if(document.body) start(); else document.addEventListener('DOMContentLoaded', start); }
+  })();
   /* Sticky side rails (the contents list on inner pages) keep the space they open with under the header
      as the page scrolls, instead of rising to the header's edge (November 30, 2026). The gap is the one
      the rail has at the top of the page; the header's height is read live, since it shortens on scroll. */
@@ -125,75 +196,4 @@
     var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ place(sec, bg); }, 80); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-
-  /* House voice (December 2, 2026): formal, third-person wording in the PRA voice on every page; copy written in
-     the page embeds is corrected here until each page is next edited. Pairs are exact text; a pair marked '=' must
-     match a whole text node. */
-  var VOICE = {
-    '/': [
-      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'It converts published vendor rates into indexes on which AI contracts settle, so that the contract price follows the market.'],
-      ['The price of AI inference keeps moving, before and after you buy.', 'The price of AI inference moves continuously, before and after purchase.'],
-      ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave a fixed-price contract exposed.'],
-      ['The Attic Standard Clause keeps your AI contract at the market price.', 'The Attic Standard Clause keeps an AI contract at the market price.'],
-      ['Your bill follows an Attic Standard index, at a price neither side sets, for the whole term.', 'The contract price follows an Attic Standard index, which neither party sets, for the full term.'],
-      ['A rise at one vendor moves your bill only as far as it moves the market behind the index.', 'A price increase at one vendor affects the bill only to the extent that it moves the market behind the index.'],
-      ['The rate can open at the index spot price plus an agreed amount, instead of one vendor’s list.', 'The starting rate can be set at the index spot price plus an agreed amount, rather than at one vendor’s list price.'],
-      ['A move to a cheaper successor carries its lower list price into your bill.', 'A move to a lower-priced successor carries its lower list price into the bill.'],
-      ['Your contract can settle on a published, blended or custom index, and start from its spot price.', 'A contract can settle on a published, blended or custom index, and start from its spot price.'],
-      ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every published figure can be traced to the prices behind it.'],
-      ['The instrument, not a participant: no capacity resold, no requests routed, no margin earned on prices, and no vendor sees a figure before publication.', 'Attic Standard resells no capacity, routes no requests and earns no margin on prices, and no vendor sees a figure before publication.'],
-      ['See your contract against the market it follows.', 'Every contract, measured against the market it follows.'],
-      ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
-    ],
-    '/clause': [
-      ['Ties your AI contract to an Attic Standard index, so your bill follows the market price.', 'Links an AI contract to an Attic Standard index, so that the price paid follows the market.'],
-      ['Set up once before you sign. From then on your price moves with the index, down as well as up.', 'Terms are set once before signing, after which the contract price moves with the index, down as well as up.'],
-      ['Name the vendor and the models in your contract. We match them to that vendor’s published prices.', 'The contract names the vendor and its models, which are matched to that vendor’s published prices.'],
-      ['or the vendor’s list price less your discount.', 'or the vendor’s list price less the agreed discount.'],
-      ['The price moves with the average index level over the period. Both sides follow each settlement in the Terminal.', 'The price moves with the average index level over the period, and both parties follow each settlement in the Terminal.'],
-      ['Each way of buying inference today ties the price to one vendor. The Clause ties it to the market.', 'Each current way of buying inference ties the price to one vendor, whereas the Clause ties it to the market.'],
-      ['Only if this vendor cuts', 'Only if this vendor reduces its price', '='],
-      ['In full, at once', 'In full, immediately', '='],
-      ['Renegotiate', 'Renegotiated', '='],
-      ['Move volume, price carried across', 'Volume moved, price carried across', '='],
-      ['The index, plus or minus your agreed terms', 'The index, adjusted by the agreed terms', '='],
-      ['Contract wording for counsel to adapt. A starting point, not legal advice.', 'Contract wording for counsel to adapt, provided as a starting point and not as legal advice.'],
-      ['Eight provisions. The optional ones are switched on in Schedule A.', 'Eight provisions, of which the optional ones are activated in Schedule A.'],
-      ['One subscription per contract, billed yearly and set by the commitment in Schedule A. No fee depends on the level an index publishes.', 'One subscription per contract, billed annually and set by the commitment in Schedule A, with no fee dependent on the level an index publishes.'],
-      ['for blend weights from your own use, tested on the published history.', 'for blend weights derived from the buyer’s own usage, tested on the published history.'],
-      ['We take your models, terms and volumes, and set out the index and wording your contract would use.', 'From the models, terms and volumes provided, Attic Standard sets out the index and wording the contract would use.']
-    ],
-    '/coverage': [
-      ['What a vendor needs for its prices to enter coverage.', 'The conditions a vendor must meet for its prices to enter coverage.'],
-      ['If the vendors you buy from are covered here, the Terminal shows their prices model by model, and the Clause can tie your contract to their market.', 'Where a buyer’s vendors are covered, the Terminal shows their prices model by model, and the Clause can link the contract to their market.']
-    ],
-    '/terminal': [
-      ['One subscription per seat, billed yearly. No fee depends on the level an index publishes.', 'One subscription per seat, billed annually, with no fee dependent on the level an index publishes.'],
-      ['$1,500 a month, billed yearly', '$1,500 a month, billed annually', '='],
-      ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'In a 30-minute session, the models in use are run through the Terminal to show where each price sits against the market.']
-    ],
-    '/methodology': [
-      ['Settle on a number both sides can trace.', 'Settle on a figure both parties can trace.'],
-      ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'In a 30-minute session, a published index level is traced back to its prices, with the settlement the Clause would produce on it.'],
-      ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance']
-    ]
-  };
-  (function(){
-    var path = location.pathname.replace(/\/+$/, '') || '/', L = VOICE[path]; if(!L) return;
-    function run(){
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, list = [];
-      while((n = w.nextNode())){ var pe = n.parentNode; if(pe && pe.closest && pe.closest('#atomHeader, footer, .atom-footer, script, style')) continue; list.push(n); }
-      list.forEach(function(t){ var v = t.nodeValue, x = v.replace(/ /g, ' '), hit = false;
-        L.forEach(function(p){ if(p[2] === '='){ if(x.trim() === p[0]){ x = x.replace(p[0], p[1]); hit = true; } }
-          else if(x.indexOf(p[0]) > -1){ x = x.split(p[0]).join(p[1]); hit = true; } });
-        if(hit) t.nodeValue = x; });
-    }
-    var tmr = null, until = Date.now() + 10000;
-    function soon(){ clearTimeout(tmr); tmr = setTimeout(run, 120); }
-    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-    window.addEventListener('load', run);
-    if(window.MutationObserver){ var mo = new MutationObserver(function(){ if(Date.now() > until){ mo.disconnect(); return; } soon(); });
-      var start = function(){ mo.observe(document.body, { childList:true, subtree:true }); };
-      if(document.body) start(); else document.addEventListener('DOMContentLoaded', start); }
-  })();
 })();
