@@ -34,6 +34,18 @@
     span(t, 'A yearly subscription per seat for pricing intelligence: every vendor\u2019s price for every model, its history and your own price against the market.');
     span(c, 'A yearly subscription for each contract written on an index, set by the commitment it states and never by the level an index publishes. It includes the contract\u2019s page and one Terminal seat.');
     if(c && t && c.parentNode === t.parentNode && c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) c.parentNode.insertBefore(t, c);
+    /* December 2, 2026: one-sentence subtitle, no "spend" in our voice, no settlement cadence, and no
+       email address in the company facts (the contact form instead). */
+    var why = [].slice.call(document.querySelectorAll('p.abo-lede')).filter(function(p){ return /^Energy, metals and freight/.test(p.textContent.trim()); })[0];
+    if(why) why.textContent = 'Energy, metals and freight are bought against independent benchmarks that both sides of a contract accept, while AI inference, one of the fastest-growing infrastructure markets, had none.';
+    var SWAP = [['and a settlement figure each month for contracts written on them.', 'and the settlement figure for every contract written on them.'],
+                ['Benchmark a client\u2019s inference spend against', 'Benchmark what a client pays for inference against']];
+    [].slice.call(document.querySelectorAll('span, p, div')).forEach(function(el){
+      [].slice.call(el.childNodes).forEach(function(t){ if(t.nodeType !== 3) return; var v = t.nodeValue.replace(/\u00a0/g, ' '), hit = false;
+        SWAP.forEach(function(x){ if(v.indexOf(x[0]) >= 0){ v = v.split(x[0]).join(x[1]); hit = true; } }); if(hit) t.nodeValue = v; });
+    });
+    var nm = [].slice.call(document.querySelectorAll('.abo-nm')).filter(function(x){ return x.textContent.trim() === 'Contact'; })[0], cv = nm && nm.nextElementSibling;
+    var form = cv && cv.querySelector('a'); if(cv && form){ form.textContent = 'contact form'; var sp = cv.querySelector('span') || cv; sp.textContent = ''; sp.appendChild(document.createTextNode('The ')); sp.appendChild(form); sp.appendChild(document.createTextNode(' on every page')); }
     [].slice.call(document.querySelectorAll('span')).forEach(function(s){ if(/with the settlement written out month by month\./.test(s.textContent)) s.textContent = s.textContent.replace('with the settlement written out month by month.', 'with every settlement written out.'); });
   }
   function init(){

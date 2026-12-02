@@ -19,8 +19,26 @@
       if(names.length) t.nodeValue = names.join(', ') + ' \u00b7 ';
     });
   }
+  /* Wording (December 2, 2026): section subtitles are one sentence, the audio family is named as on
+     the rest of the site, and no line ties the method to a publication cadence. Folds into the page
+     embed when the Methodology page is next edited. */
+  var SWAP = [
+    ['Attic Standard sells, routes and brokers no inference and holds no position in the prices it measures. Six rules govern every decision, from capture to publication.',
+     'Attic Standard sells, routes and brokers no inference and holds no position in the prices it measures, and six rules govern every decision from capture to publication.'],
+    ['A price benchmark earns its precision by measuring one thing. These sit outside it by design.',
+     'A price benchmark earns its precision by measuring one thing, which is why these sit outside it by design.'],
+    ['video, speech, voice and embeddings', 'video, audio, voice and embeddings'],
+    ['A weekly change is bounded at 50% either way', 'A change from one week to the next is bounded at 50% either way']
+  ];
+  function words(){
+    var w = document.createTreeWalker(document.body, 4), n, list = [];
+    while((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var v = t.nodeValue.replace(/\u00a0/g, ' '), hit = false;
+      SWAP.forEach(function(x){ if(v.indexOf(x[0]) >= 0){ v = v.split(x[0]).join(x[1]); hit = true; } });
+      if(hit) t.nodeValue = v; });
+  }
   function init(){
-    pub(); refs();
+    words(); pub(); refs();
     var links = [].slice.call(document.querySelectorAll('.mth-toc a, .mth-chips a')), chips = document.querySelector('.mth-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
