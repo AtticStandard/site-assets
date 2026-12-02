@@ -432,3 +432,15 @@ html:has(.mth-pg),html:has(.mth-pg) body{overflow-x:clip}
 
 /* A small heading straight under the section subtitle keeps the standard 24px content gap (November 17, 2026). */
 .mth-lede + .mth-sub2{margin-top:0}
+
+/* December 2, 2026: fewer horizontals. Cards sit open on the page, separated by space rather than a rule
+   above each one (divider lines only where needed: a table keeps its rule under the column heads, a
+   section keeps its divider). Every block holds to the 880px measure of the step rails, so grids line up
+   with the subtitle and the rails instead of running across a wide screen. The Capture and verification
+   steps move onto the vertical rail (as-methodology.js), like Composition, Construction and the Clause page. */
+body .mth-blk>div{max-width:880px}
+body .mth-g3,body .mth-g2{gap:var(--s6) var(--s6)}
+body .mth-g3>div,body .mth-g2>div{border-top:0;padding-top:0}
+body .mth-eq{border-top:0;padding-top:0}
+body .mth-flow4.mth-hw-gone{display:none!important}
+@media (max-width:767px){body .mth-g3,body .mth-g2{gap:var(--s5)}}
