@@ -444,3 +444,6 @@ body .mth-g3>div,body .mth-g2>div{border-top:0;padding-top:0}
 body .mth-eq{border-top:0;padding-top:0}
 body .mth-flow4.mth-hw-gone{display:none!important}
 @media (max-width:767px){body .mth-g3,body .mth-g2{gap:var(--s5)}}
+body .mth-tb2{border-top:0}
+body .mth-tb2>*:not(.mth-h){border-bottom:0}
+body .mth-blk>p{max-width:880px}
