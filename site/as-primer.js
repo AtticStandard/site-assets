@@ -107,6 +107,7 @@
     close: {
       title: 'Protecting the budget from price volatility',
       p: 'The Attic Standard Clause ties the rate in an AI contract to a published index, so the price agreed at signing moves with the market rather than with one vendor&rsquo;s rate card.',
+      quote: 'For each billing period, the agreed unit price shall rise or fall with the <em>Attic Standard index</em>, measured from its level at signing.',
       formula: 'Rate<sub>t</sub> = Rate<sub>0</sub> &times; Index<sub>t</sub> / Index<sub>0</sub>',
       formulaNote: 'Rate<sub>0</sub> is the rate agreed at signing and Index<sub>0</sub> the index level at the start of the contract; each period&rsquo;s rate follows the published index level.',
       cta: [['Explore the Clause', '/clause'], ['See the indexes', '/indexes']]

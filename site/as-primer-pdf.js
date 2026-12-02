@@ -46,7 +46,7 @@
   + ".lbk{margin-top:28px}\n"
   + ".rv .pv-um>div{padding:6px 0}\n"
   + ".blk .cq{margin:10px 0 0;padding:2px 0 2px 16px;border-left:2px solid #B08A3E;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;color:#111;max-width:640px}\n"
-  + ".cq sub{font-size:.62em}\n"
+  + ".cq sub{font-size:.62em}.cq em{font-style:normal;color:#8a6a2a}\n"
   + ".blk .qn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:8px;}\n"
   + ".blk .ind{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:18px}.ind b{color:#111}.ind a{color:#1F5FE0;text-decoration:none;font-weight:600}\n"
   + ".cta{margin-top:28px;display:block}\n"
@@ -118,7 +118,7 @@
     /* A glossary at the back, for keeping the document as a reference, then the close every Attic Standard document ends on. */
     b.push('\f');
     b.push('<div class="pt"><p class="lb">Reference</p><h2>Glossary</h2><p>Terms used in this primer.</p></div><div class="gl">' + C.glossary.map(function(g){ return '<b>' + g[0] + '</b><span>' + g[1] + '</span>'; }).join('') + '</div>');
-    b.push('<div class="lbk"><p class="lb">The Clause in one line</p><p class="cq">' + c.formula + '</p><p class="qn">' + c.formulaNote + '</p></div>'
+    b.push('<div class="lbk"><p class="lb">The Clause in one line</p><p class="cq">' + c.quote + '</p></div>'
       + '<p class="ind"><b>' + a.title + '.</b> ' + a.p + ' <a href="' + a.link[1] + '">' + a.link[0] + '</a></p>'
       + '<div class="cta"><div><h2>' + c.title + '</h2><p>' + c.p + '</p></div><a href="https://atticstandard.com/clause">atticstandard.com/clause &rarr;</a></div>');
     return b;
