@@ -42,7 +42,7 @@
            ['Index level', 'Direction', 'The same models over time against May 2026 at 100, moving only when vendors reprice.']],
     two: {
       id: 'pr-t', part: 'Part Two', title: 'Reading an index',
-      lead: 'The twelve sections of an index on the Indexes page, in the order they appear, shown on the Multimodal index.',
+      lead: 'Each section of an index, in the order it appears, shown on the Multimodal index.',
       secs: [
         { n: '2.1', id: 'pr-s1', h: 'The header',
           p: ['The header gives the publication date, the number of indexes published and the base, the period set to 100 against which every index level is measured.'] },

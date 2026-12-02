@@ -158,3 +158,28 @@ html:not(.pr-ok) .pr-main,html:not(.pr-ok) .pr-toc,html:not(.pr-ok) .pr-hsub,htm
   .pr-figs b{font-size:22px}
   .pr-pg .pr-sn{padding-top:0}
 }
+
+/* December 2, 2026: one alignment pass, on the site heading standard (Coverage, Terminal, Clause).
+   Section subtitles 16px/1.55, up to 760px, 12px under the title and 24px above the content; body
+   text 15px on the prose line; numbered items in both parts stacked the same way (number, title,
+   text, visual) on one left edge; source lines 13px, 16px under what they describe. */
+.pr-pg .pr-blk>.pr-lead{font-size:16px;line-height:1.55;max-width:760px;margin:-12px 0 0;color:var(--l2)}
+.pr-pg .pr-rl p,.pr-pg .pr-sb p{font-size:15px;line-height:var(--lh-prose);max-width:700px}
+.pr-pg .pr-sb p+p{margin-top:var(--s1)}
+.pr-row:first-child,.pr-pg .pr-stop:first-of-type{padding-top:0;border-top:0}
+.pr-pg .pr-stop{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s6) 0;border-top:1px solid var(--border-soft)}
+.pr-pg .pr-sn{padding-top:0;line-height:var(--lh-ui)}
+.pr-pg .pr-sb{gap:var(--s2)}
+.pr-pg .pr-sb h3,.pr-rl h3{margin:0;line-height:1.35}
+.pr-pg .pr-sb>.pr-shot,.pr-pg .pr-sb>.pr-fam,.pr-pg .pr-sb>.pr-rt{margin-top:var(--s2)}
+.pr-pg .pr-sb>.pr-fam+.pr-shot,.pr-pg .pr-sb>.pr-rt+.pr-shot{margin-top:var(--s4)}
+.pr-rl .pr-n{line-height:var(--lh-ui)}
+.pr-rv{margin-top:var(--s2)}
+.pr-row{gap:var(--s2)}
+.pr-pg .pv .pv-src{margin:var(--s4) 0 0;font-size:13px;line-height:1.5;color:var(--l4)}
+@media (max-width:767px){
+  .pr-pg .pr-blk>.pr-lead{font-size:16px}
+  .pr-pg .pr-rl p,.pr-pg .pr-sb p{font-size:14px}
+  .pr-pg .pr-stop{padding:var(--s5) 0}
+  .pr-row{padding:var(--s5) 0}
+}
