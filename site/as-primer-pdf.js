@@ -52,11 +52,12 @@
   + ".ab b{font-size:11px;color:#111}.ab p{font-size:10.5px;line-height:1.55;color:#333;margin:0}\n"
   + ".ab a,.cta a{color:#1F5FE0;text-decoration:none;font-weight:700}\n"
   + ".cta{display:flex;gap:28px;margin-top:14px;font-size:11px}\n"
-  + ".row{display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:10px;border-bottom:1px solid #ECECEC}\n"
-  + ".rl .n{display:block;font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums;margin-bottom:3px}\n"
+  + ".row{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:6px;padding-bottom:12px;border-bottom:1px solid #ECECEC}\n"
+  + ".row .rl{display:contents}.row .rl .n{grid-column:1;grid-row:1 / span 2;padding-top:1px}.row .rl h3,.row .rl p,.row .rv{grid-column:2}\n"
+  + ".rl .n{display:block;font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums}\n"
   + ".rl h3{font-size:13px;font-weight:700;color:#111;line-height:1.35;margin-bottom:4px}\n"
-  + ".rl p{font-size:11px;line-height:1.55;color:#333}\n"
-  + ".rv{padding-top:2px;--pv-ink:#111;--pv-mid:#555;--pv-dim:#8a8f96;--pv-line:#CFCFCF;--pv-soft:#ECECEC;--pv-bg:#fff;--pv-fs:10px}\n"
+  + ".rl p{font-size:11.5px;line-height:1.6;color:#333;max-width:620px}\n"
+  + ".rv{padding-top:10px;max-width:600px;--pv-ink:#111;--pv-mid:#555;--pv-dim:#8a8f96;--pv-line:#CFCFCF;--pv-soft:#ECECEC;--pv-bg:#fff;--pv-fs:10px}\n"
   + ".ft{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;font-size:9.5px;color:#333;border-top:1px solid #CFCFCF;padding-top:7px}\n";
 
   var HOST = 'prPdfHost', CLS = 'prpdf-printing', TRIGGER = '#prPrint,[data-pr-pdf]', NAME = 'Attic Standard Primer';
