@@ -5,6 +5,8 @@
    many pages as they need. The Primer page link #prPrint prints them alone. */
 (function(){
   'use strict';
+  /* Document titles are set in Roboto Black (900), the weight the site itself does not load. */
+  if(!document.getElementById('asDocFont')){ var fl = document.createElement('link'); fl.id = 'asDocFont'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap'; document.head.appendChild(fl); }
   var CSS = ":host{all:initial;display:block}\n"
   + ".sheet{font-size:12px;line-height:1.6;width:816px;height:1056px;background:#fff;flex:none;position:relative;overflow:hidden;font-family:var(--font-sans,'Roboto',Arial,sans-serif);color:#1b1b1b;padding:40px 72px 0;box-sizing:border-box}\n"
   + ".sheet *{box-sizing:border-box}.sheet p,.sheet h1,.sheet h2,.sheet h3{margin:0}\n"
@@ -139,7 +141,7 @@
       });
       var all = SR.querySelectorAll('.sheet'), n = all.length, yr = String(P().data.gate).slice(0, 4);
       [].forEach.call(all, function(s, i){ var f = document.createElement('div'); f.className = 'ft';
-        f.innerHTML = '<span>atticstandard.com/primer</span><span>Page ' + (i + 1) + ' of ' + n + '</span><span>&copy; ' + yr + ' Attic Standard</span>'; s.appendChild(f); });
+        f.innerHTML = '<span>atticstandard.com/primer</span><span>&copy; ' + yr + ' Attic Standard</span><span>Page ' + (i + 1) + ' of ' + n + '</span>'; s.appendChild(f); });
       host.style.cssText = '';
     });
   }
