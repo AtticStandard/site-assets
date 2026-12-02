@@ -69,7 +69,11 @@
       ['Nine readings of how the market prices, and four of how each index behaves, built from the same admitted prices as the indexes.', 'Nine measures of how the market prices and four of how each index behaves, from the same admitted prices.'],
       ['Settle on a number both sides can trace.', 'Settle on a figure both parties can trace.'],
       ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'A 30-minute session traces a published index level back to its prices and shows the settlement the Clause would produce.'],
-      ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance']
+      ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance'],
+      ['Prices are dated to the Monday of their capture week and published once verified.', 'Prices are dated to the start of their capture week and published once verified.']
+    ],
+    '/contact': [
+      ['Questions about the indexes, the Clause or the Terminal go straight to the people who build them. We reply within one business day.', 'Questions about the indexes, the Clause or the Terminal are answered by the team that builds them, within one business day.']
     ]
   };
   (function(){

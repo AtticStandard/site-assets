@@ -365,7 +365,7 @@ DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk)
 if(FIG.turnover) FIG.turnover.d = '(models added or pulled in 13 weeks)';
 if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input fall against input)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
-  st.textContent = '#hpDrivers .as-lg-k.k-block{width:13px;height:13px;border-radius:0;background:radial-gradient(circle,#4a505a 1.15px,transparent 1.6px) 0 0/4.33px 4.33px}#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
+  st.textContent = '#hpDrivers .as-lg-k.k-block{width:13px;height:13px;border-radius:0;background:radial-gradient(circle,#4a505a 1.15px,transparent 1.6px) 0 0/4.33px 4.33px}#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:1199px){#hpDrivers .as-ds-s{white-space:normal;overflow:visible;text-overflow:clip}}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
   document.head.appendChild(st); }
 figs(); show(sel);
 if(auto) requestAnimationFrame(loop);

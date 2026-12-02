@@ -446,7 +446,7 @@ select.tml-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
   .tml-fig{padding:var(--s3)}
   .tml-fee{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
   .tml-fee>div:nth-child(3n){display:none}
-  .tml-set{grid-template-columns:minmax(0,1.2fr) 70px}
+  .tml-set{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tml-set>div:nth-child(3n){display:none}
   .tml-fee>div,.tml-set>div{padding-right:12px;white-space:normal}
 }
