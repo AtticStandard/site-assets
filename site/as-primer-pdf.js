@@ -52,7 +52,7 @@
   + ".cta{margin-top:28px;display:block}\n"
   + ".cta h2{font-size:19px;font-weight:900;color:#111;line-height:1.25;margin:0}\n"
   + ".cta p{font-size:11px;line-height:1.5;color:#444;margin-top:6px}\n"
-  + ".cta a{display:block;width:max-content;margin:8px 0 0 auto;text-decoration:none;font-size:9.5px;font-weight:600;color:#1F5FE0;white-space:nowrap}\n"
+  + ".cta a{display:block;width:max-content;margin:8px 0 0;text-decoration:none;font-size:9.5px;font-weight:600;color:#1F5FE0;white-space:nowrap}\n"
   + ".row{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:6px;padding-bottom:12px;border-bottom:1px solid #ECECEC}\n"
   + ".row .rl{display:contents}.row .rl .n{grid-column:1;grid-row:1 / span 2;padding-top:3px}.row .rl h3,.row .rl p,.row .rv{grid-column:2}\n"
   + ".rl .n{display:block;font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums}\n"
