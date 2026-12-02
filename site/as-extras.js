@@ -139,7 +139,7 @@
     '<div class="as-cd-b" id="asCdB" role="region" aria-labelledby="asCdT" inert>' +
     '<div class="as-cd-k"><div><h2 class="as-cd-t" id="asCdT">Talk to the team</h2><p class="as-cd-st">A demo, a quote, or a question about coverage. We respond within one business day.</p></div>' +
     '<ol class="as-cd-steps"><li><b>01</b><span>Tell us what you buy or build, and where.</span></li><li><b>02</b><span>We reply within one business day to set a time.</span></li><li><b>03</b><span>In 30 minutes we compare your models with the benchmark, so you know the market price before you negotiate.</span></li></ol></div>' +
-    '<form novalidate><p class="as-cd-n">All fields required.</p>' +
+    '<form novalidate><p class="as-cd-n">All fields required.</p><input type="checkbox" name="botcheck" id="asCd-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
     '<div class="as-cd-row">' + f('first', 'First name', inp('first', 'text', 'given-name')) + f('last', 'Last name', inp('last', 'text', 'family-name')) + '</div>' +
     '<div class="as-cd-row">' + f('email', 'Work email', inp('email', 'email', 'email')) + f('company', 'Company', inp('company', 'text', 'organization')) + '</div>' +
     '<div class="as-cd-row">' + f('topic', 'What can we help with', '<select class="as-cd-i" id="asCd-topic" name="topic"><option value="">Select an option</option>' + TOPICS.map(function(t){ return '<option>' + t + '</option>'; }).join('') + '</select>', true) + '</div>' +
@@ -169,18 +169,26 @@
     });
     function err(id, on){ $(id).classList.toggle('err', on); $(id + '-err').classList.toggle('show', on); }
     ['first','last','email','company','topic','msg'].forEach(function(id){ $(id).addEventListener(id === 'topic' ? 'change' : 'input', function(){ err(id, false); }); });
+    /* Spam guard (December 2, 2026), as on the Contact page: a typed or pasted message over at least two
+       seconds, a page open for at least five, an empty hidden bot field (also checked by Web3Forms), no links.
+       A failed silent check shows the usual confirmation and sends nothing. */
+    var T0 = Date.now(), typed = 0, LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|ru|xyz|info|biz|top|site|online)(\/|\b))/i;
+    ['input', 'paste'].forEach(function(ev){ $('msg').addEventListener(ev, function(e){ if(e.isTrusted && !typed) typed = Date.now(); }); });
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var v = {}, ok = true;
       ['first','last','company','topic','msg'].forEach(function(id){ v[id] = $(id).value.trim(); var bad = !v[id]; err(id, bad); if(bad) ok = false; });
       v.email = $('email').value.trim(); var badE = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email); err('email', badE); if(badE) ok = false;
       if(!ok) return;
+      if(LINK.test(v.msg.replace(/\S+@\S+/g, ''))){ err('msg', true); note.classList.add('err'); note.textContent = 'Messages cannot include links. Please remove the link and send again.'; return; }
+      var now = Date.now();
+      if($('bot').checked || !e.isTrusted || !typed || now - typed < 2000 || now - T0 < 5000){ form.reset(); go.disabled = true; go.textContent = 'Message sent'; note.textContent = 'Thank you. We respond within one business day.'; return; }
       go.disabled = true; go.textContent = 'Sending'; note.classList.remove('err');
       fetch(W3_URL, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body:JSON.stringify({
         access_key:W3_KEY, from_name:'Attic Standard Website',
         subject:'Attic Standard contact: ' + v.topic + ' — ' + v.first + ' ' + v.last + ' (' + v.company + ')',
         replyto:v.email, first_name:v.first, last_name:v.last, email:v.email, company:v.company, interest:v.topic, message:v.msg,
-        source_page:location.pathname + ' (drawer)' }) })
+        source_page:location.pathname + ' (drawer)', botcheck:$('bot').checked }) })
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status);
         form.reset(); go.textContent = 'Message sent'; note.textContent = 'Thank you. We respond within one business day.'; })
       .catch(function(x){ console.error('Attic Standard contact form unavailable:', x);

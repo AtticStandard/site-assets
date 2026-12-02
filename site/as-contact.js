@@ -33,8 +33,14 @@
     try { var q = new URLSearchParams(location.search).get('topic'); if(q) pick(q); } catch(e){}
     ['first', 'last', 'company', 'email', 'message'].forEach(function(k){ var el = $('cx-' + k); el.addEventListener('input', function(){ bad(el, false); }); });
 
+    /* Spam guard (December 2, 2026): a message must be typed or pasted by a person (a trusted input event),
+       over at least two seconds, on a page open for at least five; the hidden bot field must stay empty and
+       is also checked by Web3Forms itself; links are not accepted. A failed silent check shows the usual
+       thank-you and sends nothing. */
+    var T0 = Date.now(), typed = 0, LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|ru|xyz|info|biz|top|site|online)(\/|\b))/i;
+    ['input', 'paste'].forEach(function(ev){ $('cx-message').addEventListener(ev, function(e){ if(e.isTrusted && !typed) typed = Date.now(); }); });
     var send = $('cxSend'), note = $('cxNote');
-    send.addEventListener('click', function(){
+    send.addEventListener('click', function(evt){
       var v = {}, first = null;
       ['first', 'last', 'company', 'email', 'message'].forEach(function(k){
         var el = $('cx-' + k), x = el.value.trim(); v[k] = x;
@@ -42,13 +48,17 @@
       });
       if(!hid.value){ bad(trg, true); if(!first) first = trg; }
       if(first){ first.focus(); return; }
-      if($('cx-bot').checked) return;
+      if(LINK.test(v.message.replace(/\S+@\S+/g, ''))){ bad($('cx-message'), true); note.classList.add('err'); note.textContent = 'Messages cannot include links. Please remove the link and send again.'; $('cx-message').focus(); return; }
+      var now = Date.now();
+      if($('cx-bot').checked || !evt.isTrusted || !typed || now - typed < 2000 || now - T0 < 5000){
+        form.innerHTML = '<div class="cx-done" role="status"><b>Message sent</b><span></span></div>';
+        form.querySelector('.cx-done span').textContent = 'Thank you, ' + v.first + '. We will reply within one business day.'; return; }
       send.textContent = 'Sending'; send.disabled = true; note.classList.remove('err');
       fetch(W3_URL, { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body:JSON.stringify({
         access_key:W3_KEY, from_name:'Attic Standard Website',
         subject:'Attic Standard contact: ' + hid.value + ', ' + v.first + ' ' + v.last + ' (' + v.company + ')',
         replyto:v.email, first_name:v.first, last_name:v.last, email:v.email, company:v.company, interest:hid.value, message:v.message,
-        source_page:location.pathname }) })
+        source_page:location.pathname, botcheck:$('cx-bot').checked }) })
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status);
         form.innerHTML = '<div class="cx-done" role="status"><b>Message sent</b><span></span></div>';
         form.querySelector('.cx-done span').textContent = 'Thank you, ' + v.first + '. We will reply within one business day.'; })
