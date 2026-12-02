@@ -32,17 +32,34 @@
         { n: '1.4', id: 'pr-m4', h: 'The legs of a price', vis: 'legs',
           p: ['A request is priced in legs, and output is commonly priced at a multiple of input, so the mix of legs in a workload decides its cost.'] },
         { n: '1.5', id: 'pr-m5', h: 'Spot price and index level', vis: 'refs',
-          p: ['A price reference answers two questions: where the market stands, and which way it is moving.'] }
+          p: ['A price reference answers two questions: where the market stands, and which way it is moving.'] },
+        { n: '1.6', id: 'pr-m6', h: 'Why prices move', vis: 'drivers',
+          p: ['A rate agreed at signing rarely matches the market a few months later, because five forces keep moving prices.'] }
       ]
     },
     routes: { 'Model developers': 'Sell the models they build', 'Cloud marketplaces': 'Resell models inside enterprise cloud platforms',
               'Inference platforms': 'Host many developers&rsquo; models, often open-weight', 'Neoclouds': 'Sell inference on their own GPU infrastructure' },
+    drivers: [['Model turnover', 'Models launch and retire constantly, so the set of models on sale changes from month to month.'],
+              ['Vendor repricing', 'Vendors change list prices at will, and a cut by one is often answered by others.'],
+              ['Vendor spread', 'The same model sells at different prices across vendors, so the price paid depends on where it is bought.'],
+              ['Price drift', 'A model&rsquo;s price tends to fall after launch as more vendors take it up.'],
+              ['Component shifts', 'Input, output and cached rates move independently, so the cost of a workload moves with its mix.']],
+    glossary: [['Base', 'The period set to 100 against which an index level is measured: May 2026 for the global indexes.'],
+               ['Basket', 'The vendors, models and SKUs behind an index.'],
+               ['Cached input', 'Input sent again, such as a repeated prompt, charged at a reduced rate.'],
+               ['Caching cohort', 'The models sold with a cached rate, read with their standard input on the same models.'],
+               ['Index level', 'The price of the same models against the base, at 100; it moves only when vendors reprice.'],
+               ['Leg', 'One side of a request with its own price: input, output or cached input.'],
+               ['Route to market', 'Where a model is bought: from its developer, a cloud marketplace, an inference platform or a neocloud.'],
+               ['SKU', 'One priced listing, such as a model&rsquo;s output rate at one vendor.'],
+               ['Spot price', 'The typical price in a market at the latest publication: the median across models, each model counted once.'],
+               ['Unit of trade', 'What a price is quoted per: 1,000 tokens, an image, a second of video, a minute of audio.']],
     legs: [['Input', 'What goes in'], ['Model', ''], ['Output', 'What comes out, commonly a multiple of the input rate'], ['Cached input', 'Input sent again, at a reduced rate']],
     refs: [['Spot price', 'Position', 'The typical price at the latest publication, each model counted once however many vendors sell it.'],
            ['Index level', 'Direction', 'The same models over time against May 2026 at 100, moving only when vendors reprice.']],
     two: {
       id: 'pr-t', part: 'Part Two', title: 'Reading an index',
-      lead: 'Each section of an index, in the order it appears, shown on the Multimodal index.',
+      lead: 'Each section of an index, in order, shown on the Multimodal index of November 9, 2026.',
       secs: [
         { n: '2.1', id: 'pr-s1', h: 'The header',
           p: ['The header gives the publication date, the number of indexes published and the base, the period set to 100 against which every index level is measured.'] },
@@ -53,7 +70,7 @@
         { n: '2.4', id: 'pr-s4', h: 'The basket',
           p: ['The basket counts the vendors, models and SKUs behind the index, a SKU being one priced listing. 205 models (192 at base) means 205 models are priced in the current publication and 192 were priced in the base period.'] },
         { n: '2.5', id: 'pr-s5', h: 'Index level',
-          p: ['The index level compares each model with its own earlier price, so it moves only when a vendor reprices. A level of 98.2 means prices are 1.8% below the May 2026 base.',
+          p: ['The index level compares each model with its own earlier price, so it moves only when a vendor reprices. A level of 98.2 means prices are 1.8% below the May 2026 base, or $180,000 on a $10 million contract.',
               'Each leg has its own chart. History before the base is shown in grey, and a dotted line marks a week in which a single model produced at least half of the move.'] },
         { n: '2.6', id: 'pr-s6', h: 'Spot price', rt: true,
           p: ['The spot price is the typical price at the latest publication, in dollars per unit: the median across models, each model counted once however many vendors sell it.',
@@ -147,6 +164,7 @@
   + ".pv-um{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--pv-line)}\n"
   + ".pv-um>div{padding:.6em 0;border-bottom:1px solid var(--pv-soft)}\n"
   + ".pv-um .pv-o{color:var(--pv-ink);font-weight:600}\n"
+  + ".pv-dr{grid-template-columns:10em minmax(0,1fr)}\n"
   + ".pv-cs{display:flex;flex-wrap:wrap;gap:.4em}\n"
   + ".pv-cs span{display:inline-flex;align-items:center;height:1.75em;padding:0 .65em;border:1px solid var(--pv-line);border-radius:1em;white-space:nowrap;font-size:.92em}\n"
   + ".pv-lg{border:1px solid var(--pv-line);border-radius:6px;padding:.7em .85em;display:flex;flex-direction:column;gap:.2em}\n"
@@ -159,7 +177,7 @@
   + ".pv-refs .pv-tg{font-size:.8em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pv-dim)}\n"
   + ".pv-refs svg{display:block;width:100%;height:3.4em;margin:.2em 0;color:var(--pv-mid);overflow:visible}\n"
   + ".pv-refs svg text{font-size:10px;fill:var(--pv-dim)}\n"
-  + "@media (max-width:767px){.pv-cost{grid-template-columns:5em minmax(0,1fr)}.pv-cost .pv-d{grid-column:2;margin-top:-.6em}.pv-rt{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-legs{grid-template-columns:minmax(0,1fr);row-gap:0}.pv-fan svg{display:none}.pv-fan:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-ar,.pv-fan{position:relative;height:1.6em}.pv-fan:before{content:'';position:absolute;left:50%;top:15%;bottom:25%;border-left:1px solid var(--pv-mid)}.pv-ar:before{left:50%;right:auto;top:15%;bottom:25%;border-top:0;border-left:1px solid var(--pv-mid)}.pv-ar:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-refs{grid-template-columns:minmax(0,1fr)}}\n";
+  + "@media (max-width:767px){.pv-cost{grid-template-columns:5em minmax(0,1fr)}.pv-cost .pv-d{grid-column:2;margin-top:-.6em}.pv-rt{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-legs{grid-template-columns:minmax(0,1fr);row-gap:0}.pv-fan svg{display:none}.pv-fan:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-ar,.pv-fan{position:relative;height:1.6em}.pv-fan:before{content:'';position:absolute;left:50%;top:15%;bottom:25%;border-left:1px solid var(--pv-mid)}.pv-ar:before{left:50%;right:auto;top:15%;bottom:25%;border-top:0;border-left:1px solid var(--pv-mid)}.pv-ar:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-refs{grid-template-columns:minmax(0,1fr)}.pv-dr{grid-template-columns:minmax(0,1fr)}.pv-dr>.pv-o{border-bottom:0;padding-bottom:0}}\n";
   function vis(kind, tones){
     var C = COPY, T = tones || RAMP;
     if(kind === 'cost'){
@@ -175,6 +193,7 @@
         + '<p class="pv-src">Share of SKUs by route to market, as of ' + longDate(DATA.gate) + '.</p></div>';
     }
     if(kind === 'units') return '<div class="pv pv-um">' + C.units.map(function(u){ return '<div class="pv-o">' + u[0] + '</div><div class="pv-cs">' + u[1].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
+    if(kind === 'drivers') return '<div class="pv pv-um pv-dr">' + C.drivers.map(function(x){ return '<div class="pv-o">' + x[0] + '</div><div>' + x[1] + '</div>'; }).join('') + '</div>';
     if(kind === 'legs'){ var L = C.legs; function lg(x, c){ return '<div class="pv-lg' + (c || '') + '"><b>' + x[0] + '</b>' + (x[1] ? '<span>' + x[1] + '</span>' : '') + '</div>'; }
       var fan = '<i class="pv-fan"><svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 25 C 22 25, 22 50, 34 50 M2 75 C 22 75, 22 50, 34 50" fill="none" stroke="var(--pv-mid)" vector-effect="non-scaling-stroke"/></svg></i>';
       return '<div class="pv"><div class="pv-legs"><div class="pv-in">' + lg(L[0]) + lg(L[3], ' pv-c') + '</div>' + fan + lg(L[1], ' pv-m') + '<i class="pv-ar"></i>' + lg(L[2]) + '</div></div>'; }

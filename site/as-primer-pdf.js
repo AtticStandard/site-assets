@@ -59,6 +59,7 @@
   + ".rl p{font-size:11.5px;line-height:1.6;color:#333;max-width:620px}\n"
   + ".rv{padding-top:10px;max-width:600px;--pv-ink:#111;--pv-mid:#555;--pv-dim:#8a8f96;--pv-line:#CFCFCF;--pv-soft:#ECECEC;--pv-bg:#fff;--pv-fs:10px}\n"
   + ".rv .pv-src{margin-top:18px}\n"
+  + ".gl{display:grid;grid-template-columns:150px minmax(0,1fr);margin-top:4px;border-top:1px solid #CFCFCF}.gl b,.gl span{padding:10px 0;border-bottom:1px solid #ECECEC;font-size:11.5px;line-height:1.55}.gl b{color:#111}.gl span{color:#333}\n"
   + ".ft{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;font-size:9.5px;color:#333;border-top:1px solid #CFCFCF;padding-top:7px}\n";
 
   var HOST = 'prPdfHost', CLS = 'prpdf-printing', TRIGGER = '#prPrint,[data-pr-pdf]', NAME = 'Attic Standard Primer';
@@ -117,6 +118,9 @@
     b.push('<div class="cls"><h2>' + c.title + '</h2><p>' + c.p + '</p><p class="cq">' + c.formula + '</p><p class="qn">' + c.formulaNote + '</p>'
       + '<div class="cta"><a href="https://atticstandard.com/clause">atticstandard.com/clause</a><a href="https://atticstandard.com/indexes">atticstandard.com/indexes</a></div></div>'
       + '<div class="ab"><b>' + a.title + '</b><p>' + a.p + ' <a href="' + a.link[1] + '">' + a.link[0] + '</a></p></div>');
+    /* A glossary at the back, for keeping the document as a reference. */
+    b.push('\f');
+    b.push('<div class="pt"><h2>Glossary</h2><p>Terms used in this primer.</p></div><div class="gl">' + C.glossary.map(function(g){ return '<b>' + g[0] + '</b><span>' + g[1] + '</span>'; }).join('') + '</div>');
     return b;
   }
   function sheet(){ var d = document.createElement('div'); d.className = 'sheet';
