@@ -78,10 +78,10 @@
     /* 3. Independence, with four governance commitments */
     if(ind && g){
       var keep = ['Benchmark principles', 'Queries and complaints', 'Separate functions', 'Oversight'], rows = '';
-      [].forEach.call(g.querySelectorAll('.abo-nm'), function(n){ if(keep.indexOf(n.textContent.trim()) > -1) rows += '<div class="abo-nm">' + n.innerHTML + '</div><div>' + n.nextElementSibling.innerHTML + '</div>'; });
+      [].forEach.call(g.querySelectorAll('.abo-nm'), function(n){ if(keep.indexOf(n.textContent.trim()) > -1) rows += '<div><b>' + n.innerHTML + '</b><span>' + n.nextElementSibling.innerHTML + '</span></div>'; });
       var lk = g.querySelector('.abo-lnk');
       ind.appendChild(el('p', 'abo-sub2', 'Governance'));
-      ind.appendChild(el('div', 'abo-tb2 abo-gv abo-gv4', rows));
+      ind.appendChild(el('div', 'abo-gvc', rows));
       if(lk) ind.appendChild(lk);
       g.remove();
     }
@@ -96,7 +96,7 @@
     var co = $('abo-c');
     if(co){
       var tb = co.querySelector('.abo-sg'), ch = co.querySelector('h2');
-      var sent = el('p', 'abo-lede', 'Attic Standard has its operational headquarters in Athens, Greece, and a research center in New York.');
+      var sent = el('p', 'abo-lede', 'Attic Standard maintains its operational headquarters in Athens, Greece, and its research center in New York.');
       if(tb) tb.parentNode.replaceChild(sent, tb); else if(ch) ch.parentNode.insertBefore(sent, ch.nextSibling);
       if(nm){ co.appendChild(el('p', 'abo-sub2', 'The name'));
         [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ co.appendChild(x); });
