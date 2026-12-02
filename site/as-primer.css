@@ -124,3 +124,33 @@
   .pr-fam{grid-template-columns:minmax(0,1fr)}
   .pr-fam>div:nth-child(odd){border:0;padding-bottom:0}
 }
+
+/* December 2, 2026: Part One and Part Two, numbered sections, the PDF link, live figures. */
+html:not(.pr-ok) .pr-main,html:not(.pr-ok) .pr-toc,html:not(.pr-ok) .pr-hsub,html:not(.pr-ok) .pr-sheet{opacity:0}
+.pr-main,.pr-toc,.pr-hsub,.pr-sheet{transition:opacity .15s}
+.pr-pdfl{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--accent);text-decoration:none;margin-top:var(--s2)}
+.pr-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.pr-figs>div{display:flex;flex-direction:column;gap:4px;padding-top:var(--s3);border-top:1px solid var(--border)}
+.pr-figs b{font-size:28px;font-weight:600;line-height:1.1;color:var(--l1);font-variant-numeric:tabular-nums}
+.pr-figs span{font-size:13px;color:var(--l4)}
+.pr-one{row-gap:var(--s6)}
+.pr-one>div{min-width:0}
+.pr-n,.pr-sn{font-size:13px;font-weight:600;color:var(--l4);font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.pr-pg .pr-sn{display:block;width:auto;height:auto;border:0;border-radius:0;padding-top:4px;text-align:left}
+.pr-one .pr-n{margin-bottom:-4px}
+.pr-fig{margin-top:var(--s2)}
+.pr-st{display:flex;gap:var(--s1);height:14px}
+.pr-st i{display:block;height:100%;border-radius:3px;min-width:2px}
+.pr-key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s3)}
+.pr-key span{display:flex;align-items:baseline;gap:var(--s2);font-size:var(--fs-ui);color:var(--l4)}
+.pr-key s{width:8px;height:8px;border-radius:2px;display:inline-block;text-decoration:none;align-self:center}
+.pr-key b{color:var(--l1);font-weight:600;font-variant-numeric:tabular-nums}
+.pr-basics .pr-key b{font-size:13px}
+.pr-pg .pr-src{margin-top:var(--s2);font-size:12px;color:var(--l5)}
+.pr-units{display:flex;flex-wrap:wrap;margin-top:2px}
+.pr-toc a b{min-width:28px}
+@media (max-width:767px){
+  .pr-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+  .pr-figs b{font-size:22px}
+  .pr-pg .pr-sn{padding-top:0}
+}
