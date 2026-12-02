@@ -22,20 +22,28 @@
       figs: [['vendors', 'Vendors'], ['models', 'Models'], ['skus', 'SKUs'], ['countries', 'Countries']],
       figNote: 'Tracked by Attic Standard as of {gate}.',
       secs: [
-        { n: '1.1', id: 'pr-m1', h: 'An operating cost',
-          p: ['Training a model is a one-time outlay. Serving it is a cost incurred each time the model is used, as every question answered, image rendered and minute of audio transcribed is a separate purchase of inference. As AI moves from pilots into production, those purchases multiply with every user, workflow and agent, which makes inference the operating cost of artificial intelligence and the line that grows fastest when a product succeeds.'] },
-        { n: '1.2', id: 'pr-m2', h: 'Four routes to market', chart: 'channels',
-          p: ['Model developers sell their own models directly, and cloud marketplaces distribute them inside the platforms enterprises already buy through. Inference platforms and neoclouds run models on their own infrastructure, often the same open-weight models, and compete for the same customers on price. The same model is frequently sold through several routes at different prices.'] },
-        { n: '1.3', id: 'pr-m3', h: 'One comparable basis',
-          p: ['Vendors publish their prices in different forms: tokens at different scales, audio by the hour or by the second, and one model under several names. Attic Standard converts every listing to the unit of its market and resolves it to one model, whatever name its vendor uses, so that prices from {vendors} vendors can be read on one basis.'] },
-        { n: '1.4', id: 'pr-m4', h: 'Units of trade', chart: 'units',
-          p: ['Each kind of model is priced in the unit that best describes what the customer receives. Where two units differ only in scale, conversion is arithmetic. Where they describe different things, such as a whole image against a megapixel, each unit is treated as a market of its own and indexed separately.'] },
-        { n: '1.5', id: 'pr-m5', h: 'The legs of a price',
-          p: ['A request has two sides, what goes in and what comes out, and vendors can price either or both. Token-priced models charge one rate for input and another for output, and often a third for cached input, a reduced rate for input sent again. Output is commonly priced at a multiple of input, so the mix of legs in a workload largely determines its cost. Each leg is indexed separately, so every reader can apply the mix of their own workload.'] },
-        { n: '1.6', id: 'pr-m6', h: 'Spot price and index level',
-          p: ['A price reference answers two questions. The spot price gives position: the typical price in a market at the latest publication, with each model counted once however many vendors sell it. The index level gives direction: it follows the same models from one publication to the next and moves only when vendors reprice, measured against May 2026 at 100. Read together, they place any quote against the market and show which way the market is moving.'] }
+        { n: '1.1', id: 'pr-m1', h: 'An operating cost', vis: 'cost',
+          p: ['Training a model is paid for once. Serving it is paid for on every request, so as AI moves into production, inference becomes its operating cost and the one that grows fastest when a product succeeds.'] },
+        { n: '1.2', id: 'pr-m2', h: 'Four routes to market', vis: 'routes',
+          p: ['Models reach buyers through four routes, and the same model is often sold through several of them at different prices.'] },
+        { n: '1.3', id: 'pr-m3', h: 'One comparable basis', vis: 'basis',
+          p: ['Vendors list prices at different scales and under different model names. Each listing is converted to the unit of its market and resolved to one model, so prices from {vendors} vendors read on one basis.'] },
+        { n: '1.4', id: 'pr-m4', h: 'Units of trade', vis: 'units',
+          p: ['Each kind of model trades in the unit that describes what the customer receives. Units that measure different things, such as an image and a megapixel, form separate markets with their own indexes.'] },
+        { n: '1.5', id: 'pr-m5', h: 'The legs of a price', vis: 'legs',
+          p: ['A request is priced in legs, and output is commonly priced at a multiple of input, so the mix of legs in a workload decides its cost. Each leg is indexed separately.'] },
+        { n: '1.6', id: 'pr-m6', h: 'Spot price and index level', vis: 'refs',
+          p: ['A price reference answers two questions: where the market stands, and which way it is moving.'] }
       ]
     },
+    routes: { 'Model developers': 'Sell the models they build', 'Cloud marketplaces': 'Resell models inside enterprise cloud platforms',
+              'Inference platforms': 'Host many developers&rsquo; models, often open-weight', 'Neoclouds': 'Sell inference on their own GPU infrastructure' },
+    basis: { h: ['As listed', 'On one basis'], note: 'Illustrative listings.',
+             rows: [['$3.00 per 1M input tokens', '$0.0030 per 1,000 tokens'], ['$0.0025 per 1K input tokens', '$0.0025 per 1,000 tokens'],
+                    ['$0.36 per hour of audio', '$0.0060 per minute'], ['One model under three names', 'One model']] },
+    legs: [['Input', 'What goes in'], ['Model', ''], ['Output', 'What comes out, commonly a multiple of the input rate'], ['Cached input', 'Input sent again, at a reduced rate']],
+    refs: [['Spot price', 'Position', 'The typical price at the latest publication, each model counted once however many vendors sell it.'],
+           ['Index level', 'Direction', 'The same models over time against May 2026 at 100, moving only when vendors reprice.']],
     two: {
       id: 'pr-t', part: 'Part Two', title: 'Reading an index',
       lead: 'The twelve sections of an index on the Indexes page, in the order they appear, shown on the Multimodal index.',
@@ -105,15 +113,72 @@
   function fill(s){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return DATA[k] == null ? m : '<span data-pk="' + k + '">' + val(k) + '</span>'; }); }
   function ps(a){ return a.map(function(t){ return '<p>' + fill(t) + '</p>'; }).join(''); }
   var RAMP = ['var(--bar-1,#E3E3E3)', 'var(--bar-2,#A8ADB5)', 'var(--bar-3,#71767E)', 'var(--bar-4,#454A52)', '#363A40', '#2C2F35'];
-  function stack(segs, unit){
-    var tot = segs.reduce(function(a, x){ return a + x[1]; }, 0);
-    return '<div class="pr-st">' + segs.map(function(x, i){ return '<i style="width:calc(' + (100 * x[1] / tot).toFixed(2) + '% - 3px);background:' + RAMP[i] + '"></i>'; }).join('') + '</div>'
-      + '<div class="pr-key">' + segs.map(function(x, i){ return '<span><s style="background:' + RAMP[i] + '"></s>' + x[0] + ' <b>' + (100 * x[1] / tot).toFixed(1) + '%</b></span>'; }).join('') + '</div>'
-      + '<p class="pr-src">' + unit + ', as of <span data-pk="gate">' + val('gate') + '</span>.</p>';
-  }
-  function chart(kind){
-    if(kind === 'channels') return '<div class="pr-fig" data-pc="channels">' + stack(DATA.channels, 'Share of SKUs by channel') + '</div>';
-    if(kind === 'units') return '<div class="pr-units">' + COPY.units.map(function(u){ return '<span class="pr-u">' + u[0] + ': ' + u[1].toLowerCase() + '</span>'; }).join('') + '</div>';
+  /* Part One visuals. The same markup is drawn on the page (dark) and in the PDF (light); colour comes from
+     the --pv-* values each sets. */
+  var VCSS = ".pv{font-size:var(--pv-fs,13px);line-height:1.45;color:var(--pv-mid)}\n"
+  + ".pv b{color:var(--pv-ink);font-weight:600}\n"
+  + ".pv-cost{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9.5em;gap:.9em 1em;align-items:center}\n"
+  + ".pv-l{color:var(--pv-ink);font-weight:600}.pv-d{color:var(--pv-mid)}\n"
+  + ".pv-tr{position:relative;height:1.3em;border-bottom:1px solid var(--pv-line)}\n"
+  + ".pv-tr i{position:absolute;bottom:0;display:block;background:var(--pv-ink)}\n"
+  + ".pv-tr .pv-blk{left:0;width:14%;height:100%;border-radius:2px}\n"
+  + ".pv-tr .pv-tk{width:2px;height:100%;opacity:.85}\n"
+  + ".pv-ax{grid-column:2;display:flex;justify-content:space-between;color:var(--pv-dim);font-size:.85em;margin-top:-.4em}\n"
+  + ".pv-st{display:flex;gap:3px;height:12px}.pv-st i{display:block;height:100%;border-radius:2px;min-width:2px}\n"
+  + ".pv-rt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em;margin-top:1em}\n"
+  + ".pv-rt>div{display:flex;flex-direction:column;gap:.2em;min-width:0}\n"
+  + ".pv-rt .pv-sw{display:flex;align-items:center;gap:.45em;color:var(--pv-ink);font-weight:600}\n"
+  + ".pv-rt s{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}\n"
+  + ".pv-rt .pv-big{font-size:1.75em;font-weight:600;color:var(--pv-ink);line-height:1.15;font-variant-numeric:tabular-nums}\n"
+  + ".pv-rt .pv-t{font-size:.92em}\n"
+  + ".pv-src{margin:1.4em 0 0;font-size:.85em;color:var(--pv-dim)}\n"
+  + ".pv-tb{display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1fr);border-top:1px solid var(--pv-line)}\n"
+  + ".pv-tb>div{padding:.55em 0;border-bottom:1px solid var(--pv-soft);font-variant-numeric:tabular-nums}\n"
+  + ".pv-tb .pv-h{font-size:.8em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pv-dim)}\n"
+  + ".pv-tb .pv-a{color:var(--pv-dim);text-align:center}\n"
+  + ".pv-tb .pv-o{color:var(--pv-ink);font-weight:600}\n"
+  + ".pv-tb.pv-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n"
+  + ".pv-legs{display:grid;grid-template-columns:minmax(0,1fr) 2.4em minmax(0,.6fr) 2.4em minmax(0,1fr);row-gap:.6em;align-items:stretch}\n"
+  + ".pv-lg{border:1px solid var(--pv-line);border-radius:6px;padding:.7em .85em;display:flex;flex-direction:column;gap:.2em}\n"
+  + ".pv-lg.pv-m{align-items:center;justify-content:center;border-color:var(--pv-mid)}\n"
+  + ".pv-lg.pv-c{grid-column:1;border-style:dashed}\n"
+  + ".pv-ar{position:relative}.pv-ar:before{content:'';position:absolute;left:15%;right:22%;top:50%;border-top:1px solid var(--pv-mid)}\n"
+  + ".pv-ar:after{content:'';position:absolute;right:15%;top:50%;margin-top:-4px;border-left:6px solid var(--pv-mid);border-top:4px solid transparent;border-bottom:4px solid transparent}\n"
+  + ".pv-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em}\n"
+  + ".pv-refs>div{border-top:1px solid var(--pv-line);padding-top:.8em;display:flex;flex-direction:column;gap:.35em}\n"
+  + ".pv-refs .pv-tg{font-size:.8em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pv-dim)}\n"
+  + ".pv-refs svg{display:block;width:100%;height:3.4em;margin:.2em 0;color:var(--pv-mid);overflow:visible}\n"
+  + ".pv-refs svg text{font-size:10px;fill:var(--pv-dim)}\n"
+  + "@media (max-width:767px){.pv-cost{grid-template-columns:5em minmax(0,1fr)}.pv-cost .pv-d{grid-column:2;margin-top:-.6em}.pv-rt{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-legs{grid-template-columns:minmax(0,1fr);row-gap:0}.pv-ar{height:1.6em}.pv-ar:before{left:50%;right:auto;top:15%;bottom:25%;border-top:0;border-left:1px solid var(--pv-mid)}.pv-ar:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-lg.pv-c{margin-top:.6em}.pv-refs{grid-template-columns:minmax(0,1fr)}}\n";
+  function vis(kind, tones){
+    var C = COPY, T = tones || RAMP;
+    if(kind === 'cost'){
+      var tk = '', N = 64; for(var i = 0; i <= N; i++) tk += '<i class="pv-tk" style="left:' + (Math.sqrt(i / N) * 99).toFixed(2) + '%"></i>';
+      return '<div class="pv pv-cost"><span class="pv-l">Training</span><div class="pv-tr"><i class="pv-blk"></i></div><span class="pv-d">Paid for once</span>'
+        + '<span class="pv-l">Inference</span><div class="pv-tr">' + tk + '</div><span class="pv-d">Paid for on every request</span>'
+        + '<div class="pv-ax"><span>Pilot</span><span>Production</span><span>Scale</span></div></div>';
+    }
+    if(kind === 'routes'){
+      var tot = DATA.channels.reduce(function(a, x){ return a + x[1]; }, 0);
+      return '<div class="pv" data-pc="routes"><div class="pv-st">' + DATA.channels.map(function(x, i){ return '<i style="width:calc(' + (100 * x[1] / tot).toFixed(2) + '% - 3px);background:' + T[i] + '"></i>'; }).join('') + '</div>'
+        + '<div class="pv-rt">' + DATA.channels.map(function(x, i){ return '<div><span class="pv-big">' + (100 * x[1] / tot).toFixed(1) + '%</span><span class="pv-sw"><s style="background:' + T[i] + '"></s>' + x[0] + '</span><span class="pv-t">' + (C.routes[x[0]] || '') + '</span><span class="pv-t">' + x[2] + ' vendors</span></div>'; }).join('') + '</div>'
+        + '<p class="pv-src">Share of SKUs by route to market, as of ' + longDate(DATA.gate) + '.</p></div>';
+    }
+    if(kind === 'basis') return '<div class="pv"><div class="pv-tb"><div class="pv-h">' + C.basis.h[0] + '</div><div></div><div class="pv-h">' + C.basis.h[1] + '</div>'
+      + C.basis.rows.map(function(r){ return '<div>' + r[0] + '</div><div class="pv-a">&rarr;</div><div class="pv-o">' + r[1] + '</div>'; }).join('') + '</div><p class="pv-src">' + C.basis.note + '</p></div>';
+    if(kind === 'units') return '<div class="pv"><div class="pv-tb pv-2"><div class="pv-h">Kind of model</div><div class="pv-h">Unit of trade</div>'
+      + C.units.map(function(u){ return '<div class="pv-o">' + u[0] + '</div><div>' + u[1] + '</div>'; }).join('') + '</div></div>';
+    if(kind === 'legs'){ var L = C.legs; function lg(x, c){ return '<div class="pv-lg' + (c || '') + '"><b>' + x[0] + '</b>' + (x[1] ? '<span>' + x[1] + '</span>' : '') + '</div>'; }
+      return '<div class="pv"><div class="pv-legs">' + lg(L[0]) + '<i class="pv-ar"></i>' + lg(L[1], ' pv-m') + '<i class="pv-ar"></i>' + lg(L[2]) + lg(L[3], ' pv-c') + '</div></div>'; }
+    if(kind === 'refs'){
+      var xs = [6, 28, 44, 56, 67, 79, 92, 106, 122, 142, 168, 194], dots = xs.map(function(x){ return '<circle cx="' + x + '" cy="22" r="2.6" fill="var(--pv-bg)" stroke="currentColor" stroke-width="1.2"/>'; }).join('');
+      var spot = '<svg viewBox="0 0 200 40" aria-hidden="true"><line x1="0" x2="200" y1="22" y2="22" stroke="var(--pv-line)"/>' + dots
+        + '<path d="M56 30v4h66v-4" fill="none" stroke="var(--pv-dim)"/><line x1="86" x2="86" y1="9" y2="34" stroke="var(--pv-ink)" stroke-width="1.6"/><text x="86" y="6" text-anchor="middle">median</text></svg>';
+      var lv = [100, 100.2, 99.6, 99.1, 99.3, 98.4, 97.9, 97.6, 96.8, 96.5, 95.9, 95.2], pts = lv.map(function(v, i){ return (i * 18).toFixed(0) + ',' + (12 + (100 - v) * 4.6).toFixed(1); }).join(' ');
+      var lev = '<svg viewBox="0 0 200 40" aria-hidden="true"><line x1="0" x2="200" y1="12" y2="12" stroke="var(--pv-dim)" stroke-dasharray="3 3"/><text x="200" y="8" text-anchor="end">100</text>'
+        + '<polyline points="' + pts + '" fill="none" stroke="var(--pv-ink)" stroke-width="1.6"/></svg>';
+      return '<div class="pv pv-refs">' + C.refs.map(function(r, i){ return '<div><span class="pv-tg">' + r[1] + '</span><b>' + r[0] + '</b>' + (i ? lev : spot) + '<span>' + r[2] + '</span></div>'; }).join('') + '</div>';
+    }
     return '';
   }
   function famHTML(){ return '<div class="pr-fam">' + COPY.fam.map(function(r){ return '<div>' + r[0] + '</div><div>' + r[1] + '</div>'; }).join('') + '</div>'; }
@@ -126,6 +191,7 @@
   function $(s, r){ return (r || document).querySelector(s); }
   function build(){
     var pg = $('.pr-pg'); if(!pg || pg.getAttribute('data-pr')) return; pg.setAttribute('data-pr', '1');
+    var vs = document.createElement('style'); vs.textContent = VCSS; document.head.appendChild(vs);
     /* Hero */
     var h1 = $('.pr-h1', pg); if(h1) h1.textContent = COPY.title;
     var sub = $('.pr-hsub', pg); if(sub){ sub.textContent = COPY.sub;
@@ -136,7 +202,7 @@
     if(b){ var o = COPY.one;
       b.innerHTML = '<h2>' + o.part + ': ' + o.title + '</h2><p class="pr-lead">' + o.lead + '</p>'
         + '<div class="pr-figs">' + o.figs.map(function(f){ return '<div><b data-pk="' + f[0] + '">' + val(f[0]) + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>'
-        + '<div class="pr-basics pr-one">' + o.secs.map(function(s){ return '<div id="' + s.id + '"><span class="pr-n">' + s.n + '</span><b>' + s.h + '</b>' + ps(s.p) + chart(s.chart) + '</div>'; }).join('') + '</div>'; }
+        + '<div class="pr-one">' + o.secs.map(function(r){ return '<div class="pr-row" id="' + r.id + '"><div class="pr-rl"><span class="pr-n">' + r.n + '</span><h3>' + r.h + '</h3>' + ps(r.p) + '</div><div class="pr-rv">' + vis(r.vis) + '</div></div>'; }).join('') + '</div>'; }
     /* Part Two: headings, numbers and wording; the screenshots stay as they are */
     var t = $('#pr-t', pg);
     if(t){ var w = COPY.two, h2 = $('h2', t), ld = $('.pr-lead', t);
@@ -180,7 +246,7 @@
   }
   function refresh(){
     [].forEach.call(document.querySelectorAll('[data-pk]'), function(e){ e.textContent = val(e.getAttribute('data-pk')); });
-    var c = $('[data-pc="channels"]'); if(c) c.innerHTML = stack(DATA.channels, 'Share of SKUs by channel');
+    var c = $('[data-pc="routes"]'); if(c) c.outerHTML = vis('routes');
   }
   var CH = { 'Model Developer': 'Model developers', 'Cloud Marketplace': 'Cloud marketplaces', 'Inference Platform': 'Inference platforms', 'Neocloud': 'Neoclouds' };
   var ORD = ['Model Developer', 'Cloud Marketplace', 'Inference Platform', 'Neocloud'];
@@ -191,7 +257,7 @@
     if(j.channels && j.channels.length) DATA.channels = ORD.map(function(n){ var c = j.channels.filter(function(x){ return x.channel === n; })[0]; return c ? [CH[n], +c.skus, +c.vendors] : null; }).filter(Boolean);
     if(j.modalities && j.modalities.length) DATA.modalities = j.modalities.map(function(m){ return [m.modality, +m.skus]; });
   }
-  window.ASPrimer = { copy: COPY, data: DATA, longDate: longDate, int: int,
+  window.ASPrimer = { copy: COPY, data: DATA, longDate: longDate, int: int, vis: vis, visCSS: VCSS,
     ready: fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' })
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(j){ take(j); refresh(); return DATA; }, function(){ return DATA; }) };

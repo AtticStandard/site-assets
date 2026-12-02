@@ -52,6 +52,11 @@
   + ".ab b{font-size:11px;color:#111}.ab p{font-size:10.5px;line-height:1.55;color:#333;margin:0}\n"
   + ".ab a,.cta a{color:#1F5FE0;text-decoration:none;font-weight:700}\n"
   + ".cta{display:flex;gap:28px;margin-top:14px;font-size:11px}\n"
+  + ".row{display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:10px;border-bottom:1px solid #ECECEC}\n"
+  + ".rl .n{display:block;font-size:11px;font-weight:700;color:#6b6b6b;font-variant-numeric:tabular-nums;margin-bottom:3px}\n"
+  + ".rl h3{font-size:13px;font-weight:700;color:#111;line-height:1.35;margin-bottom:4px}\n"
+  + ".rl p{font-size:11px;line-height:1.55;color:#333}\n"
+  + ".rv{padding-top:2px;--pv-ink:#111;--pv-mid:#555;--pv-dim:#8a8f96;--pv-line:#CFCFCF;--pv-soft:#ECECEC;--pv-bg:#fff;--pv-fs:10px}\n"
   + ".ft{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;font-size:9.5px;color:#333;border-top:1px solid #CFCFCF;padding-top:7px}\n";
 
   var HOST = 'prPdfHost', CLS = 'prpdf-printing', TRIGGER = '#prPrint,[data-pr-pdf]', NAME = 'Attic Standard Primer';
@@ -79,10 +84,7 @@
       + '<p class="src">' + label + '. Source: Attic Standard, as of ' + fill('{gate}') + '.</p>';
   }
   function extra(s){
-    var C = P().copy, D = P().data;
-    if(s.chart === 'channels') return stack(D.channels, 'Share of SKUs by channel');
-    if(s.chart === 'units') return '<table><tr><th>Kind of model</th><th>Unit of trade</th></tr>' + C.units.map(function(u){ return '<tr><td>' + u[0] + '</td><td>' + u[1] + '</td></tr>'; }).join('') + '</table>'
-      + stack(D.modalities, 'Share of SKUs by modality');
+    var C = P().copy;
     var h = '';
     if(s.fam) h += '<table><tr><th>Family</th><th>What it divides by</th></tr>' + C.fam.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>';
     if(s.rt) h += '<table><tr>' + C.rt.h.map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr>'
@@ -105,7 +107,8 @@
     [C.one, C.two].forEach(function(part, k){
       if(k) b.push('\f');
       b.push('<div class="pt"><h2>' + part.part + ': ' + part.title + '</h2><p>' + part.lead + '</p></div>');
-      part.secs.forEach(function(s){ b.push('<div class="sc"><span class="n">' + s.n + '</span><div><h3>' + s.h + '</h3>' + paras(s.p) + extra(s) + (k ? shot(s.id) : '') + '</div></div>'); });
+      part.secs.forEach(function(s){ if(!k){ b.push('<div class="row"><div class="rl"><span class="n">' + s.n + '</span><h3>' + s.h + '</h3>' + paras(s.p) + '</div><div class="rv">' + P().vis(s.vis, TONE) + '</div></div>'); return; }
+        b.push('<div class="sc"><span class="n">' + s.n + '</span><div><h3>' + s.h + '</h3>' + paras(s.p) + extra(s) + (k ? shot(s.id) : '') + '</div></div>'); });
     });
     var c = C.close, a = C.about;
     b.push('\f');
@@ -121,7 +124,7 @@
   function build(){
     mount();
     host.style.cssText = 'display:block;position:absolute;left:-20000px;top:0;width:816px';
-    SR.innerHTML = '<style>' + CSS + '</style><div class="pages"></div>';
+    SR.innerHTML = '<style>' + CSS + P().visCSS + '</style><div class="pages"></div>';
     var root = SR.querySelector('.pages'), bs = blocks(), cur = sheet(), bd = cur.querySelector('.bd'); root.appendChild(cur);
     var srcs = []; bs.forEach(function(h){ (h.match(/src="([^"]+)"/g) || []).forEach(function(m){ srcs.push(m.slice(5, -1)); }); });
     return load(srcs).then(function(){
