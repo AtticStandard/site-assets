@@ -57,8 +57,56 @@
     var w = document.createElement('div'); w.className = 'as-hw-w'; w.innerHTML = o;
     fl.parentNode.insertBefore(w, fl); fl.style.display = 'none';
   }
+  /* The page as one story in six sections (December 2, 2026): why Attic Standard exists (the mission is its subtitle),
+     what we do in one paragraph (the steps live on the Methodology page), independence with four governance
+     commitments and the link to the full rules, who it serves without a link on each card, who we are (the founder,
+     a larger portrait, and the name), then the company facts. Contents and chips follow. Folds into the page embed
+     when the About page is next edited. */
+  function restructure(){
+    var m = $('abo-m'), w = $('abo-w'), d = $('abo-d'), ind = $('abo-i'), g = $('abo-g'), u = $('abo-u'), f = $('abo-f'), nm = $('abo-n');
+    if(!w || w._r) return; w._r = true;
+    function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+    /* 1. Why Attic Standard exists */
+    var mis = m && m.querySelector('.abo-mis'), wh = w.querySelector('h2'), wl = w.querySelector('.abo-lede');
+    if(wh) wh.textContent = 'Why Attic Standard exists';
+    if(wl){ var ctx = el('p', 'abo-prose', wl.innerHTML); wl.textContent = mis ? mis.textContent.trim() : wl.textContent; wl.parentNode.insertBefore(ctx, wl.nextSibling); }
+    if(m) m.remove();
+    /* 2. What we do */
+    if(d){ [].forEach.call(d.querySelectorAll('.as-hw-w, .abo-flow4'), function(x){ x.remove(); });
+      var dl = d.querySelector('.abo-lede');
+      if(dl) dl.parentNode.insertBefore(el('p', 'abo-prose', 'Prices are captured at source from every tracked vendor, converted to the unit each market trades in, verified before publication and indexed on the same models from one week to the next, under a method published in full.'), dl.nextSibling); }
+    /* 3. Independence, with four governance commitments */
+    if(ind && g){
+      var keep = ['Benchmark principles', 'Queries and complaints', 'Separate functions', 'Oversight'], rows = '';
+      [].forEach.call(g.querySelectorAll('.abo-nm'), function(n){ if(keep.indexOf(n.textContent.trim()) > -1) rows += '<div class="abo-nm">' + n.innerHTML + '</div><div>' + n.nextElementSibling.innerHTML + '</div>'; });
+      var lk = g.querySelector('.abo-lnk');
+      ind.appendChild(el('p', 'abo-sub2', 'Governance'));
+      ind.appendChild(el('div', 'abo-tb2 abo-gv abo-gv4', rows));
+      if(lk) ind.appendChild(lk);
+      g.remove();
+    }
+    /* 4. Who it serves: no link on each card */
+    if(u) [].forEach.call(u.querySelectorAll('.abo-g3 > div > a'), function(a){ a.remove(); });
+    /* 5. Who we are: the founder and the name */
+    if(f){
+      var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
+      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded by an information economist, and named after a standard of trust from ancient Athens.'), fh.nextSibling);
+      if(nm){ f.appendChild(el('p', 'abo-sub2', 'The name'));
+        [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ f.appendChild(x); });
+        nm.remove(); }
+    }
+    /* Contents and chips */
+    var NAMES = { 'abo-w':'Why we exist', 'abo-d':'What we do', 'abo-i':'Independence', 'abo-u':'Who it serves', 'abo-f':'Who we are', 'abo-c':'Company' };
+    [].forEach.call(document.querySelectorAll('.abo-toc, .abo-chips'), function(nav){
+      var n = 0;
+      [].forEach.call(nav.querySelectorAll('a'), function(a){ var id = a.getAttribute('href').slice(1);
+        if(!NAMES[id]){ a.remove(); return; } n++;
+        var b = a.querySelector('b'), sp = a.querySelector('span');
+        if(b){ b.textContent = n; if(sp) sp.textContent = NAMES[id]; } else a.textContent = NAMES[id]; });
+    });
+  }
   function init(){
-    words(); rail(); pub(); counts();
+    words(); restructure(); pub(); counts();
     var links = [].slice.call(document.querySelectorAll('.abo-toc a, .abo-chips a')), chips = document.querySelector('.abo-chips');
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);

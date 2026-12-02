@@ -471,3 +471,9 @@ select.abo-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
   .abo-st6{grid-template-columns:repeat(3,minmax(0,1fr))}
   .abo-flow4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
+
+/* December 2, 2026: the page as one story in six sections. The founder's portrait a little larger; the governance
+   label and The name sit inside their sections as labels, like the Methodology page's. */
+body .abo-fq{grid-template-columns:320px minmax(0,1fr)}
+body #abo-f .abo-sub2,body #abo-i .abo-sub2{margin-top:var(--s5)}
+@media (max-width:767px){body .abo-fq{grid-template-columns:minmax(0,1fr)}body .abo-fq .abo-ph{max-width:320px}}
