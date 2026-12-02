@@ -185,3 +185,6 @@ html:not(.pr-ok) .pr-main,html:not(.pr-ok) .pr-toc,html:not(.pr-ok) .pr-hsub,htm
 }
 .pr-pg .pr-blk>.pr-lead,.pr-pg .pr-rl p,.pr-pg .pr-sb p,.pr-pg .pr-cl-p{text-wrap:pretty}
 .pr-pg .pr-blk>h2,.pr-pg .pr-rl h3,.pr-pg .pr-sb h3,.pr-pg .pr-cl-t{text-wrap:balance}
+
+/* December 2, 2026: Part One rows land under the header like Part Two stops when a contents link is used. */
+body .pr-row{scroll-margin-top:calc(var(--header-h) + var(--s4))}

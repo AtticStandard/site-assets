@@ -265,14 +265,28 @@
     var links = [].slice.call(document.querySelectorAll('.pr-toc a, .pr-chips a'));
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
-    if(!els.length || !window.IntersectionObserver) return;
+    if(!els.length) return;
     var chips = $('.pr-chips');
     function on(id){
       links.forEach(function(a){ var hit = a.getAttribute('href') === '#' + id; a.classList.toggle('pr-on', hit);
         if(hit && chips && a.parentNode === chips && chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); });
     }
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) on(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    els.forEach(function(el){ io.observe(el); });
+    /* December 2, 2026: the section marked is the last one whose top has reached the line a contents
+       link scrolls it to (header height plus the 16px scroll margin), so a short section such as 1.1 is
+       marked when it is jumped to, rather than the next one that happens to sit in a band of the screen.
+       A click marks its own link at once; at the foot of the page the last section is marked. */
+    var cur = null, lock = 0;
+    function pick(){
+      if(Date.now() < lock) return;
+      var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 102, line = hh + 24, id = els[0].id;
+      els.forEach(function(el){ if(el.getBoundingClientRect().top <= line) id = el.id; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = els[els.length - 1].id;
+      if(id !== cur){ cur = id; on(id); }
+    }
+    var tick = false;
+    window.addEventListener('scroll', function(){ if(tick) return; tick = true; requestAnimationFrame(function(){ tick = false; pick(); }); }, { passive: true });
+    links.forEach(function(a){ a.addEventListener('click', function(){ var id = a.getAttribute('href').slice(1); lock = Date.now() + 1200; cur = id; on(id); }); });
+    pick();
   }
   function refresh(){
     [].forEach.call(document.querySelectorAll('[data-pk]'), function(e){ e.textContent = val(e.getAttribute('data-pk')); });
