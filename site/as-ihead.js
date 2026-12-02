@@ -32,9 +32,10 @@
       ['The rate can open at the index spot price plus an agreed amount, instead of one vendor’s list.', 'The starting rate can be set at the index spot price plus an agreed amount, rather than at one vendor’s list price.'],
       ['A move to a cheaper successor carries its lower list price into your bill.', 'A move to a lower-priced successor carries its lower list price into the bill.'],
       ['Your contract can settle on a published, blended or custom index, and start from its spot price.', 'A contract can settle on a published, blended or custom index, and start from its spot price.'],
-      ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every published figure can be traced to the prices behind it.'],
+      ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every figure traces to the prices behind it.'],
       ['The instrument, not a participant: no capacity resold, no requests routed, no margin earned on prices, and no vendor sees a figure before publication.', 'Attic Standard resells no capacity, routes no requests and earns no margin on prices, and no vendor sees a figure before publication.'],
       ['See your contract against the market it follows.', 'Every contract, measured against the market it follows.'],
+      ['In the Attic Standard Terminal, both sides of a contract see the index it settles on, the prices behind it, and what each bill comes to under the Clause.', 'In the Terminal, both parties see the index a contract settles on, the prices behind it and each bill under the Clause.'],
       ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
     ],
     '/clause': [
@@ -57,7 +58,7 @@
     ],
     '/coverage': [
       ['What a vendor needs for its prices to enter coverage.', 'The conditions a vendor must meet for its prices to enter coverage.'],
-      ['If the vendors you buy from are covered here, the Terminal shows their prices model by model, and the Clause can tie your contract to their market.', 'Where a buyer’s vendors are covered, the Terminal shows their prices model by model, and the Clause can link the contract to their market.']
+      ['If the vendors you buy from are covered here, the Terminal shows their prices model by model, and the Clause can tie your contract to their market.', 'For covered vendors, the Terminal shows prices model by model, and the Clause can link a contract to their market.']
     ],
     '/terminal': [
       ['One subscription per seat, billed yearly. No fee depends on the level an index publishes.', 'One subscription per seat, billed annually, with no fee dependent on the level an index publishes.'],
@@ -65,6 +66,7 @@
       ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'A 30-minute session runs the models in use through the Terminal, model by model and vendor by vendor.']
     ],
     '/methodology': [
+      ['Nine readings of how the market prices, and four of how each index behaves, built from the same admitted prices as the indexes.', 'Nine measures of how the market prices and four of how each index behaves, from the same admitted prices.'],
       ['Settle on a number both sides can trace.', 'Settle on a figure both parties can trace.'],
       ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'A 30-minute session traces a published index level back to its prices and shows the settlement the Clause would produce.'],
       ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance']
