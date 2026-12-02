@@ -28,7 +28,9 @@
     ['A price benchmark earns its precision by measuring one thing. These sit outside it by design.',
      'A price benchmark earns its precision by measuring one thing, which is why these sit outside it by design.'],
     ['video, speech, voice and embeddings', 'video, audio, voice and embeddings'],
-    ['A weekly change is bounded at 50% either way', 'A change from one week to the next is bounded at 50% either way']
+    ['A weekly change is bounded at 50% either way', 'A change from one week to the next is bounded at 50% either way'],
+    ['Standard deviation of the weekly change over', 'Standard deviation of the week-on-week change over'],
+    ['Weekly change became the geometric mean', 'Week-on-week change became the geometric mean']
   ];
   function words(){
     var w = document.createTreeWalker(document.body, 4), n, list = [];
