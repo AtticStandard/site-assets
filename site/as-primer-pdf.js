@@ -15,13 +15,11 @@
   + ".bd{position:relative;height:902px;overflow:hidden;padding-top:6px}\n"
   + ".blk{padding-top:18px}\n"
   + ".lb{font-size:9px;font-weight:700;letter-spacing:1.8px;color:#6b6b6b;text-transform:uppercase}\n"
-  + "h1{font-size:31px;font-weight:900;color:#111;line-height:1.15;margin-top:28px;letter-spacing:-.2px}\n"
-  + ".sub{font-size:13.5px;line-height:1.55;color:#444;margin-top:10px}\n"
-  + ".figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:22px}\n"
-  + ".figs div{border-top:1px solid #CFCFCF;padding-top:8px;display:flex;flex-direction:column;gap:2px}\n"
-  + ".figs b{font-size:21px;font-weight:700;color:#111;line-height:1.1;font-variant-numeric:tabular-nums}\n"
-  + ".figs span{font-size:10px;color:#555}\n"
-  + ".fn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:10px}\n"
+  + ".sheet h1{font-size:31px;font-weight:900;color:#111;line-height:1.15;margin-top:4px;letter-spacing:-.2px}\n"
+  + ".sheet .sub{font-size:13.5px;line-height:1.55;color:#444;margin-top:10px}\n"
+  + ".sheet .kf{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-size:10.5px;color:#444}\n"
+  + ".kf b{color:#111;font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px}\n"
+  + ".sheet .fn{font-size:8.5px;line-height:1.45;color:#6b6b6b;margin-top:10px}\n"
   + ".pt{padding-top:6px}\n"
   + ".pt h2{font-size:19px;font-weight:900;color:#111;line-height:1.25;margin-top:6px}\n"
   + ".pt p:not(.lb){font-size:11px;line-height:1.5;color:#444;margin-top:6px}\n"
@@ -106,7 +104,7 @@
   function blocks(){
     var C = P().copy, D = P().data, b = [];
     b.push('<h1>How to Read the Inference Market</h1><p class="sub">' + C.sub + '</p>'
-      + '<div class="figs">' + C.one.figs.concat([['indexes', 'Indexes']]).map(function(f){ return '<div><b>' + P().int(D[f[0]]) + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>'
+      + '<p class="kf">' + [['vendors', 'vendors'], ['models', 'models'], ['skus', 'SKUs'], ['countries', 'countries'], ['indexes', 'indexes in six families']].map(function(f){ return '<span><b>' + P().int(D[f[0]]) + '</b>' + f[1] + '</span>'; }).join('') + '</p>'
       + '<p class="fn">' + fill(C.one.figNote) + '</p>');
     [C.one, C.two].forEach(function(part, k){
       if(k) b.push('\f');
