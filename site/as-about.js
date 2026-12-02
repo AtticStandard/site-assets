@@ -90,9 +90,16 @@
     /* 5. Who we are: the founder and the name */
     if(f){
       var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
-      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded by an information economist, and named after a monetary standard of ancient Athens.'), fh.nextSibling);
-      if(nm){ f.appendChild(el('p', 'abo-sub2', 'The name'));
-        [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ f.appendChild(x); });
+      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded and led by an information economist.'), fh.nextSibling);
+    }
+    /* 6. Company: one sentence in place of the facts table (no contact line), then the name and its origin */
+    var co = $('abo-c');
+    if(co){
+      var tb = co.querySelector('.abo-sg'), ch = co.querySelector('h2');
+      var sent = el('p', 'abo-lede', 'Attic Standard is based in Athens, Greece, and any index level cited from its publications should credit Attic Standard and state its publication date.');
+      if(tb) tb.parentNode.replaceChild(sent, tb); else if(ch) ch.parentNode.insertBefore(sent, ch.nextSibling);
+      if(nm){ co.appendChild(el('p', 'abo-sub2', 'The name'));
+        [].forEach.call(nm.querySelectorAll('.abo-coin, .abo-prose'), function(x){ co.appendChild(x); });
         nm.remove(); }
     }
     /* Contents and chips */

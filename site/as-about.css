@@ -474,6 +474,10 @@ select.abo-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 
 /* December 2, 2026: the page as one story in six sections. The founder's portrait a little larger; the governance
    label and The name sit inside their sections as labels, like the Methodology page's. */
-body .abo-fq{grid-template-columns:320px minmax(0,1fr)}
-body #abo-f .abo-sub2,body #abo-i .abo-sub2{margin-top:var(--s5)}
-@media (max-width:767px){body .abo-fq{grid-template-columns:minmax(0,1fr)}body .abo-fq .abo-ph{max-width:320px}}
+body .abo-fq{grid-template-columns:400px minmax(0,1fr)}
+body #abo-c .abo-sub2,body #abo-i .abo-sub2{margin-top:var(--s5)}
+@media (max-width:767px){body .abo-fq{grid-template-columns:minmax(0,1fr)}body .abo-fq .abo-ph{max-width:400px}}
+/* Same day: one body text on the page, as on Methodology (15px, the body grey, the 880px measure, wrapping where the
+   line is full); the coin caption on the 13px source-line size. */
+body .abo-prose{color:var(--l3);line-height:1.6;max-width:880px;text-wrap:wrap}
+body .abo-coin figcaption{font-size:13px;color:var(--l4)}
