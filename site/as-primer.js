@@ -278,7 +278,7 @@
     var cur = null, lock = 0;
     function pick(){
       if(Date.now() < lock) return;
-      var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 102, line = hh + 48, id = els[0].id;
+      var hd = document.getElementById('atomHeader'), line = (hd ? hd.getBoundingClientRect().bottom : 102) + 49, id = els[0].id;
       els.forEach(function(el){ var r = el, sec = el.closest('section'), sh = sec && sec.querySelector('h2'), p = el.previousElementSibling;
         if(sh && !(p && p.classList.contains(el.classList[0]))) r = sh;   /* the first entry of a part counts from the part's heading */
         if(r.getBoundingClientRect().top <= line) id = el.id; });

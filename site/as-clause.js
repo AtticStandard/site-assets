@@ -459,10 +459,18 @@
     var ids = links.map(function(a){ return a.getAttribute('href').slice(1); }).filter(function(v, i, s){ return v && s.indexOf(v) === i; });
     var els = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
     if(els.length && window.IntersectionObserver){
-      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(!en.isIntersecting) return; var id = en.target.id;
-        links.forEach(function(a){ var hit = a.getAttribute('href') === '#' + id; a.classList.toggle('cla-on', hit);
-          if(hit && chips && a.parentNode === chips && chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left:a.offsetLeft - 16, behavior:'smooth' }); }); }); }, { rootMargin:'-30% 0px -60% 0px' });
-      els.forEach(function(el){ io.observe(el); });
+      /* Contents marker (December 2, 2026, the same on every page): the section marked is the last one whose title has reached the
+       line a contents link lands it on, 48px under the header; a click marks its own link at once; at the foot of the page, the last section. */
+    var vis = els.filter(function(el){ return el.offsetParent; }), cur = null, lock = 0, tick = false;
+    function mark(id){ links.forEach(function(a){ var hit = a.getAttribute('href') === '#' + id; a.classList.toggle('cla-on', hit);
+      if(hit && chips && a.parentNode === chips && chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left:a.offsetLeft - 16, behavior:'smooth' }); }); }
+    function pick(){ if(Date.now() < lock || !vis.length) return; var hd = document.getElementById('atomHeader'), line = (hd ? hd.getBoundingClientRect().bottom : 102) + 49, id = vis[0].id;
+      vis.forEach(function(el){ var h = el.querySelector('h2') || el; if(h.getBoundingClientRect().top <= line) id = el.id; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = vis[vis.length - 1].id;
+      if(id !== cur){ cur = id; mark(id); } }
+    window.addEventListener('scroll', function(){ if(tick) return; tick = true; requestAnimationFrame(function(){ tick = false; pick(); }); }, { passive:true });
+    links.forEach(function(a){ a.addEventListener('click', function(){ lock = Date.now() + 1200; cur = a.getAttribute('href').slice(1); mark(cur); }); });
+    pick();
     }
     /* The shared frame redraws the chart when its box changes width. */
     DATA.then(fill)
