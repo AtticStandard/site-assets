@@ -116,7 +116,7 @@
     var c = C.close, a = C.about;
     b.push('\f');
     b.push('<div class="cls"><h2>' + c.title + '</h2><p>' + c.p + '</p><p class="cq">' + c.formula + '</p><p class="qn">' + c.formulaNote + '</p>'
-      + '<div class="cta"><a href="https://atticstandard.com/clause">atticstandard.com/clause</a><a href="https://atticstandard.com/indexes">atticstandard.com/indexes</a></div></div>'
+      + '<div class="cta"><a href="https://atticstandard.com/clause">atticstandard.com/clause</a></div></div>'
       + '<div class="ab"><b>' + a.title + '</b><p>' + a.p + ' <a href="' + a.link[1] + '">' + a.link[0] + '</a></p></div>');
     /* A glossary at the back, for keeping the document as a reference. */
     b.push('\f');

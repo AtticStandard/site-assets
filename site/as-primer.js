@@ -106,7 +106,7 @@
             ['Voice', ['Per 1,000 characters', 'Per 1,000 tokens', 'Per minute', 'Per second']]],
     close: {
       title: 'Protecting the budget from price volatility',
-      p: 'The indexes in this primer can also serve as a contract reference. The Attic Standard Clause ties the rate in an AI contract to a published index, so the price agreed at signing moves with the market for the models it covers rather than with one vendor&rsquo;s rate card.',
+      p: 'The Attic Standard Clause ties the rate in an AI contract to a published index, so the price agreed at signing moves with the market rather than with one vendor&rsquo;s rate card.',
       formula: 'Rate<sub>t</sub> = Rate<sub>0</sub> &times; Index<sub>t</sub> / Index<sub>0</sub>',
       formulaNote: 'Rate<sub>0</sub> is the rate agreed at signing and Index<sub>0</sub> the index level at the start of the contract; each period&rsquo;s rate follows the published index level.',
       cta: [['Explore the Clause', '/clause'], ['See the indexes', '/indexes']]
@@ -253,9 +253,9 @@
     /* Close */
     var cl = $('.pr-cl', pg);
     if(cl){ var ct = $('.pr-cl-t', cl), cp = $('.pr-cl-p', cl); if(ct) ct.textContent = COPY.close.title; if(cp) cp.innerHTML = COPY.close.p;
+      /* The site close: one button and at most one link beside it, here the PDF. */
       var ca = $('.as-cl-a', cl), il = ca && $('a[href="/indexes"]', ca);
-      if(ca && !$('[data-pr-pdf]', ca)){ var dl = (il || ca.lastElementChild).cloneNode(true); dl.setAttribute('href', '#'); dl.setAttribute('data-pr-pdf', '');
-        dl.childNodes[0].nodeValue = COPY.pdfLink; ca.appendChild(dl); } }
+      if(il && !$('[data-pr-pdf]', ca)){ il.setAttribute('href', '#'); il.setAttribute('data-pr-pdf', ''); il.childNodes[0].nodeValue = COPY.pdfLink; } }
     document.documentElement.classList.add('pr-ok');
     watch();
   }

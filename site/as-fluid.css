@@ -206,3 +206,12 @@ body .as-st + .as-ss,body h2.as-st + p{margin-top:12px}
    paragraphs avoid a lone last word. */
 body p,body li{text-wrap:pretty}
 @media (min-width:600px){ body p a:not(.as-btn),body li a:not(.as-btn){white-space:nowrap} }
+
+/* SUBTITLES, ONE RULE ON EVERY PAGE (December 2, 2026). A subtitle is the line under a page title, a
+   section title or a close headline. It is one sentence, at most two lines, and never wider than
+   760px: a longer sentence wraps to a second line instead of running across a wide screen, and
+   anything that needs a second sentence belongs in the body text below the subtitle. */
+body .as-ss,
+body .as-close-p,
+body :is(section,div):has(> .as-cl-a) > div > p.as-prose:not(.as-x),
+body .as-ih h1 + p{max-width:760px !important;text-wrap:pretty}
