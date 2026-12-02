@@ -279,7 +279,9 @@
     function pick(){
       if(Date.now() < lock) return;
       var hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 102, line = hh + 48, id = els[0].id;
-      els.forEach(function(el){ if(el.getBoundingClientRect().top <= line) id = el.id; });
+      els.forEach(function(el){ var r = el, sec = el.closest('section'), sh = sec && sec.querySelector('h2'), p = el.previousElementSibling;
+        if(sh && !(p && p.classList.contains(el.classList[0]))) r = sh;   /* the first entry of a part counts from the part's heading */
+        if(r.getBoundingClientRect().top <= line) id = el.id; });
       if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = els[els.length - 1].id;
       if(id !== cur){ cur = id; on(id); }
     }
