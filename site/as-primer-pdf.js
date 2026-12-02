@@ -32,7 +32,7 @@
   + ".key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:9.5px;color:#555}\n"
   + ".key span{display:inline-flex;align-items:center;gap:5px}.key s{display:inline-block;width:7px;height:7px;border-radius:2px}\n"
   + ".key b{color:#111;font-weight:700;font-variant-numeric:tabular-nums}\n"
-  + ".src{font-size:8.5px;color:#6b6b6b;margin-top:5px}\n"
+  + ".sc .src{font-size:8.5px;color:#6b6b6b;margin-top:6px}\n"
   + "table{width:100%;max-width:620px;border-collapse:collapse;margin-top:8px}\n"
   + "th{font-size:8.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6b6b6b;text-align:left;padding:0 0 5px;border-bottom:1px solid #CFCFCF}\n"
   + "td{font-size:10px;color:#333;padding:4px 12px 4px 0;border-bottom:1px solid #ECECEC;vertical-align:baseline}\n"
@@ -45,7 +45,7 @@
   + ".cls{border-top:2px solid #111;padding-top:12px;margin-top:6px}\n"
   + ".cls h2{font-size:19px;font-weight:900;color:#111;line-height:1.25}\n"
   + ".cls p{font-size:12px;line-height:1.6;color:#333;margin-top:6px;max-width:620px}\n"
-  + ".cq{margin:12px 0 0;padding:2px 0 2px 16px;border-left:2px solid #B08A3E;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5;color:#111}\n"
+  + ".cls .cq{margin:12px 0 0;padding:2px 0 2px 16px;border-left:2px solid #B08A3E;font-family:Newsreader,Georgia,'Times New Roman',serif;font-size:18px;line-height:1.5;color:#111}\n"
   + ".cq sub{font-size:.62em}\n"
   + ".cls .qn{font-size:10px;color:#555;margin-top:6px}\n"
   + ".ab{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:26px;padding:12px 0;border-top:1px solid #CFCFCF;border-bottom:1px solid #CFCFCF}\n"
@@ -103,10 +103,12 @@
       + '<div class="figs">' + C.one.figs.concat([['indexes', 'Indexes']]).map(function(f){ return '<div><b>' + P().int(D[f[0]]) + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>'
       + '<p class="fn">' + fill(C.one.figNote) + '</p>');
     [C.one, C.two].forEach(function(part, k){
+      if(k) b.push('\f');
       b.push('<div class="pt"><h2>' + part.part + ': ' + part.title + '</h2><p>' + part.lead + '</p></div>');
       part.secs.forEach(function(s){ b.push('<div class="sc"><span class="n">' + s.n + '</span><div><h3>' + s.h + '</h3>' + paras(s.p) + extra(s) + (k ? shot(s.id) : '') + '</div></div>'); });
     });
     var c = C.close, a = C.about;
+    b.push('\f');
     b.push('<div class="cls"><h2>' + c.title + '</h2><p>' + c.p + '</p><p class="cq">' + c.formula + '</p><p class="qn">' + c.formulaNote + '</p>'
       + '<div class="cta"><a href="https://atticstandard.com/clause">atticstandard.com/clause</a><a href="https://atticstandard.com/indexes">atticstandard.com/indexes</a></div></div>'
       + '<div class="ab"><b>' + a.title + '</b><p>' + a.p + ' <a href="' + a.link[1] + '">' + a.link[0] + '</a></p></div>');
@@ -124,6 +126,7 @@
     var srcs = []; bs.forEach(function(h){ (h.match(/src="([^"]+)"/g) || []).forEach(function(m){ srcs.push(m.slice(5, -1)); }); });
     return load(srcs).then(function(){
       bs.forEach(function(h){
+        if(h === '\f'){ if(bd.children.length){ cur = sheet(); bd = cur.querySelector('.bd'); root.appendChild(cur); } return; }
         var el = document.createElement('div'); el.className = 'blk'; el.innerHTML = h; bd.appendChild(el);
         if(el.offsetTop + el.offsetHeight > bd.clientHeight && bd.children.length > 1){ bd.removeChild(el); cur = sheet(); bd = cur.querySelector('.bd'); root.appendChild(cur); bd.appendChild(el); }
       });

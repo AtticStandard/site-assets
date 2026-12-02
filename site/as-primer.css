@@ -149,6 +149,7 @@ html:not(.pr-ok) .pr-main,html:not(.pr-ok) .pr-toc,html:not(.pr-ok) .pr-hsub,htm
 .pr-pg .pr-src{margin-top:var(--s2);font-size:12px;color:var(--l5)}
 .pr-units{display:flex;flex-wrap:wrap;margin-top:2px}
 .pr-toc a b{min-width:28px}
+@media (max-width:991px){.pr-one{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){
   .pr-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
   .pr-figs b{font-size:22px}
