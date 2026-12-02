@@ -21,7 +21,7 @@
       lead: 'What is priced, who sells it, in which units, and how a price reference reads it.',
       /* Key figures: on the PDF cover only, where the document stands alone. */
       figs: [['vendors', 'Vendors'], ['models', 'Models'], ['skus', 'SKUs'], ['countries', 'Countries']],
-      figNote: 'Tracked by Attic Standard as of {gate}.',
+      figNote: 'Source: Attic Standard, coverage as of {gate}.',
       secs: [
         { n: '1.1', id: 'pr-m1', h: 'An operating cost', vis: 'cost',
           p: ['Training a model is paid for once. Serving it is paid for on every request, so as AI moves into production, inference becomes its operating cost and the one that grows fastest when a product succeeds.'] },
