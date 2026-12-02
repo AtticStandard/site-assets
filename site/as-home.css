@@ -245,3 +245,5 @@ body #hpDrivers .as-ds-fill{background:var(--l1);animation:none !important;trans
 
 /* December 2, 2026: on phones, heatmap row names wrap rather than truncate. */
 @media (max-width:767px){body #hpHm .as-hm-n,body #hpHm .as-hm-nt{white-space:normal;overflow:visible;text-overflow:clip}body #hpHm .as-hm-nt{line-height:1.25}}
+/* December 2, 2026: the Terminal window bar labels at the 11px label size used by every label on the site. */
+body #hpTerm .as-tm-top em{font-size:11px !important}
