@@ -27,21 +27,16 @@
           p: ['Training a model is paid for once. Serving it is paid for on every request, so as AI moves into production, inference becomes its operating cost and the one that grows fastest when a product succeeds.'] },
         { n: '1.2', id: 'pr-m2', h: 'Four routes to market', vis: 'routes',
           p: ['Models reach buyers through four routes, and the same model is often sold through several of them at different prices.'] },
-        { n: '1.3', id: 'pr-m3', h: 'One comparable basis', vis: 'basis',
-          p: ['Vendors list prices at different scales and under different model names. Each listing is converted to the unit of its market and resolved to one model, so prices from {vendors} vendors read on one basis.'] },
-        { n: '1.4', id: 'pr-m4', h: 'Units of trade', vis: 'units',
-          p: ['Each kind of model trades in the unit that describes what the customer receives. Units that measure different things, such as an image and a megapixel, form separate markets with their own indexes.'] },
-        { n: '1.5', id: 'pr-m5', h: 'The legs of a price', vis: 'legs',
-          p: ['A request is priced in legs, and output is commonly priced at a multiple of input, so the mix of legs in a workload decides its cost. Each leg is indexed separately.'] },
-        { n: '1.6', id: 'pr-m6', h: 'Spot price and index level', vis: 'refs',
+        { n: '1.3', id: 'pr-m3', h: 'Units of trade', vis: 'units',
+          p: ['Each kind of model is priced in units that describe what the customer receives, and vendors selling the same kind of model often quote in different units: one image generator charges per image, another per megapixel or per step.'] },
+        { n: '1.4', id: 'pr-m4', h: 'The legs of a price', vis: 'legs',
+          p: ['A request is priced in legs, and output is commonly priced at a multiple of input, so the mix of legs in a workload decides its cost.'] },
+        { n: '1.5', id: 'pr-m5', h: 'Spot price and index level', vis: 'refs',
           p: ['A price reference answers two questions: where the market stands, and which way it is moving.'] }
       ]
     },
     routes: { 'Model developers': 'Sell the models they build', 'Cloud marketplaces': 'Resell models inside enterprise cloud platforms',
               'Inference platforms': 'Host many developers&rsquo; models, often open-weight', 'Neoclouds': 'Sell inference on their own GPU infrastructure' },
-    basis: { h: ['As listed', 'On one basis'], note: 'Illustrative listings.',
-             rows: [['$3.00 per 1M input tokens', '$0.0030 per 1,000 tokens'], ['$0.0025 per 1K input tokens', '$0.0025 per 1,000 tokens'],
-                    ['$0.36 per hour of audio', '$0.0060 per minute'], ['One model under three names', 'One model']] },
     legs: [['Input', 'What goes in'], ['Model', ''], ['Output', 'What comes out, commonly a multiple of the input rate'], ['Cached input', 'Input sent again, at a reduced rate']],
     refs: [['Spot price', 'Position', 'The typical price at the latest publication, each model counted once however many vendors sell it.'],
            ['Index level', 'Direction', 'The same models over time against May 2026 at 100, moving only when vendors reprice.']],
@@ -85,8 +80,13 @@
           ['Use case', 'Models built for reasoning or for coding']],
     rt: { h: ['Index level', 'Spot price', 'What it means'],
           rows: [['d', 'd', 'Vendors are cutting prices'], ['f', 'u', 'More expensive models are entering'], ['f', 'd', 'Lower-priced models are arriving']] },
-    units: [['Text, multimodal and embeddings', 'Per 1,000 tokens'], ['Image', 'Per image or per megapixel'], ['Video', 'Per second or per video'],
-            ['Audio', 'Per minute'], ['Voice', 'Per 1,000 characters']],
+    /* The units each kind of model is priced in across the market, most common first (SKUs tracked, November 30, 2026). */
+    units: [['Text', ['Per 1,000 tokens', 'Per 1,000 pages', 'Per 1,000 records', 'Per 1,000 requests']],
+            ['Multimodal', ['Per 1,000 tokens', 'Per 1,000 audio tokens', 'Per 1,000 image tokens', 'Per second', 'Per image', 'Per generation']],
+            ['Image', ['Per image', 'Per megapixel', 'Per 1,000 tokens', 'Per generation', 'Per step', 'Per tile']],
+            ['Video', ['Per second', 'Per video', 'Per megapixel', 'Per 1,000 tokens', 'Per frame', 'Per minute']],
+            ['Audio', ['Per minute', 'Per 1,000 tokens', 'Per audio file', 'Per song', 'Per second']],
+            ['Voice', ['Per 1,000 characters', 'Per 1,000 tokens', 'Per minute', 'Per second']]],
     close: {
       title: 'Protecting the budget from price volatility',
       p: 'The indexes in this primer can also serve as a contract reference. The Attic Standard Clause ties the rate in an AI contract to a published index, so the price agreed at signing moves with the market for the models it covers rather than with one vendor&rsquo;s rate card.',
@@ -139,10 +139,19 @@
   + ".pv-tb .pv-a{color:var(--pv-dim);text-align:center}\n"
   + ".pv-tb .pv-o{color:var(--pv-ink);font-weight:600}\n"
   + ".pv-tb.pv-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}\n"
-  + ".pv-legs{display:grid;grid-template-columns:minmax(0,1fr) 2.4em minmax(0,.6fr) 2.4em minmax(0,1fr);row-gap:.6em;align-items:stretch}\n"
+  + ".pv-legs{display:grid;grid-template-columns:minmax(0,1fr) 2.6em minmax(0,.6fr) 2.4em minmax(0,1fr);align-items:center}\n"
+  + ".pv-in{display:flex;flex-direction:column;gap:.7em}\n"
+  + ".pv-fan{position:relative;align-self:stretch}.pv-fan svg{position:absolute;inset:0;width:100%;height:100%}\n"
+  + ".pv-fan:after{content:'';position:absolute;right:8%;top:50%;margin-top:-4px;border-left:6px solid var(--pv-mid);border-top:4px solid transparent;border-bottom:4px solid transparent}\n"
+  + ".pv-legs>.pv-lg{min-height:4.2em}\n"
+  + ".pv-um{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--pv-line)}\n"
+  + ".pv-um>div{padding:.6em 0;border-bottom:1px solid var(--pv-soft)}\n"
+  + ".pv-um .pv-o{color:var(--pv-ink);font-weight:600}\n"
+  + ".pv-cs{display:flex;flex-wrap:wrap;gap:.4em}\n"
+  + ".pv-cs span{display:inline-flex;align-items:center;height:1.75em;padding:0 .65em;border:1px solid var(--pv-line);border-radius:1em;white-space:nowrap;font-size:.92em}\n"
   + ".pv-lg{border:1px solid var(--pv-line);border-radius:6px;padding:.7em .85em;display:flex;flex-direction:column;gap:.2em}\n"
   + ".pv-lg.pv-m{align-items:center;justify-content:center;border-color:var(--pv-mid)}\n"
-  + ".pv-lg.pv-c{grid-column:1;border-style:dashed}\n"
+  + ".pv-lg.pv-c{border-style:dashed}\n"
   + ".pv-ar{position:relative}.pv-ar:before{content:'';position:absolute;left:15%;right:22%;top:50%;border-top:1px solid var(--pv-mid)}\n"
   + ".pv-ar:after{content:'';position:absolute;right:15%;top:50%;margin-top:-4px;border-left:6px solid var(--pv-mid);border-top:4px solid transparent;border-bottom:4px solid transparent}\n"
   + ".pv-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em}\n"
@@ -150,7 +159,7 @@
   + ".pv-refs .pv-tg{font-size:.8em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pv-dim)}\n"
   + ".pv-refs svg{display:block;width:100%;height:3.4em;margin:.2em 0;color:var(--pv-mid);overflow:visible}\n"
   + ".pv-refs svg text{font-size:10px;fill:var(--pv-dim)}\n"
-  + "@media (max-width:767px){.pv-cost{grid-template-columns:5em minmax(0,1fr)}.pv-cost .pv-d{grid-column:2;margin-top:-.6em}.pv-rt{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-legs{grid-template-columns:minmax(0,1fr);row-gap:0}.pv-ar{height:1.6em}.pv-ar:before{left:50%;right:auto;top:15%;bottom:25%;border-top:0;border-left:1px solid var(--pv-mid)}.pv-ar:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-lg.pv-c{margin-top:.6em}.pv-refs{grid-template-columns:minmax(0,1fr)}}\n";
+  + "@media (max-width:767px){.pv-cost{grid-template-columns:5em minmax(0,1fr)}.pv-cost .pv-d{grid-column:2;margin-top:-.6em}.pv-rt{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-legs{grid-template-columns:minmax(0,1fr);row-gap:0}.pv-fan svg{display:none}.pv-fan:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-ar,.pv-fan{position:relative;height:1.6em}.pv-fan:before{content:'';position:absolute;left:50%;top:15%;bottom:25%;border-left:1px solid var(--pv-mid)}.pv-ar:before{left:50%;right:auto;top:15%;bottom:25%;border-top:0;border-left:1px solid var(--pv-mid)}.pv-ar:after{right:auto;left:50%;top:auto;bottom:15%;margin:0 0 0 -4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid var(--pv-mid);border-bottom:0}.pv-refs{grid-template-columns:minmax(0,1fr)}}\n";
   function vis(kind, tones){
     var C = COPY, T = tones || RAMP;
     if(kind === 'cost'){
@@ -162,15 +171,13 @@
     if(kind === 'routes'){
       var tot = DATA.channels.reduce(function(a, x){ return a + x[1]; }, 0);
       return '<div class="pv" data-pc="routes"><div class="pv-st">' + DATA.channels.map(function(x, i){ return '<i style="width:calc(' + (100 * x[1] / tot).toFixed(2) + '% - 3px);background:' + T[i] + '"></i>'; }).join('') + '</div>'
-        + '<div class="pv-rt">' + DATA.channels.map(function(x, i){ return '<div><span class="pv-big">' + (100 * x[1] / tot).toFixed(1) + '%</span><span class="pv-sw"><s style="background:' + T[i] + '"></s>' + x[0] + '</span><span class="pv-t">' + (C.routes[x[0]] || '') + '</span><span class="pv-t">' + x[2] + ' vendors</span></div>'; }).join('') + '</div>'
+        + '<div class="pv-rt">' + DATA.channels.map(function(x, i){ return '<div><span class="pv-big">' + (100 * x[1] / tot).toFixed(1) + '%</span><span class="pv-sw"><s style="background:' + T[i] + '"></s>' + x[0] + '</span><span class="pv-t">' + (C.routes[x[0]] || '') + '</span></div>'; }).join('') + '</div>'
         + '<p class="pv-src">Share of SKUs by route to market, as of ' + longDate(DATA.gate) + '.</p></div>';
     }
-    if(kind === 'basis') return '<div class="pv"><div class="pv-tb"><div class="pv-h">' + C.basis.h[0] + '</div><div></div><div class="pv-h">' + C.basis.h[1] + '</div>'
-      + C.basis.rows.map(function(r){ return '<div>' + r[0] + '</div><div class="pv-a">&rarr;</div><div class="pv-o">' + r[1] + '</div>'; }).join('') + '</div><p class="pv-src">' + C.basis.note + '</p></div>';
-    if(kind === 'units') return '<div class="pv"><div class="pv-tb pv-2"><div class="pv-h">Kind of model</div><div class="pv-h">Unit of trade</div>'
-      + C.units.map(function(u){ return '<div class="pv-o">' + u[0] + '</div><div>' + u[1] + '</div>'; }).join('') + '</div></div>';
+    if(kind === 'units') return '<div class="pv pv-um">' + C.units.map(function(u){ return '<div class="pv-o">' + u[0] + '</div><div class="pv-cs">' + u[1].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
     if(kind === 'legs'){ var L = C.legs; function lg(x, c){ return '<div class="pv-lg' + (c || '') + '"><b>' + x[0] + '</b>' + (x[1] ? '<span>' + x[1] + '</span>' : '') + '</div>'; }
-      return '<div class="pv"><div class="pv-legs">' + lg(L[0]) + '<i class="pv-ar"></i>' + lg(L[1], ' pv-m') + '<i class="pv-ar"></i>' + lg(L[2]) + lg(L[3], ' pv-c') + '</div></div>'; }
+      var fan = '<i class="pv-fan"><svg viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 25 C 22 25, 22 50, 34 50 M2 75 C 22 75, 22 50, 34 50" fill="none" stroke="var(--pv-mid)" vector-effect="non-scaling-stroke"/></svg></i>';
+      return '<div class="pv"><div class="pv-legs"><div class="pv-in">' + lg(L[0]) + lg(L[3], ' pv-c') + '</div>' + fan + lg(L[1], ' pv-m') + '<i class="pv-ar"></i>' + lg(L[2]) + '</div></div>'; }
     if(kind === 'refs'){
       var xs = [6, 28, 44, 56, 67, 79, 92, 106, 122, 142, 168, 194], dots = xs.map(function(x){ return '<circle cx="' + x + '" cy="22" r="2.6" fill="var(--pv-bg)" stroke="currentColor" stroke-width="1.2"/>'; }).join('');
       var spot = '<svg viewBox="0 0 200 40" aria-hidden="true"><line x1="0" x2="200" y1="22" y2="22" stroke="var(--pv-line)"/>' + dots
