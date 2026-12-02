@@ -117,7 +117,7 @@
     ['Contracts that outlast the rate card', 'Commitments that outlast the rate card', '='],
     ['Multi-year commitments are signed at a rate fixed on the day, with no neutral series to check it against.', 'Multi-year commitments are signed at the rate of the day, with no independent series against which to assess it.'],
     ['One job, the job of a price reporting agency: record the price of AI inference and publish it as a reference both sides can accept.', 'Attic Standard performs the function of a price reporting agency: it records the price of AI inference and publishes it as a reference that both parties to a contract can accept.'],
-    ['A benchmark is only useful if no one can buy a figure in it, so our business is built around that constraint.', 'A benchmark is credible only if no party can influence its figures, and the business of Attic Standard is structured on that principle.'],
+    ['A benchmark is only useful if no one can buy a figure in it, so our business is built around that constraint.', 'A benchmark is credible only if no party can influence its figures, and Attic Standard’s business is structured on that principle.'],
     ['A one-time setup where a contract needs a blend or an index of its own, built under the same methodology.', 'A one-time setup fee where a contract requires a blend of indexes or an index of its own, constructed under the same methodology.'],
     ['What it never takes', 'What it never accepts', '='],
     ['Early sight of a figure', 'Advance sight of a figure', '='],

@@ -23,7 +23,7 @@
      match a whole text node. */
   var VOICE = {
     '/': [
-      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'It converts published vendor rates into indexes on which AI contracts settle, so that the contract price follows the market.'],
+      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'Its indexes, built from published vendor rates, are the reference on which AI contracts settle, keeping the agreed price in line with the market.'],
       ['The price of AI inference keeps moving, before and after you buy.', 'The price of AI inference moves continuously, before and after purchase.'],
       ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave a fixed-price contract exposed.'],
       ['The Attic Standard Clause keeps your AI contract at the market price.', 'The Attic Standard Clause keeps an AI contract at the market price.'],
@@ -40,7 +40,7 @@
     '/clause': [
       ['Ties your AI contract to an Attic Standard index, so your bill follows the market price.', 'Links an AI contract to an Attic Standard index, so that the price paid follows the market.'],
       ['Set up once before you sign. From then on your price moves with the index, down as well as up.', 'Terms are set once before signing, after which the contract price moves with the index, down as well as up.'],
-      ['Name the vendor and the models in your contract. We match them to that vendor’s published prices.', 'The contract names the vendor and its models, which are matched to that vendor’s published prices.'],
+      ['Name the vendor and the models in your contract. We match them to that vendor’s published prices.', 'The contract names the vendor and its models, each matched to the published price list.'],
       ['or the vendor’s list price less your discount.', 'or the vendor’s list price less the agreed discount.'],
       ['The price moves with the average index level over the period. Both sides follow each settlement in the Terminal.', 'The price moves with the average index level over the period, and both parties follow each settlement in the Terminal.'],
       ['Each way of buying inference today ties the price to one vendor. The Clause ties it to the market.', 'Each current way of buying inference ties the price to one vendor, whereas the Clause ties it to the market.'],
@@ -62,11 +62,11 @@
     '/terminal': [
       ['One subscription per seat, billed yearly. No fee depends on the level an index publishes.', 'One subscription per seat, billed annually, with no fee dependent on the level an index publishes.'],
       ['$1,500 a month, billed yearly', '$1,500 a month, billed annually', '='],
-      ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'In a 30-minute session, the models in use are run through the Terminal to show where each price sits against the market.']
+      ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'A 30-minute session runs the models in use through the Terminal, model by model and vendor by vendor.']
     ],
     '/methodology': [
       ['Settle on a number both sides can trace.', 'Settle on a figure both parties can trace.'],
-      ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'In a 30-minute session, a published index level is traced back to its prices, with the settlement the Clause would produce on it.'],
+      ['In a 30-minute session we take a published index level back to its prices, and show how the Clause would settle on it.', 'A 30-minute session traces a published index level back to its prices and shows the settlement the Clause would produce.'],
       ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance']
     ]
   };
