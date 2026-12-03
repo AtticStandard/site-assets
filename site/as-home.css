@@ -262,10 +262,10 @@ body #hpTerm .as-tm-top em{font-size:11px !important}
   body #hpDrivers.as-m .as-ds-t .as-ds-bar{align-self:stretch}
   body #hpDrivers.as-m .as-ds-n{justify-content:center}
   body #hpDrivers.as-m .as-ds-s{max-width:100%}
-  body #hpTerm.as-m .as-tm{display:flex !important;flex-direction:column;gap:var(--s5)}
+  body #hpTerm.as-m .as-tm{display:flex !important;flex-direction:column;align-items:stretch !important;gap:var(--s5)}
   body #hpTerm.as-m .as-tm-l{display:contents}
   body #hpTerm.as-m .as-sh{order:1;margin-bottom:0}
-  body #hpTerm.as-m .as-tm-r{display:block !important;order:2;grid-column:auto;grid-row:auto}
+  body #hpTerm.as-m .as-tm-r{display:block !important;order:2;grid-column:auto;grid-row:auto;width:100%;align-self:stretch}
   body #hpTerm.as-m .as-tm-mr{order:3;display:flex;align-items:center;gap:var(--s2);min-width:0}
   body #hpTerm.as-m .as-tm-mr>.as-mr-b{display:flex}
   body #hpTerm.as-m .as-sf{order:4;margin-top:0}
