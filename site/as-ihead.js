@@ -15,7 +15,7 @@
    Loaded site-wide as a registered script; it does nothing on pages not listed here. */
 (function(){
   var BASE = 'https://cdn.jsdelivr.net/gh/AtticStandard/site-assets@a1892b38c0f56b361ca199cf6a13412c82df7797/site/ihead/';
-  var MAP = { '/indexes':'indexes', '/coverage':'coverage', '/clause':'clause', '/terminal':'terminal', '/primer':'primer',
+  var MAP = { '/indexes':'indexes', '/coverage':'coverage', '/clause':'clause', '/access':'terminal', '/primer':'primer',
     '/methodology':'methodology', '/about':'about', '/contact':'contact', '/privacy-policy':'legal', '/terms-and-conditions':'legal' };
 
   /* House voice (December 2, 2026): formal, third-person wording in the PRA voice on every page; copy written in
@@ -63,7 +63,7 @@
       ['What a vendor needs for its prices to enter coverage.', 'The conditions a vendor must meet for its prices to enter coverage.'],
       ['If the vendors you buy from are covered here, the Terminal shows their prices model by model, and the Clause can tie your contract to their market.', 'For covered vendors, the Terminal shows prices model by model, and the Clause can link a contract to their market.']
     ],
-    '/terminal': [
+    '/access': [
       ['One subscription per seat, billed yearly. No fee depends on the level an index publishes.', 'One subscription per seat, billed annually, with no fee dependent on the level an index publishes.'],
       ['$1,500 a month, billed yearly', '$1,500 a month, billed annually', '='],
       ['In a 30-minute session we run the models you use through the Terminal and show where your prices sit against the market.', 'A 30-minute session runs the models in use through the Terminal, model by model and vendor by vendor.']

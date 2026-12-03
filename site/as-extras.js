@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    ATTIC STANDARD · SITE EXTRAS (loaded on every page, after the page)
    1. Indexes in the navigation (header, menu, footer); Terminal replaces Pricing,
-      since the price ladder lives on the Terminal page.
+      since the price ladder lives on the Terminal Access page (/access). Links to the product page
+      go to /access and links to /premium to the Terminal at /terminal (December 3, 2026).
    2. Links into the price index card go to the Indexes page: the ticker,
       and any older link that still points at the homepage card.
    2b. Chart months turn to initials where they would crowd; empty shares read 0.0%.
@@ -30,24 +31,32 @@
       var g = document.createElement('a'); g.href = '/indexes'; g.textContent = 'Indexes';
       f.parentNode.insertBefore(g, f);
     }
-    /* Pricing lives on the Terminal page: the header link becomes Terminal,
+    /* Pricing lives on the Terminal Access page (/access; the Terminal itself is at /terminal from
+       December 3, 2026): the header link becomes Terminal,
        the menu drops its Pricing entry (Terminal is already listed there). */
     var pr = n && n.querySelector('a[href="/#pricing"]');
-    if(pr){ pr.href = '/terminal'; pr.textContent = 'Terminal'; }
+    if(pr){ pr.href = '/access'; pr.textContent = 'Terminal'; }
     var dp = d && d.querySelector('a[href="/#pricing"]'); if(dp) dp.remove();
     /* The Terminal comes before the Clause wherever both are listed: the way in first, then the
        contract it leads to (November 27, 2026). */
     [n, d, document.querySelector('.atom-footer-group a[href="/clause"]') && document.querySelector('.atom-footer-group a[href="/clause"]').parentNode].forEach(function(box){
-      var t = box && box.querySelector('a[href="/terminal"]'), c = box && box.querySelector('a[href="/clause"]');
+      var t = box && box.querySelector('a[href="/access"]'), c = box && box.querySelector('a[href="/clause"]');
       if(t && c && t.parentNode === c.parentNode && (c.compareDocumentPosition(t) & 4)) c.parentNode.insertBefore(t, c);
     });
-    [['/indexes', /^\/indexes\/?$/], ['/terminal', /^\/terminal\/?$/]].forEach(function(r){
+    [['/indexes', /^\/indexes\/?$/], ['/access', /^\/access\/?$/]].forEach(function(r){
       if(r[1].test(location.pathname)) document.querySelectorAll('.as-nav a[href="' + r[0] + '"], #navDropdown a[href="' + r[0] + '"]').forEach(function(x){ x.setAttribute('aria-current', 'page'); });
     });
   }
+  /* December 3, 2026: the Terminal moved from /premium to /terminal and its product page from /terminal to
+     /access. Links to /premium (older code, bookmarks in the account menu) open the Terminal and are marked
+     as such; every other link to /terminal outside the Terminal itself is a link to the product page and
+     goes to /access. A visitor who reaches /terminal without a session is sent to /access by the gate. */
+  var APP = /^\/(terminal|premium)\/?$/.test(location.pathname);
   function fixLinks(root){
+    (root || document).querySelectorAll('a[href="/premium"]').forEach(function(a){ a.setAttribute('href', '/terminal'); a.setAttribute('data-app', ''); });
+    if(!APP) (root || document).querySelectorAll('a[href="/terminal"]:not([data-app])').forEach(function(a){ a.setAttribute('href', '/access'); });
     (root || document).querySelectorAll('a[href^="/?index="]').forEach(function(a){ a.setAttribute('href', '/indexes' + a.getAttribute('href').slice(1)); });
-    (root || document).querySelectorAll('a[href="/#pricing"]').forEach(function(a){ a.setAttribute('href', '/terminal'); });
+    (root || document).querySelectorAll('a[href="/#pricing"]').forEach(function(a){ a.setAttribute('href', '/access'); });
     if(typeof window.atomSelectIndex !== 'function')
       (root || document).querySelectorAll('a.tk-grp[data-code]').forEach(function(a){ a.setAttribute('href', '/indexes?index=' + slug(a.getAttribute('data-code')) + '#atom-index-card'); });
   }
@@ -112,7 +121,7 @@
   }
   function tidy(){ noMcp(); fixLinks(); months(); zeros(); rails(); }
   function start(){
-    nav(); tidy();
+    fixLinks(); nav(); tidy();
     var t = 0; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(tidy, 120); }).observe(document.body, { childList:true, subtree:true });
     var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ months(); scrollers(); }, 300); });
     setTimeout(scrollers, 1500); setTimeout(scrollers, 5000);

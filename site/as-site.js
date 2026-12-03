@@ -95,7 +95,7 @@
       '<button class="as-avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account"></button>' +
       '<div class="as-acct-menu" hidden>' +
         '<div class="as-acct-who"><span>Signed in as</span><b></b></div>' +
-        '<a href="/premium">Terminal</a>' +
+        '<a href="/terminal" data-app>Terminal</a>' +
         '<button type="button" data-act="pass">Change password</button>' +
         '<button type="button" data-act="out">Log out</button>' +
       '</div>';

@@ -12,7 +12,7 @@ var eg=$('lgnEmailGroup'),pg=$('lgnPassGroup');
 var btn=$('lgn-btn'),alertBox=$('lgn-alert'),okBox=$('lgn-ok');
 var forgot=$('lgn-forgot'),reveal=$('lgn-reveal'),caps=$('lgn-caps');
 
-sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)window.location.href='/premium'}).catch(function(){});
+sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)window.location.href='/terminal'}).catch(function(){});
 
 function clearAll(){eg.classList.remove('err');pg.classList.remove('err');email.removeAttribute('aria-invalid');pass.removeAttribute('aria-invalid');alertBox.classList.remove('on');okBox.classList.remove('on')}
 function fail(g,el){g.classList.add('err');el.setAttribute('aria-invalid','true')}
@@ -35,7 +35,7 @@ function login(){
     if(res.error){btn.textContent='Log in';btn.disabled=false;
       /* One message for every failure: naming the cause would confirm which addresses hold accounts. */
       say('That email and password did not match an active Terminal account. If you have not confirmed your account yet, use the link in the email we sent. Otherwise check both and try again, or <a href="/contact">contact us</a> about access.');return}
-    btn.textContent='Redirecting...';window.location.href='/premium';
+    btn.textContent='Redirecting...';window.location.href='/terminal';
   }).catch(function(){btn.textContent='Log in';btn.disabled=false;say('Something went wrong on our side. Try again in a moment.')});
 }
 form.addEventListener('submit',function(ev){ev.preventDefault();login()});

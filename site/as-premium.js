@@ -131,7 +131,7 @@ function show(k, push){
 function masthead(){
   var m = document.querySelector('#atomHeader .as-mast'), a = m && m.querySelector('.atom-logo');
   if(!a || m.querySelector('.tp-mk')) return;
-  a.insertAdjacentHTML('afterend', '<span class="tp-mk-d" aria-hidden="true"></span><a class="tp-mk" href="/premium">Terminal</a>');
+  a.insertAdjacentHTML('afterend', '<span class="tp-mk-d" aria-hidden="true"></span><a class="tp-mk" href="/terminal" data-app>Terminal</a>');
   document.documentElement.classList.add('tp-page');
   /* On the Terminal the masthead carries the Terminal's views where the site links sit; the site links
      stay in the menu button, and the account stays after the divider. Phones keep the strip under it. */
