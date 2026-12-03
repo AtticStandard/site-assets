@@ -55,6 +55,7 @@
   function fixLinks(root){
     (root || document).querySelectorAll('a[href="/premium"]').forEach(function(a){ a.setAttribute('href', '/terminal'); a.setAttribute('data-app', ''); });
     if(!APP) (root || document).querySelectorAll('a[href="/terminal"]:not([data-app])').forEach(function(a){ a.setAttribute('href', '/access'); });
+    if(/^\/access\/?$/.test(location.pathname)) document.querySelectorAll('.as-nav a[href="/access"], #navDropdown a[href="/access"]').forEach(function(x){ x.setAttribute('aria-current', 'page'); });
     (root || document).querySelectorAll('a[href^="/?index="]').forEach(function(a){ a.setAttribute('href', '/indexes' + a.getAttribute('href').slice(1)); });
     (root || document).querySelectorAll('a[href="/#pricing"]').forEach(function(a){ a.setAttribute('href', '/access'); });
     if(typeof window.atomSelectIndex !== 'function')
