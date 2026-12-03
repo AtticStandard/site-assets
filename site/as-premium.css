@@ -686,6 +686,9 @@ html.tp-page .as-nav a.tp-nv{cursor:pointer}
 .vn-tb .as-vt::-webkit-scrollbar{display:none}
 .vn-tb .as-vt-b{white-space:nowrap;flex:none}
 .vn-tn{margin-top:var(--s3);max-width:820px;text-wrap:pretty}
+.vn-tb>.tp-lbl{color:var(--l2)}
+.vn-dt2{margin-top:var(--s7)}
+.vn-dt2 .vn-tb{margin-top:var(--s5)}
 .vn-pn{margin-top:var(--s4)}
 /* Price competitiveness: one row per vendor; the bar runs from the market line to the vendor's level. */
 .vn-rr{display:grid;grid-template-columns:32px minmax(160px,280px) minmax(0,1fr) 84px;gap:var(--s3);align-items:center;padding:6px 0;border-bottom:1px solid var(--border-soft);cursor:pointer}

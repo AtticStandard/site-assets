@@ -12,9 +12,9 @@
                  the rate card.
      Models      every model sold by two or more vendors: market median and every vendor's price,
                  the model profile, the price by week, the vendor table.
-     Vendors     one vendor at a time: price level, rank and shared models as tiles over the chart, then
-                 one table area with tabs (Price competitiveness, Head to head, Models, Repricing,
-                 Index weight) (December 3, 2026).
+     Vendors     one vendor at a time: price level, rank and shared models as tiles over the chart, the
+                 week's Price competitiveness under it, then Vendor detail for the latest publication,
+                 with a tab for each table (December 3, 2026).
    Every chart is drawn on the shared chart frame (AS.chart, as-fluid.js) with the legend above it
    (site rule C) and no names or values inside the plot. Every dashboard ends on the standard source
    line. Reads with the signed-in session from as-premium-gate.js (window.atomAuthReady). */
@@ -1243,9 +1243,9 @@ var MO = (function(){
                   The price level is what the vendor charges for every 100 the market charges for the
                   same models (each shared model one vote, geometric average, within its currency;
                   prices five times or more from the median left out).
-     Chart        the selected measure by week, full width; a week picked here moves the tiles and the
-                  Price competitiveness table.
-     The week     one table area with tabs: Price competitiveness (every ranked vendor), Head to head,
+     The week     Price competitiveness, every ranked vendor in the week picked on the chart or with
+                  the arrows, as the week table follows the chart on every view.
+     Detail       apart from the chart, the latest publication, one table at a time: Head to head,
                   Models, Repricing and Index weight.
    Two signed-in calls: terminal_vendor_list (every vendor) and terminal_vendor_detail (one vendor). */
 function vendorsHTML(){
@@ -1262,8 +1262,10 @@ function vendorsHTML(){
   + '<div class="tp-chw"><div class="as-lgv" id="vnLg"></div><div class="tp-ch" id="vnChW"><div id="vnCh"></div><div class="tp-hv" hidden></div><div class="tp-tip" hidden></div></div></div></section>'
   + '<section class="tp-wk"><div class="tp-wkh"><button type="button" class="tp-stp" id="vnPrev" aria-label="Previous week"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"></path></svg></button>'
   + '<h3 class="tp-st" id="vnWkT"></h3><button type="button" class="tp-stp" id="vnNext" aria-label="Next week"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"></path></svg></button></div>'
+  + '<div class="vn-tb"><p class="tp-lbl">Price competitiveness</p><div class="as-vt" id="vnRkF" role="group" aria-label="Vendors ranked"></div></div><p class="tp-bn vn-tn" id="vnRkN"></p>'
+  + '<div class="vn-pn"><div class="vn-rk" id="vnRk" role="list"></div></div></section>'
+  + '<section class="tp-blk vn-dt2"><div class="tp-bh"><h3 class="tp-st">Vendor detail</h3><span class="tp-bn" id="vnDtN"></span></div>'
   + '<div class="vn-tb"><div class="as-vt" id="vnTab" role="tablist" aria-label="Tables"></div><div class="as-vt" id="vnSub" role="group" hidden></div></div><p class="tp-bn vn-tn" id="vnTabN"></p>'
-  + '<div class="vn-pn" id="vnPrk"><div class="vn-rk" id="vnRk" role="list"></div></div>'
   + '<div class="tp-tw vn-pn" id="vnPhh" hidden><table class="tp-ld vn-ld" id="vnHh"></table></div>'
   + '<div class="tp-tw tp-ltw vn-pn" id="vnPwk" hidden><table class="tp-ld" id="vnT"></table></div>'
   + '<div class="tp-tw vn-pn" id="vnPtp" hidden><table class="tp-ld vn-ld" id="vnTp"></table></div>'
@@ -1279,8 +1281,8 @@ var VN = (function(){
   var SEGN = { TXT:'Text', MML:'Multimodal', IMG:'Image', IMP:'Image by area', VID:'Video', VDC:'Video by clip', AUD:'Speech to text', VOC:'Text to speech',
     EMB:'Embeddings', DEV:'Model developers', CLD:'Cloud marketplaces', PLT:'Inference platforms', NCL:'Neoclouds', FLG:'Flagship', COR:'Core',
     CMP:'Compact', PRP:'Unpublished weights', OSS:'Published weights', OWC:'Restricted weights', USA:'United States', CHN:'China', RSN:'Reasoning', COD:'Coding' };
-  var L = [], BY = {}, V = null, D = null, cache = {}, reqN = 0, typ = '', act = -1, pinMode = false, ddC = null, rkAll = true, leg = 'Output', more = {}, S = { m:'lv', K:0, tab:'rk' };
-  var TABS = [['rk', 'Price competitiveness'], ['hh', 'Head to head'], ['wk', 'Models'], ['tp', 'Repricing'], ['ix', 'Index weight']];
+  var L = [], BY = {}, V = null, D = null, cache = {}, reqN = 0, typ = '', act = -1, pinMode = false, ddC = null, rkAll = true, leg = 'Output', more = {}, S = { m:'lv', K:0, tab:'hh' };
+  var TABS = [['hh', 'Head to head'], ['wk', 'Models'], ['tp', 'Repricing'], ['ix', 'Index weight']];
   var PMAX = 5, PHONE = window.matchMedia('(max-width: 767px)');
   function sym(){ return SYM[(D && D.cur) || 'USD'] || ''; }
   function fx(v){ v = Number(v); if(!(v > 0)) return '0'; if(v >= 1) return v.toFixed(v >= 100 ? 2 : 4); var d = Math.max(6, Math.ceil(-Math.log10(v))+1); return v.toFixed(Math.min(d, 10)); }
@@ -1362,7 +1364,7 @@ var VN = (function(){
         if(first) message($('vnMsg'), 'This vendor could not be loaded. Refresh the page, or log in again if the problem persists.'); else flash($('vnName'), 'Could not load '+nm(BY[id])); });
     function done(){ $('vnBody').classList.remove('busy'); $('vnProg').hidden = true; }
   }
-  function render(){ S.K = Math.max(0, D.hist.length-1); head(); tiles(); chart(); table(); foot(); pinBtn(); }
+  function render(){ S.K = Math.max(0, D.hist.length-1); head(); tiles(); chart(); rankSec(); detail(); foot(); pinBtn(); }
   function shared(){ return D.week.filter(function(w){ return w[3] > 1; }).length; }
   function head(){
     var v = D.v || {}, mix = D.mix || {}, mk = Object.keys(mix).sort(function(a, b){ return mix[b] - mix[a]; });
@@ -1422,26 +1424,31 @@ var VN = (function(){
       return ch.svg(g.join(''), nm(V)+', '+(S.m === 'lv' ? 'price level against the market at 100' : S.m === 'rk' ? 'rank among vendors' : 'shared models')+', by week');
     });
   }
-  function pickWeek(i){ if(i == null || i < 0 || i > D.hist.length-1 || i === S.K) return; S.K = i; tiles(); chart(); table(); }
-  /* One table area under the week, as on every view, with a tab for each table. */
-  function table(){
-    var H = D.hist, e = H[S.K], last = S.K === H.length-1, d = e ? e[0] : D.gate, s = sym();
+  function pickWeek(i){ if(i == null || i < 0 || i > D.hist.length-1 || i === S.K) return; S.K = i; tiles(); chart(); rankSec(); }
+  /* The selected week: price competitiveness, moved by the chart and the arrows. */
+  function rankSec(){
+    var H = D.hist, e = H[S.K], d = e ? e[0] : D.gate, s = sym(), type = (D.v || {}).type, tn = (TYPES.filter(function(t){ return t[0] === type; })[0] || [])[1];
     $('vnWkT').textContent = 'Week of '+ldate(d);
-    $('vnPrev').disabled = S.K <= 0; $('vnNext').disabled = last;
+    $('vnPrev').disabled = S.K <= 0; $('vnNext').disabled = S.K >= H.length-1;
+    $('vnRkF').innerHTML = [['all', 'All vendors'], ['type', tn || 'Same type']].map(function(t){ return '<button type="button" class="as-vt-b" data-r="'+t[0]+'" aria-selected="'+((t[0] === 'all') === rkAll)+'">'+esc(t[1])+'</button>'; }).join('');
+    $('vnRkN').textContent = 'What each vendor charges for every '+s+'100 the market charges for the models it sells, cheapest first. Ranked: vendors with 10 or more models shared with other vendors in '+D.cur+'.';
+    ranking();
+  }
+  /* Vendor detail: the latest publication, apart from the chart, one table at a time. */
+  function detail(){
+    $('vnDtN').textContent = 'Latest publication, week of '+ldate(D.gate);
+    if(!TABS.some(function(t){ return t[0] === S.tab; })) S.tab = TABS[0][0];
     $('vnTab').innerHTML = TABS.map(function(t){ return '<button type="button" class="as-vt-b" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0] === S.tab)+'">'+t[1]+'</button>'; }).join('');
     TABS.forEach(function(t){ $('vnP'+t[0]).hidden = t[0] !== S.tab; });
-    var sub = $('vnSub'), type = (D.v || {}).type, tn = (TYPES.filter(function(t){ return t[0] === type; })[0] || [])[1];
-    if(S.tab === 'rk'){ sub.hidden = false; sub.setAttribute('aria-label', 'Vendors ranked'); sub.innerHTML = [['all', 'All vendors'], ['type', tn || 'Same type']].map(function(t){ return '<button type="button" class="as-vt-b" data-r="'+t[0]+'" aria-selected="'+((t[0] === 'all') === rkAll)+'">'+esc(t[1])+'</button>'; }).join(''); }
-    else if(S.tab === 'wk' && PHONE.matches){ sub.hidden = false; sub.setAttribute('aria-label', 'Price leg'); sub.innerHTML = LEGS.filter(function(l){ return D.week.some(function(w){ return w[4][l[0]]; }); }).map(function(l){ return '<button type="button" class="as-vt-b" data-l="'+esc(l[0])+'" aria-selected="'+(l[0] === leg)+'">'+l[1]+'</button>'; }).join(''); }
+    var sub = $('vnSub');
+    if(S.tab === 'wk' && PHONE.matches){ sub.hidden = false; sub.setAttribute('aria-label', 'Price leg'); sub.innerHTML = LEGS.filter(function(l){ return D.week.some(function(w){ return w[4][l[0]]; }); }).map(function(l){ return '<button type="button" class="as-vt-b" data-l="'+esc(l[0])+'" aria-selected="'+(l[0] === leg)+'">'+l[1]+'</button>'; }).join(''); }
     else { sub.hidden = true; sub.innerHTML = ''; }
-    var lat = last || S.tab === 'rk' ? '' : 'Latest publication, '+ldate(D.gate)+'. ';
-    var N = { rk:'What each vendor charges for every '+s+'100 the market charges for the models it sells, cheapest first. Ranked: vendors with 10 or more models shared with other vendors in '+D.cur+'.',
-      hh:'The vendors that sell the most of the same models as '+nm(V)+', compared price by price.',
+    var N = { hh:'The vendors that sell the most of the same models as '+nm(V)+', compared price by price.',
       wk:'Every model '+nm(V)+' sells, against the market median and the other vendors that sell it.',
       tp:D.tape.length ? int(D.tape.length)+' changes since '+ldate(D.first)+': '+D.cuts+' cuts, '+D.rises+' rises. New listings are not counted.' : '',
       ix:D.ix.length ? 'Share of each basket’s SKUs, rank among the vendors in the basket, and the models no other vendor in the basket sells.' : '' };
-    $('vnTabN').textContent = lat + N[S.tab];
-    ({ rk:ranking, hh:h2h, wk:week, tp:tape, ix:ix })[S.tab]();
+    $('vnTabN').textContent = N[S.tab];
+    ({ hh:h2h, wk:week, tp:tape, ix:ix })[S.tab]();
   }
   /* Price competitiveness: every ranked vendor in the selected week; the bar runs from the market
      (100) to the vendor's level, left when it charges less, right when it charges more, on a ratio scale. */
@@ -1537,8 +1544,9 @@ var VN = (function(){
     $('vnIx').addEventListener('click', function(e){ var b = e.target.closest('[data-ix]'); if(!b) return; show('indexes', true); IX.pick(b.dataset.ix); });
     function go(e){ var r = e.target.closest('[data-id]'); if(!r || !BY[r.dataset.id] || r.dataset.id === V.id) return; pick(r.dataset.id); var t = $('vnPins'); window.scrollTo(0, Math.max(0, window.pageYOffset + t.getBoundingClientRect().top - 140)); }
     ['vnRk', 'vnHh'].forEach(function(id){ $(id).addEventListener('click', go); $(id).addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(e); } }); });
-    $('vnTab').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if(!b || b.dataset.t === S.tab) return; S.tab = b.dataset.t; try{ localStorage.setItem('atVnTab', S.tab); }catch(x){} table(); });
-    $('vnSub').addEventListener('click', function(e){ var b = e.target.closest('[data-r],[data-l]'); if(!b) return; if(b.dataset.r) rkAll = b.dataset.r === 'all'; else leg = b.dataset.l; table(); });
+    $('vnTab').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if(!b || b.dataset.t === S.tab) return; S.tab = b.dataset.t; try{ localStorage.setItem('atVnTab', S.tab); }catch(x){} detail(); });
+    $('vnSub').addEventListener('click', function(e){ var b = e.target.closest('[data-l]'); if(!b) return; leg = b.dataset.l; detail(); });
+    $('vnRkF').addEventListener('click', function(e){ var b = e.target.closest('[data-r]'); if(!b) return; rkAll = b.dataset.r === 'all'; rankSec(); });
     ['vnT', 'vnTp'].forEach(function(id){ $(id).addEventListener('click', function(e){ var b = e.target.closest('[data-more]'); if(!b) return; more[b.dataset.more] = !more[b.dataset.more]; if(id === 'vnT') week(); else tape(); }); });
     $('vnTiles').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b || b.dataset.m === S.m) return; S.m = b.dataset.m; tiles(); chart(); });
     $('vnPrev').addEventListener('click', function(){ pickWeek(S.K-1); });
@@ -1549,7 +1557,7 @@ var VN = (function(){
     $('vnChW').tabIndex = 0; $('vnChW').setAttribute('aria-label', 'Chart. Use the left and right arrow keys to choose a week.');
     $('vnChW').addEventListener('keydown', function(e){ if(!D || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); pickWeek(S.K + (e.key === 'ArrowRight' ? 1 : -1)); });
     try{ var t0 = localStorage.getItem('atVnTab'); if(TABS.some(function(t){ return t[0] === t0; })) S.tab = t0; }catch(x){}
-    if(PHONE.addEventListener) PHONE.addEventListener('change', function(){ if(D) table(); });
+    if(PHONE.addEventListener) PHONE.addEventListener('change', function(){ if(D) detail(); });
     $('vnCite').addEventListener('click', function(){ cite(this); });
     if(!sb){ message($('vnMsg'), 'Vendors load once you are logged in.'); return; }
     sb.rpc('terminal_vendor_list').then(function(r){ if(r.error) throw r.error; L = r.data || [];
