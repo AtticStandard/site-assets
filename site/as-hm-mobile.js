@@ -66,6 +66,13 @@ function terminal(){
   function tabs(){ return [].slice.call(pts.querySelectorAll('.as-tm-t')); }
   tabs().forEach(function(b){ var m = document.createElement('span'); m.className = 'as-tm-mb'; m.innerHTML = '<i></i>'; b.insertBefore(m, b.firstChild); });
   function current(){ var t = tabs(); for(var i = 0; i < t.length; i++) if(t[i].getAttribute('aria-selected') === 'true') return i; return 0; }
+  /* The screen's window bar names the view on show, at every width: the section script wrote the name
+     into the first phone screen's bar instead of the shared screen's, which stayed blank. */
+  var LAB = ['Terminal \u00b7 Indexes \u00b7 Flagship', 'Terminal \u00b7 Models \u00b7 Vendors', 'Terminal \u00b7 Models \u00b7 Price history', 'Terminal \u00b7 Contracts'];
+  var pmE = [].slice.call(sec.querySelectorAll('.as-tm-pm .as-tm-top em')), rE = sec.querySelector('.as-tm-r .as-tm-top em');
+  function label(){ var c = current(); pmE.forEach(function(e, n){ if(LAB[n] && e.textContent !== LAB[n]) e.textContent = LAB[n]; }); if(rE && LAB[c] && rE.textContent !== LAB[c]) rE.textContent = LAB[c]; }
+  label();
+  if(window.MutationObserver) new MutationObserver(label).observe(pts, { attributes:true, subtree:true, attributeFilter:['aria-selected'] });
   var STEP = 6000, auto = !STILL, el0 = 0, last = null, seen = !window.IntersectionObserver, busy = false;
   function fills(){ tabs().forEach(function(b, n){ var f = b.querySelector('.as-tm-mb i'); if(f) f.style.width = n === current() ? (auto ? Math.min(100, el0 / STEP * 100).toFixed(2) : '100') + '%' : '0'; }); }
   function arrows(){ var c = current(), n = tabs().length; prev.classList.toggle('off', c === 0); next.classList.toggle('off', c === n - 1); }
