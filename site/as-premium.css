@@ -669,4 +669,9 @@ html.tp-page .as-nav a.tp-nv{cursor:pointer}
   .tp-ld .tp-hg th.tp-unit{font-size:0;color:transparent}
   #tpContracts .tp-ld.n2{min-width:0}
   #tpContracts .tp-ld.n2 tr:not(.tp-hg)>:nth-child(4),#tpContracts .tp-ld.n2 tr:not(.tp-hg)>:nth-child(7){display:none}
+  #tpContracts .tp-ld.n2 th[class*="tp-w"]{width:auto !important}
+  #tpContracts .tp-ld.n2 .tp-gp{width:4px !important;padding:0 !important}
+  #tpContracts .tp-ld.n2 td:first-child{min-width:84px;word-break:normal !important;overflow-wrap:normal !important;hyphens:none}
+  #tpContracts .tp-ld.n2 th.r+th.r,#tpContracts .tp-ld.n2 td.r+td.r{padding-left:7px}
+  #tpContracts .tp-ld.n2 td.r,#tpContracts .tp-ld.n2 th.r{white-space:nowrap}
 }
