@@ -12,9 +12,9 @@
                  the rate card.
      Models      every model sold by two or more vendors: market median and every vendor's price,
                  the model profile, the price by week, the vendor table.
-     Vendors     one vendor at a time: key figures, its price level against the market and its rank,
-                 head to head with the vendors it shares most models with, the week's models, the
-                 repricing record and its weight in each index (December 3, 2026).
+     Vendors     one vendor at a time: price level, rank and shared models as tiles over the chart, then
+                 one table area with tabs (Price competitiveness, Head to head, Models, Repricing,
+                 Index weight) (December 3, 2026).
    Every chart is drawn on the shared chart frame (AS.chart, as-fluid.js) with the legend above it
    (site rule C) and no names or values inside the plot. Every dashboard ends on the standard source
    line. Reads with the signed-in session from as-premium-gate.js (window.atomAuthReady). */
@@ -1239,13 +1239,14 @@ var MO = (function(){
      Pins         up to five vendors a subscriber follows, each with its price level and rank.
      Finder       name, type and country.
      Header       type, country and currency; models, SKUs and weeks priced; the published indexes.
-     Key figures  catalog, shared models, modalities, indexes, tracked since, price changes.
-     Price level  what the vendor charges for every 100 the market charges for the same models
-                  (each shared model one vote, geometric average, within the vendor's currency), its
-                  rank, its level by week, and every ranked vendor on one chart.
-     Head to head the vendors it shares most models with, price by price.
-     The week     every model it sells against the market, the repricing record, and its weight in
-                  each published index.
+     Tiles        price level, rank and shared models, each switching the chart, as on every view.
+                  The price level is what the vendor charges for every 100 the market charges for the
+                  same models (each shared model one vote, geometric average, within its currency;
+                  prices five times or more from the median left out).
+     Chart        the selected measure by week, full width; a week picked here moves the tiles and the
+                  Price competitiveness table.
+     The week     one table area with tabs: Price competitiveness (every ranked vendor), Head to head,
+                  Models, Repricing and Index weight.
    Two signed-in calls: terminal_vendor_list (every vendor) and terminal_vendor_detail (one vendor). */
 function vendorsHTML(){
   return '<section class="tp-dash" id="tpVendors" role="tabpanel" aria-label="Vendors" hidden>'
@@ -1257,17 +1258,16 @@ function vendorsHTML(){
   + '<div id="vnMsg"></div><div class="tp-ix" id="vnBody" hidden><div class="tp-prog" id="vnProg" hidden></div>'
   + '<div class="tp-ixh"><div class="tp-mh"><div class="tp-ixt"><p class="tp-code" id="vnCode"></p><h2 class="tp-h" id="vnName"></h2></div><button type="button" class="tp-pinb" id="vnPin" aria-pressed="false"></button></div>'
   + '<div class="tp-cg" id="vnCg"></div><p class="tp-facts" id="vnFacts"></p></div>'
-  + '<section class="tp-blk"><div class="tp-bh"><p class="tp-lbl">Key figures</p><span class="tp-bn" id="vnKfN"></span></div><div class="vn-kf" id="vnKf"></div></section>'
-  + '<section class="tp-blk"><div class="tp-bh"><p class="tp-lbl">Price against the market</p><span class="tp-bn" id="vnLvN"></span></div>'
-  + '<div class="vn-lv"><div class="vn-lvt" id="vnLvT"></div><div class="vn-lvc"><div class="as-lgv" id="vnLvLg"></div><div class="tp-ch vn-hc" id="vnHistW"><div id="vnHist"></div><div class="tp-hv" hidden></div><div class="tp-tip" hidden></div></div></div></div>'
-  + '<div class="vn-rkh"><h3 class="tp-st">Where it ranks</h3><div class="as-vt" id="vnRkF" role="group" aria-label="Vendors ranked"></div></div>'
-  + '<p class="tp-bn vn-rkn" id="vnRkN"></p><div class="vn-rk" id="vnRk" role="list"></div></section>'
-  + '<section class="tp-blk"><div class="tp-bh"><h3 class="tp-st">Head to head</h3><span class="tp-bn" id="vnHhN"></span></div>'
-  + '<div class="tp-tw"><table class="tp-ld vn-ld" id="vnHh"></table></div></section>'
-  + '<section class="tp-wk"><div class="tp-wkh"><h3 class="tp-st" id="vnWkT"></h3></div><div class="vn-wc"><div class="as-vt" id="vnLeg" role="group" aria-label="Price leg"></div></div>'
-  + '<div class="tp-tw tp-ltw"><table class="tp-ld" id="vnT"></table></div></section>'
-  + '<section class="tp-blk"><div class="tp-bh"><h3 class="tp-st">Repricing record</h3><span class="tp-bn" id="vnTpN"></span></div><div class="tp-tw"><table class="tp-ld vn-ld" id="vnTp"></table></div></section>'
-  + '<section class="tp-blk"><div class="tp-bh"><h3 class="tp-st">Weight in the published indexes</h3><span class="tp-bn" id="vnIxN"></span></div><div class="tp-tw"><table class="tp-ld vn-ld" id="vnIx"></table></div></section>'
+  + '<section class="tp-blk tp-lgs"><div class="tp-ctl"><span class="tp-bn" id="vnCtlN"></span></div><div class="tp-tiles n3" id="vnTiles" role="group" aria-label="Measure"></div>'
+  + '<div class="tp-chw"><div class="as-lgv" id="vnLg"></div><div class="tp-ch" id="vnChW"><div id="vnCh"></div><div class="tp-hv" hidden></div><div class="tp-tip" hidden></div></div></div></section>'
+  + '<section class="tp-wk"><div class="tp-wkh"><button type="button" class="tp-stp" id="vnPrev" aria-label="Previous week"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"></path></svg></button>'
+  + '<h3 class="tp-st" id="vnWkT"></h3><button type="button" class="tp-stp" id="vnNext" aria-label="Next week"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"></path></svg></button></div>'
+  + '<div class="vn-tb"><div class="as-vt" id="vnTab" role="tablist" aria-label="Tables"></div><div class="as-vt" id="vnSub" role="group" hidden></div></div><p class="tp-bn vn-tn" id="vnTabN"></p>'
+  + '<div class="vn-pn" id="vnPrk"><div class="vn-rk" id="vnRk" role="list"></div></div>'
+  + '<div class="tp-tw vn-pn" id="vnPhh" hidden><table class="tp-ld vn-ld" id="vnHh"></table></div>'
+  + '<div class="tp-tw tp-ltw vn-pn" id="vnPwk" hidden><table class="tp-ld" id="vnT"></table></div>'
+  + '<div class="tp-tw vn-pn" id="vnPtp" hidden><table class="tp-ld vn-ld" id="vnTp"></table></div>'
+  + '<div class="tp-tw vn-pn" id="vnPix" hidden><table class="tp-ld vn-ld" id="vnIx"></table></div></section>'
   + '<div class="tp-foot"><p class="as-note" id="vnSrc"></p><div class="tp-ln"><button class="tp-link" id="vnCite" type="button">Copy citation</button><a class="tp-link" href="/methodology">Read the methodology &rarr;</a></div></div>'
   + '</div></section>';
 }
@@ -1279,7 +1279,8 @@ var VN = (function(){
   var SEGN = { TXT:'Text', MML:'Multimodal', IMG:'Image', IMP:'Image by area', VID:'Video', VDC:'Video by clip', AUD:'Speech to text', VOC:'Text to speech',
     EMB:'Embeddings', DEV:'Model developers', CLD:'Cloud marketplaces', PLT:'Inference platforms', NCL:'Neoclouds', FLG:'Flagship', COR:'Core',
     CMP:'Compact', PRP:'Unpublished weights', OSS:'Published weights', OWC:'Restricted weights', USA:'United States', CHN:'China', RSN:'Reasoning', COD:'Coding' };
-  var L = [], BY = {}, V = null, D = null, cache = {}, reqN = 0, typ = '', act = -1, pinMode = false, ddC = null, rkAll = true, leg = 'Output', more = {};
+  var L = [], BY = {}, V = null, D = null, cache = {}, reqN = 0, typ = '', act = -1, pinMode = false, ddC = null, rkAll = true, leg = 'Output', more = {}, S = { m:'lv', K:0, tab:'rk' };
+  var TABS = [['rk', 'Price competitiveness'], ['hh', 'Head to head'], ['wk', 'Models'], ['tp', 'Repricing'], ['ix', 'Index weight']];
   var PMAX = 5, PHONE = window.matchMedia('(max-width: 767px)');
   function sym(){ return SYM[(D && D.cur) || 'USD'] || ''; }
   function fx(v){ v = Number(v); if(!(v > 0)) return '0'; if(v >= 1) return v.toFixed(v >= 100 ? 2 : 4); var d = Math.max(6, Math.ceil(-Math.log10(v))+1); return v.toFixed(Math.min(d, 10)); }
@@ -1361,82 +1362,104 @@ var VN = (function(){
         if(first) message($('vnMsg'), 'This vendor could not be loaded. Refresh the page, or log in again if the problem persists.'); else flash($('vnName'), 'Could not load '+nm(BY[id])); });
     function done(){ $('vnBody').classList.remove('busy'); $('vnProg').hidden = true; }
   }
-  function render(){ head(); figures(); level(); ranking(); h2h(); week(); tape(); ix(); foot(); pinBtn(); }
+  function render(){ S.K = Math.max(0, D.hist.length-1); head(); tiles(); chart(); table(); foot(); pinBtn(); }
   function shared(){ return D.week.filter(function(w){ return w[3] > 1; }).length; }
   function head(){
-    var v = D.v || {};
+    var v = D.v || {}, mix = D.mix || {}, mk = Object.keys(mix).sort(function(a, b){ return mix[b] - mix[a]; });
     $('vnCode').textContent = [channel(v.type), v.country, D.cur].filter(Boolean).join(' · ');
     $('vnName').textContent = v.name || V.name;
-    $('vnCg').innerHTML = '<span class="tp-cgl"><span class="tp-np"><b>'+int(D.models)+'</b> models</span><span class="tp-np"><b>'+int(D.skus)+'</b> SKUs</span><span class="tp-np"><b>'+int(D.weeks)+'</b> weeks priced, since '+esc(ldate(D.first))+'</span></span>'
+    $('vnCg').innerHTML = '<span class="tp-cgl"><span class="tp-np"><b>'+int(D.models)+'</b> models</span><span class="tp-np"><b>'+int(shared())+'</b> sold by other vendors too</span><span class="tp-np"><b>'+int(D.weeks)+'</b> weeks priced, since '+esc(ldate(D.first))+'</span></span>'
       + (D.ix.length ? '<span class="tp-cgd" aria-hidden="true"></span><span class="tp-cgl"><span class="tp-lbl">In '+D.ix.length+' published '+(D.ix.length === 1 ? 'index' : 'indexes')+'</span>'
         + D.ix.map(function(r){ var p = r[0].split(' '); return '<button type="button" class="tp-np tp-ixl" data-ix="'+esc(r[0])+'" title="'+esc(SEGN[p[1]] || p[1])+'">'+esc(p[1]+(p[2] !== 'GLB' ? ' '+p[2] : ''))+'</button>'; }).join('')+'</span>' : '');
     var host = ''; try{ host = v.url ? new URL(v.url).hostname.replace(/^www\./, '') : ''; }catch(e){}
-    $('vnFacts').innerHTML = esc(D.cur === 'USD' ? 'Prices in US dollars' : 'Prices in '+D.cur+', compared only with vendors pricing in '+D.cur)
-      + (v.url ? ' · Taken from <a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(host || 'the pricing page')+'</a>' : '');
+    var f = [int(D.skus)+' SKUs', mk.map(function(k){ return k+' '+mix[k]; }).join(', ')+' models',
+      int(D.cuts + D.rises)+' price changes since '+ldate(D.first)+' ('+D.cuts+' cuts, '+D.rises+' rises)',
+      D.cur === 'USD' ? 'Prices in US dollars' : 'Prices in '+D.cur+', compared only with vendors pricing in '+D.cur];
+    $('vnFacts').innerHTML = esc(f.join(' · ')) + (v.url ? ' · Taken from <a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(host || 'the pricing page')+'</a>' : '');
   }
-  /* Key figures: plain facts, no reading needed. */
-  function figures(){
-    var mix = D.mix || {}, mk = Object.keys(mix).sort(function(a, b){ return mix[b] - mix[a]; }), sh = shared(), top = D.ix[0];
-    var F = [
-      ['Models', int(D.models), int(D.skus)+' SKUs priced'],
-      ['Sold by other vendors too', int(sh), int(D.models - sh)+' sold only here'],
-      ['Modalities', mk.length, mk.slice(0, 3).map(function(k){ return k+' '+mix[k]; }).join(', ')+(mk.length > 3 ? ' and '+(mk.length-3)+' more' : '')],
-      ['Published indexes', D.ix.length, top ? 'Largest share: '+(SEGN[top[0].split(' ')[1]] || top[0])+', '+(top[1]/top[2]*100).toFixed(1)+'%' : 'In no published index'],
-      ['Tracked since', sdate(D.first), int(D.weeks)+' weeks priced'],
-      ['Price changes', int(D.cuts + D.rises), D.cuts+' cuts, '+D.rises+' rises; '+(D.cuts13 + D.rises13)+' in the last 13 weeks']];
-    $('vnKf').innerHTML = F.map(function(f){ return '<div class="vn-kc"><span class="tp-lbl">'+f[0]+'</span><b>'+f[1]+'</b><span>'+esc(f[2])+'</span></div>'; }).join('');
-    $('vnKfN').textContent = 'Week of '+ldate(D.gate);
+  /* Tiles, as on every view: one per measure, each with its change, and each switching the chart. */
+  var MS = [['lv', 'Price level'], ['rk', 'Rank'], ['sm', 'Shared models']];
+  function tiles(){
+    var H = D.hist, K = S.K, e = H[K], s = sym();
+    $('vnCtlN').textContent = 'What '+nm(V)+' charges for every '+s+'100 the market charges for the same models';
+    if(!e){ $('vnTiles').innerHTML = '<p class="tp-note">No model this vendor sells is listed by another vendor in '+esc(D.cur)+', so there is no market price to compare it with.</p>'; return; }
+    var b = [['1 week', H[K-1]], ['1 month', K >= 4 ? H[K-4] : null], ['Since '+sdate(H[0][0]).replace(/, \d{4}$/, ''), K > 0 ? H[0] : null]];
+    function rk(x){ return x && x[2] ? ord(x[2])+' of '+x[3] : 'Not ranked'; }
+    var T = {
+      lv:[lv(e[1]), b.map(function(c){ return [c[0], c[1] ? c1((e[1]/c[1][1]-1)*100) : null]; }), (Math.abs(e[1]-100) < 0.05 ? 'In line with the market' : Math.abs(e[1]-100).toFixed(1)+'% '+(e[1] < 100 ? 'below' : 'above')+' the market')+', '+int(e[4])+' shared models'],
+      rk:[e[2] ? ord(e[2])+' <span class="vn-of">of '+e[3]+'</span>' : 'Not ranked', b.map(function(c){ return [c[0].replace(/^1 /, '1 ').replace(/^(1 week|1 month)$/, '$1 ago'), c[1] ? '<span class="vn-pv">'+rk(c[1])+'</span>' : null]; }), e[2] ? 'Cheapest first, among vendors with 10 or more shared models' : 'A rank needs 10 or more shared models'],
+      sm:[int(e[4]), b.map(function(c){ return [c[0].replace(/^(1 week|1 month)$/, '$1 ago'), c[1] ? '<span class="vn-pv">'+int(c[1][4])+'</span>' : null]; }), 'Models also listed by another vendor, the base of the price level'] };
+    $('vnTiles').innerHTML = MS.map(function(m){ var t = T[m[0]], on = m[0] === S.m;
+      return '<button type="button" class="tp-leg'+(on ? ' on' : '')+'" data-m="'+m[0]+'" aria-pressed="'+on+'"><span class="tp-lbl">'+m[1]+'</span><span class="tp-lv">'+t[0]+'</span>'
+        + '<span class="tp-c3">'+t[1].map(function(c){ return '<span><span class="tp-lbl">'+c[0]+'</span>'+(c[1] || '<span class="d">&mdash;</span>')+'</span>'; }).join('')+'</span><span class="tp-ls">'+t[2]+'</span></button>'; }).join('');
   }
-  function nowL(){ var h = D.hist, l = h[h.length-1]; return l && l[0] === D.gate ? l : null; }
-  /* The price level: one figure, its rank, and the figure by week. */
-  function level(){
-    var h = D.hist, l = nowL(), s = sym(), w1 = h.length > 1 && l && h[h.length-2][0] === iso(utc(D.gate) - 7*864e5) ? h[h.length-2] : null, w4 = null;
-    h.forEach(function(x){ if(x[0] === iso(utc(D.gate) - 28*864e5)) w4 = x; });
-    $('vnLvN').textContent = 'Every model it shares with another vendor, one vote each, in '+(D.cur === 'USD' ? 'US dollars' : D.cur);
-    if(!l){ $('vnLvT').innerHTML = '<p class="tp-note">No model this vendor sells is listed by another vendor in '+esc(D.cur)+', so there is no market price to compare it with.</p>'; $('vnHist').innerHTML = ''; $('vnLvLg').innerHTML = ''; return; }
-    var d = l[1] - 100;
-    $('vnLvT').innerHTML = '<span class="tp-lbl">Price level</span><span class="vn-big">'+lv(l[1])+'</span>'
-      + '<span class="vn-sub">charged for every '+s+'100 the market charges for the same models, '+(Math.abs(d) < 0.05 ? 'in line with the market' : Math.abs(d).toFixed(1)+'% '+(d < 0 ? 'below' : 'above')+' the market')+'.</span>'
-      + '<span class="vn-rkb">'+(l[2] ? '<b>'+ord(l[2])+'</b> cheapest of '+l[3]+' vendors ranked' : 'Not ranked: '+l[4]+' shared model'+(l[4] === 1 ? '' : 's')+', fewer than the 10 a rank needs')+'</span>'
-      + '<span class="tp-c3 vn-c3">'+[['1 week ago', w1], ['4 weeks ago', w4], ['First week', h[0]]].map(function(c){ return '<span><span class="tp-lbl">'+c[0]+'</span>'+(c[1] ? lv(c[1][1]) : '<span class="d">&mdash;</span>')+'</span>'; }).join('')+'</span>'
-      + '<span class="vn-n">Based on '+int(l[4])+' shared models this week.</span>';
-    C().legend($('vnLvLg'), [{ k:'line', c:'var(--series)', n:'Price level', v:lv(l[1]) }, { k:'dash', c:'var(--l5)', n:'The market', v:s+'100' }]);
-    histChart();
-  }
-  function histChart(){
-    var box = $('vnHist'), h = D.hist.filter(function(x){ return x[1] != null; }); if(h.length < 2){ box.innerHTML = '<p class="tp-note tp-empty">Priced for one week so far.</p>'; return; }
+  function c1(v){ return v == null || isNaN(v) ? '' : chg(Number(v), 1); }
+  /* The selected measure by week, full width, the selected week marked; a week picked here moves the
+     tiles and the Price competitiveness table to that week. */
+  function chart(){
+    var H = D.hist, box = $('vnCh'), s = sym(), e = H[S.K];
+    if(!e){ box._geo = null; box.innerHTML = ''; $('vnLg').innerHTML = ''; return; }
+    var lg = S.m === 'lv' ? [{ k:'line', c:'var(--series)', n:'Price level', v:lv(e[1]) }, { k:'dash', c:'var(--l5)', n:'The market', v:s+'100' }]
+      : S.m === 'rk' ? [{ k:'line', c:'var(--series)', n:'Rank', v:e[2] ? ord(e[2])+' of '+e[3] : 'Not ranked' }] : [{ k:'line', c:'var(--series)', n:'Shared models', v:int(e[4]) }];
+    lg.push({ k:'thin', c:'var(--l1)', n:'Selected week' });
+    C().legend($('vnLg'), lg);
+    if(H.length < 2){ box._geo = null; box.innerHTML = '<p class="tp-note tp-empty">Priced for one week so far.</p>'; return; }
     mount(box, function(){
-      var ch = C(), AX = ch.axis(iso(utc(h[0][0]) - 7*864e5), h[h.length-1][0]), vals = h.map(function(x){ return x[1]; }).concat([100]);
-      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi-lo)*0.15 || 5; lo -= pad; hi += pad;
-      var tk = ticks(lo, hi, 4), Y = ch.y(lo, hi), g = [], s = sym();
-      tk.forEach(function(v){ if(v < lo || v > hi) return; g.push(ch.rule(Y(v), { cls:'as-s-grid' })); g.push(T(ch.X0, Y(v)-4, s+Math.round(v))); });
-      g.push('<line x1="'+AX.x(h[0][0]).toFixed(1)+'" x2="'+AX.x(h[h.length-1][0]).toFixed(1)+'" y1="'+Y(100).toFixed(1)+'" y2="'+Y(100).toFixed(1)+'" style="stroke:var(--l5);stroke-width:1.2;stroke-dasharray:4 4"></line>');
-      var pts = []; h.forEach(function(x, i){ if(i) pts.push([x[0], h[i-1][1]]); pts.push([x[0], x[1]]); });
-      g.push('<polyline fill="none" class="as-s-series" stroke-width="2" stroke-linejoin="round" points="'+pts.map(function(p){ return AX.x(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' ')+'"></polyline>');
-      var e = h[h.length-1]; g.push('<circle cx="'+AX.x(e[0]).toFixed(1)+'" cy="'+Y(e[1]).toFixed(1)+'" r="4" style="fill:var(--l1);stroke:var(--bg);stroke-width:2"></circle>');
+      var ch = C(), AX = ch.axis(iso(utc(H[0][0]) - 14*864e5), H[H.length-1][0]), g = [], Y, val, tk;
+      if(S.m === 'lv'){ val = function(x){ return x[1]; }; var vs_ = H.map(val).concat([100]), lo = Math.min.apply(null, vs_), hi = Math.max.apply(null, vs_), pad = (hi-lo)*0.12 || 5; lo -= pad; hi += pad;
+        Y = ch.y(lo, hi); tk = ticks(lo, hi, 4); tk.forEach(function(v){ if(v < lo || v > hi) return; g.push(ch.rule(Y(v), { cls:'as-s-grid' })); g.push(T(ch.X0, Y(v)-4, s+Math.round(v))); });
+        g.push('<line x1="'+AX.x(H[0][0]).toFixed(1)+'" x2="'+AX.x(H[H.length-1][0]).toFixed(1)+'" y1="'+Y(100).toFixed(1)+'" y2="'+Y(100).toFixed(1)+'" style="stroke:var(--l5);stroke-width:1.2;stroke-dasharray:4 4"></line>'); }
+      else if(S.m === 'rk'){ val = function(x){ return x[2]; }; var mx = Math.max.apply(null, H.map(function(x){ return x[3] || 1; })); Y = ch.y(mx + 0.5, 0.5);
+        var st = mx > 20 ? 10 : mx > 8 ? 5 : 1; [1].concat(Array.apply(null, Array(Math.floor(mx/st))).map(function(_, i){ return (i+1)*st; })).forEach(function(v){ if(v > mx) return; g.push(ch.rule(Y(v), { cls:'as-s-grid' })); g.push(T(ch.X0, Y(v)-4, ord(v))); }); }
+      else { val = function(x){ return x[4]; }; var a = H.map(val), lo2 = 0, hi2 = Math.max.apply(null, a)*1.12; Y = ch.y(lo2, hi2); tk = ticks(lo2, hi2, 4); tk.forEach(function(v){ if(v > hi2) return; g.push(ch.rule(Y(v), { cls:'as-s-grid' })); g.push(T(ch.X0, Y(v)-4, int(v))); }); }
+      var pts = [], seg = []; H.forEach(function(x, i){ var v = val(x); if(v == null){ if(seg.length) pts.push(seg); seg = []; return; } if(seg.length) seg.push([x[0], seg[seg.length-1][1]]); seg.push([x[0], v]); }); if(seg.length) pts.push(seg);
+      pts.forEach(function(sg){ g.push('<polyline fill="none" class="as-s-series" stroke-width="2" stroke-linejoin="round" points="'+sg.map(function(p){ return AX.x(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' ')+'"></polyline>'); });
+      var sx = AX.x(e[0]), sv = val(e);
+      g.push('<line x1="'+sx.toFixed(1)+'" x2="'+sx.toFixed(1)+'" y1="'+ch.PT+'" y2="'+ch.TA+'" style="stroke:var(--l1)"></line>');
+      if(sv != null) g.push('<circle cx="'+sx.toFixed(1)+'" cy="'+Y(sv).toFixed(1)+'" r="5" style="fill:var(--l1);stroke:var(--bg);stroke-width:2"></circle>');
       g.push(AX.svg());
-      box._geo = { axis:ch.TA/ch.H, pts:h.map(function(x){ return { f:AX.x(x[0])/ch.W, e:x }; }) };
-      return ch.svg(g.join(''), nm(V)+' price level by week against the market at 100');
+      box._geo = { axis:ch.TA/ch.H, pts:H.map(function(x, i){ return { f:AX.x(x[0])/ch.W, e:x, i:i }; }) };
+      return ch.svg(g.join(''), nm(V)+', '+(S.m === 'lv' ? 'price level against the market at 100' : S.m === 'rk' ? 'rank among vendors' : 'shared models')+', by week');
     });
   }
-  /* Every ranked vendor on one chart: the bar runs from the market (100) to the vendor's level, left
-     when it charges less, right when it charges more. Distances are drawn on a ratio scale. */
+  function pickWeek(i){ if(i == null || i < 0 || i > D.hist.length-1 || i === S.K) return; S.K = i; tiles(); chart(); table(); }
+  /* One table area under the week, as on every view, with a tab for each table. */
+  function table(){
+    var H = D.hist, e = H[S.K], last = S.K === H.length-1, d = e ? e[0] : D.gate, s = sym();
+    $('vnWkT').textContent = 'Week of '+ldate(d);
+    $('vnPrev').disabled = S.K <= 0; $('vnNext').disabled = last;
+    $('vnTab').innerHTML = TABS.map(function(t){ return '<button type="button" class="as-vt-b" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0] === S.tab)+'">'+t[1]+'</button>'; }).join('');
+    TABS.forEach(function(t){ $('vnP'+t[0]).hidden = t[0] !== S.tab; });
+    var sub = $('vnSub'), type = (D.v || {}).type, tn = (TYPES.filter(function(t){ return t[0] === type; })[0] || [])[1];
+    if(S.tab === 'rk'){ sub.hidden = false; sub.setAttribute('aria-label', 'Vendors ranked'); sub.innerHTML = [['all', 'All vendors'], ['type', tn || 'Same type']].map(function(t){ return '<button type="button" class="as-vt-b" data-r="'+t[0]+'" aria-selected="'+((t[0] === 'all') === rkAll)+'">'+esc(t[1])+'</button>'; }).join(''); }
+    else if(S.tab === 'wk' && PHONE.matches){ sub.hidden = false; sub.setAttribute('aria-label', 'Price leg'); sub.innerHTML = LEGS.filter(function(l){ return D.week.some(function(w){ return w[4][l[0]]; }); }).map(function(l){ return '<button type="button" class="as-vt-b" data-l="'+esc(l[0])+'" aria-selected="'+(l[0] === leg)+'">'+l[1]+'</button>'; }).join(''); }
+    else { sub.hidden = true; sub.innerHTML = ''; }
+    var lat = last || S.tab === 'rk' ? '' : 'Latest publication, '+ldate(D.gate)+'. ';
+    var N = { rk:'What each vendor charges for every '+s+'100 the market charges for the models it sells, cheapest first. Ranked: vendors with 10 or more models shared with other vendors in '+D.cur+'.',
+      hh:'The vendors that sell the most of the same models as '+nm(V)+', compared price by price.',
+      wk:'Every model '+nm(V)+' sells, against the market median and the other vendors that sell it.',
+      tp:D.tape.length ? int(D.tape.length)+' changes since '+ldate(D.first)+': '+D.cuts+' cuts, '+D.rises+' rises. New listings are not counted.' : '',
+      ix:D.ix.length ? 'Share of each basket’s SKUs, rank among the vendors in the basket, and the models no other vendor in the basket sells.' : '' };
+    $('vnTabN').textContent = lat + N[S.tab];
+    ({ rk:ranking, hh:h2h, wk:week, tp:tape, ix:ix })[S.tab]();
+  }
+  /* Price competitiveness: every ranked vendor in the selected week; the bar runs from the market
+     (100) to the vendor's level, left when it charges less, right when it charges more, on a ratio scale. */
   function ranking(){
-    var R = D.rank, l = nowL(), s = sym(), type = (D.v || {}).type, tn = (TYPES.filter(function(t){ return t[0] === type; })[0] || [])[1];
-    $('vnRkF').innerHTML = [['all', 'All vendors'], ['type', tn || 'Same type']].map(function(t){ return '<button type="button" class="as-vt-b" data-r="'+t[0]+'" aria-selected="'+((t[0] === 'all') === rkAll)+'">'+esc(t[1])+'</button>'; }).join('');
-    var show = rkAll ? R : R.filter(function(r){ return r[2] === type; });
-    $('vnRkN').textContent = R.length ? 'What each vendor charges for every '+s+'100 the market charges for the models it sells, cheapest first. Vendors with 10 or more models shared with other vendors in '+D.cur+' are ranked.' : '';
+    var e = D.hist[S.K], d = e ? e[0] : D.gate, R = (D.ranks || {})[d] || [], NM = D.names || {}, s = sym(), type = (D.v || {}).type;
+    var all = R.map(function(r, i){ var n = NM[r[0]] || [r[0], '']; return { id:r[0], name:n[0], type:n[1], lv:r[1], sm:r[2], k:i+1 }; });
+    all.forEach(function(r, i){ if(i && r.lv === all[i-1].lv) r.k = all[i-1].k; });
+    var show = rkAll ? all : all.filter(function(r){ return r.type === type; });
     if(!show.length){ $('vnRk').innerHTML = '<p class="tp-note">No vendor is ranked in '+esc(D.cur)+' this week.</p>'; return; }
-    var m = 0; show.forEach(function(r){ m = Math.max(m, Math.abs(Math.log(r[3]/100))); }); m = Math.max(m, Math.log(1.25)) * 1.08;
+    var m = 0; show.forEach(function(r){ m = Math.max(m, Math.abs(Math.log(r.lv/100))); }); m = Math.max(m, Math.log(1.25)) * 1.08;
     function X(v){ return 50 + Math.log(v/100) / m * 50; }
-    $('vnRk').innerHTML = '<div class="vn-rr vn-rax" aria-hidden="true"><span></span><span></span><span class="tr"><i class="lo">Cheaper than the market</i><i class="z" style="left:50%">'+s+'100</i><i class="hi">More expensive</i></span><span></span></div>'
-      + show.map(function(r, i){ var on = r[0] === V.id, x = X(r[3]), a = Math.min(50, x), b = Math.abs(x - 50);
-        return '<div class="vn-rr'+(on ? ' on' : '')+'" role="listitem" tabindex="0" data-id="'+esc(r[0])+'"><span class="k">'+(rkAll ? r[5] : i+1)+'</span><span class="n"><b>'+esc(r[1])+'</b><em>'+esc(channel(r[2]))+' · '+int(r[4])+' shared</em></span>'
-          + '<span class="tr"><i class="z" style="left:50%"></i><b style="left:'+a.toFixed(2)+'%;width:'+Math.max(0.4, b).toFixed(2)+'%"></b></span><span class="v">'+lv(r[3], s)+'</span></div>'; }).join('');
+    $('vnRk').innerHTML = '<div class="vn-rr vn-rax" aria-hidden="true"><span></span><span class="n"><span class="tp-lbl">Vendor</span></span><span class="tr"><i class="lo">Cheaper than the market</i><i class="z" style="left:50%">'+s+'100</i><i class="hi">More expensive</i></span><span class="v tp-lbl">Per '+s+'100</span></div>'
+      + show.map(function(r, i){ var on = r.id === V.id, x = X(r.lv), a = Math.min(50, x), w = Math.abs(x - 50);
+        return '<div class="vn-rr'+(on ? ' on' : '')+(BY[r.id] ? '' : ' x')+'" role="listitem"'+(BY[r.id] ? ' tabindex="0"' : '')+' data-id="'+esc(r.id)+'"><span class="k">'+(rkAll ? r.k : i+1)+'</span><span class="n"><b>'+esc(r.name)+'</b><em>'+esc(channel(r.type))+' · '+int(r.sm)+' shared</em></span>'
+          + '<span class="tr"><i class="z" style="left:50%"></i><b style="left:'+a.toFixed(2)+'%;width:'+Math.max(0.4, w).toFixed(2)+'%"></b></span><span class="v">'+lv(r.lv, s)+'</span></div>'; }).join('');
   }
   function h2h(){
     var H = D.h2h, n = nm(V), s = sym();
-    $('vnHhN').textContent = H.length ? 'The vendors that sell the most of the same models, compared price by price this week' : '';
     if(!H.length){ $('vnHh').innerHTML = '<tbody><tr><td class="tp-note">No other vendor in '+esc(D.cur)+' sells the same models.</td></tr></tbody>'; return; }
     $('vnHh').innerHTML = '<thead><tr class="tp-hc"><th>Vendor</th><th class="r">Models in common</th><th class="r">'+esc(n)+' cheaper</th><th class="r">Same price</th><th class="r">'+esc(n)+' higher</th><th class="r vn-wl">'+esc(n)+' per '+s+'100 there</th></tr></thead><tbody>'
       + H.map(function(r){ var t = r[5] + r[6] + r[7];
@@ -1446,11 +1469,8 @@ var VN = (function(){
   }
   /* The week: every model against the market on each leg; the selected leg sorts on phones. */
   function week(){
-    $('vnWkT').textContent = 'Week of '+ldate(D.gate);
     var legs = LEGS.filter(function(l){ return D.week.some(function(w){ return w[4][l[0]]; }); });
     if(!legs.some(function(l){ return l[0] === leg; })) leg = legs.length ? legs[legs.length-1][0] : 'Output';
-    $('vnLeg').innerHTML = legs.map(function(l){ return '<button type="button" class="as-vt-b" data-l="'+esc(l[0])+'" aria-selected="'+(l[0] === leg)+'">'+l[1]+'</button>'; }).join('');
-    $('vnLeg').parentNode.hidden = !PHONE.matches;
     var LV = PHONE.matches ? legs.filter(function(l){ return l[0] === leg; }) : legs, N = 1 + LV.length*4;
     function on(l){ return PHONE.matches || l === 'Output' ? ' on' : ' off'; }
     var sh = D.week.filter(function(w){ return w[3] > 1; }), solo = D.week.filter(function(w){ return w[3] <= 1; }), lim = more.wk ? sh.length : 15;
@@ -1473,7 +1493,6 @@ var VN = (function(){
   }
   function tape(){
     var T = D.tape, lim = more.tp ? T.length : 10, ph = PHONE.matches;
-    $('vnTpN').textContent = T.length ? int(T.length)+' changes since '+ldate(D.first)+': '+D.cuts+' cuts, '+D.rises+' rises. New listings are not counted.' : '';
     if(!T.length){ $('vnTp').innerHTML = '<tbody><tr><td class="tp-note">No price change since this vendor was first priced, '+esc(ldate(D.first))+'.</td></tr></tbody>'; return; }
     $('vnTp').innerHTML = '<thead><tr class="tp-hc">'+(ph ? '<th>Model</th><th class="r">Price</th><th class="r">Change</th>' : '<th class="vn-w1">Week</th><th>Model</th><th class="vn-w2">Leg</th><th class="r vn-w3">Price</th><th class="r vn-w4">Change</th><th class="r vn-w5">Vs median now</th>')+'</tr></thead><tbody>'
       + T.slice(0, lim).map(function(t){ var c = (t[6]/t[5]-1)*100, p = '<span class="tp-was">'+esc(px(t[5]))+'</span>'+esc(px(t[6])), u = t[4] && t[4] !== 'per 1,000 tokens' ? ' · '+t[4] : '';
@@ -1483,7 +1502,6 @@ var VN = (function(){
   }
   function ix(){
     var I = D.ix, ph = PHONE.matches;
-    $('vnIxN').textContent = I.length ? 'Week of '+ldate(D.ixd)+' · rank among the vendors in each basket; only source counts models no other vendor in the basket sells' : '';
     if(!I.length){ $('vnIx').innerHTML = '<tbody><tr><td class="tp-note">This vendor has no SKU in a published index this week.</td></tr></tbody>'; return; }
     var mx = Math.max.apply(null, I.map(function(r){ return r[1]/r[2]; }));
     $('vnIx').innerHTML = '<thead><tr class="tp-hc">'+(ph ? '<th>Index</th><th class="r">Share</th><th class="r">Rank</th>' : '<th>Index</th><th class="vn-w6"></th><th class="r vn-w3">Share of SKUs</th><th class="r vn-w4">Rank</th><th class="r vn-w7">SKUs in the basket</th><th class="r vn-w5">Only source</th>')+'</tr></thead><tbody>'
@@ -1492,8 +1510,8 @@ var VN = (function(){
         return '<tr class="pick" tabindex="0" data-ix="'+esc(r[0])+'"><td>'+n+'</td><td class="vn-bc"><span class="vn-bar"><i style="width:'+(sh/mx*100).toFixed(1)+'%"></i></span></td><td class="r on">'+sh.toFixed(1)+'%</td><td class="r"><span class="d">'+r[3]+' of '+r[4]+'</span></td><td class="r"><span class="d">'+int(r[1])+' of '+int(r[2])+'</span></td><td class="r"><span class="d">'+(r[5] ? int(r[5]) : '&mdash;')+'</span></td></tr>'; }).join('')+'</tbody>';
   }
   function foot(){ $('vnSrc').textContent = 'Source: Attic Standard, vendor prices published '+ldate(D.gate)+', each vendor’s lowest list price for each model, compared only with vendors pricing in the same currency, administered with reference to the IOSCO Principles for Financial Benchmarks.'; }
-  function cite(b){ var l = nowL(); if(!D || !l) return;
-    copy(b, 'Attic Standard, '+nm(V)+' price level, week of '+ldate(D.gate)+': '+sym()+Number(l[1]).toFixed(2)+' for every '+sym()+'100 the market charges for the same models'+(l[2] ? ', '+ord(l[2])+' cheapest of '+l[3]+' vendors ranked' : '')+', across '+l[4]+' shared models. atticstandard.com'); }
+  function cite(b){ var l = D && D.hist[S.K]; if(!l) return;
+    copy(b, 'Attic Standard, '+nm(V)+' price level, week of '+ldate(l[0])+': '+sym()+Number(l[1]).toFixed(2)+' for every '+sym()+'100 the market charges for the same models'+(l[2] ? ', '+ord(l[2])+' cheapest of '+l[3]+' vendors ranked' : '')+', across '+l[4]+' shared models. atticstandard.com'); }
 
   function start(){
     waiting($('vnMsg'));
@@ -1517,13 +1535,21 @@ var VN = (function(){
     $('vnPin').addEventListener('click', function(){ if(V) togglePin(V.id); });
     $('vnCg').addEventListener('click', function(e){ var b = e.target.closest('[data-ix]'); if(!b) return; show('indexes', true); IX.pick(b.dataset.ix); });
     $('vnIx').addEventListener('click', function(e){ var b = e.target.closest('[data-ix]'); if(!b) return; show('indexes', true); IX.pick(b.dataset.ix); });
-    $('vnRkF').addEventListener('click', function(e){ var b = e.target.closest('[data-r]'); if(!b) return; rkAll = b.dataset.r === 'all'; ranking(); });
     function go(e){ var r = e.target.closest('[data-id]'); if(!r || !BY[r.dataset.id] || r.dataset.id === V.id) return; pick(r.dataset.id); var t = $('vnPins'); window.scrollTo(0, Math.max(0, window.pageYOffset + t.getBoundingClientRect().top - 140)); }
     ['vnRk', 'vnHh'].forEach(function(id){ $(id).addEventListener('click', go); $(id).addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(e); } }); });
-    $('vnLeg').addEventListener('click', function(e){ var b = e.target.closest('[data-l]'); if(!b) return; leg = b.dataset.l; week(); });
+    $('vnTab').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if(!b || b.dataset.t === S.tab) return; S.tab = b.dataset.t; try{ localStorage.setItem('atVnTab', S.tab); }catch(x){} table(); });
+    $('vnSub').addEventListener('click', function(e){ var b = e.target.closest('[data-r],[data-l]'); if(!b) return; if(b.dataset.r) rkAll = b.dataset.r === 'all'; else leg = b.dataset.l; table(); });
     ['vnT', 'vnTp'].forEach(function(id){ $(id).addEventListener('click', function(e){ var b = e.target.closest('[data-more]'); if(!b) return; more[b.dataset.more] = !more[b.dataset.more]; if(id === 'vnT') week(); else tape(); }); });
-    hover($('vnHistW'), $('vnHist'), function(p){ var e = p.e; return '<div class="t">Week of '+ldate(e[0])+'</div>Price level <b>'+lv(e[1])+'</b><br><span class="t">'+(e[2] ? ord(e[2])+' cheapest of '+e[3] : 'Not ranked')+' · '+int(e[4])+' shared models</span>'; });
-    if(PHONE.addEventListener) PHONE.addEventListener('change', function(){ if(D){ week(); tape(); ix(); } });
+    $('vnTiles').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b || b.dataset.m === S.m) return; S.m = b.dataset.m; tiles(); chart(); });
+    $('vnPrev').addEventListener('click', function(){ pickWeek(S.K-1); });
+    $('vnNext').addEventListener('click', function(){ pickWeek(S.K+1); });
+    hover($('vnChW'), $('vnCh'), function(p){ var e = p.e; return '<div class="t">Week of '+ldate(e[0])+'</div>Price level <b>'+lv(e[1])+'</b><br>'+(e[2] ? ord(e[2])+' cheapest of '+e[3] : 'Not ranked')+'<br><span class="t">'+int(e[4])+' shared models'+(p.i === S.K ? ', selected' : ', select to rank that week')+'</span>'; });
+    $('vnChW').addEventListener('click', function(e){ var G = $('vnCh')._geo; if(!G) return; var r = $('vnCh').getBoundingClientRect(), f = (e.clientX - r.left)/r.width, best = null, bd = 1e9;
+      G.pts.forEach(function(p){ var x = Math.abs(p.f - f); if(x < bd){ bd = x; best = p; } }); if(best) pickWeek(best.i); });
+    $('vnChW').tabIndex = 0; $('vnChW').setAttribute('aria-label', 'Chart. Use the left and right arrow keys to choose a week.');
+    $('vnChW').addEventListener('keydown', function(e){ if(!D || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); pickWeek(S.K + (e.key === 'ArrowRight' ? 1 : -1)); });
+    try{ var t0 = localStorage.getItem('atVnTab'); if(TABS.some(function(t){ return t[0] === t0; })) S.tab = t0; }catch(x){}
+    if(PHONE.addEventListener) PHONE.addEventListener('change', function(){ if(D) table(); });
     $('vnCite').addEventListener('click', function(){ cite(this); });
     if(!sb){ message($('vnMsg'), 'Vendors load once you are logged in.'); return; }
     sb.rpc('terminal_vendor_list').then(function(r){ if(r.error) throw r.error; L = r.data || [];
