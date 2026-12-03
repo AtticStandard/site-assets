@@ -724,6 +724,7 @@ html.tp-page .as-nav a.tp-nv{cursor:pointer}
   .vn-rk th.vn-wk{width:32px}.vn-rk th.vn-wb{width:34%}
   .vn-rk td.vn-bc,.vn-rk th.vn-wb{padding-left:var(--s3);padding-right:var(--s3)}
   .vn-ax i:not(.z){display:none}
+  .vn-rk .vn-tr,.vn-rk .vn-ax{min-width:96px}
   .vn-ld{min-width:0}
   #vnHh{min-width:520px}
   .vn-ld td.r{white-space:nowrap}
