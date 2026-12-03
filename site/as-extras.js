@@ -49,12 +49,12 @@
   }
   /* December 3, 2026: the Terminal moved from /premium to /terminal and its product page from /terminal to
      /access. Links to /premium (older code, bookmarks in the account menu) open the Terminal and are marked
-     as such; every other link to /terminal outside the Terminal itself is a link to the product page and
-     goes to /access. A visitor who reaches /terminal without a session is sent to /access by the gate. */
+     as such; every other link to /terminal, the menu and footer included on the Terminal itself, is a link
+     to the product page and goes to /access. A visitor who reaches /terminal without a session is sent to /access by the gate. */
   var APP = /^\/(terminal|premium)\/?$/.test(location.pathname);
   function fixLinks(root){
     (root || document).querySelectorAll('a[href="/premium"]').forEach(function(a){ a.setAttribute('href', '/terminal'); a.setAttribute('data-app', ''); });
-    if(!APP) (root || document).querySelectorAll('a[href="/terminal"]:not([data-app])').forEach(function(a){ a.setAttribute('href', '/access'); });
+    (root || document).querySelectorAll('a[href="/terminal"]:not([data-app])').forEach(function(a){ a.setAttribute('href', '/access'); });
     if(/^\/access\/?$/.test(location.pathname)) document.querySelectorAll('.as-nav a[href="/access"], #navDropdown a[href="/access"]').forEach(function(x){ x.setAttribute('aria-current', 'page'); });
     (root || document).querySelectorAll('a[href^="/?index="]').forEach(function(a){ a.setAttribute('href', '/indexes' + a.getAttribute('href').slice(1)); });
     (root || document).querySelectorAll('a[href="/#pricing"]').forEach(function(a){ a.setAttribute('href', '/access'); });
