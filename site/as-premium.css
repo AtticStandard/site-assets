@@ -721,10 +721,12 @@ html.tp-page .as-nav a.tp-nv{cursor:pointer}
   .vn-tb{flex-direction:column;align-items:stretch}
   .vn-tb .as-vt{align-self:flex-start}
   .vn-xs{display:none}
-  .vn-rk th.vn-wk{width:32px}.vn-rk th.vn-wb{width:34%}
+  .vn-rk th.vn-wb{width:34%}
   .vn-rk td.vn-bc,.vn-rk th.vn-wb{padding-left:var(--s3);padding-right:var(--s3)}
   .vn-ax i:not(.z){display:none}
-  .vn-rk .vn-tr,.vn-rk .vn-ax{min-width:96px}
+  .vn-rk .vn-tr,.vn-rk .vn-ax{min-width:64px}
+  .vn-rk .tp-mn em{display:none}
+  .vn-rk th.vn-wk{width:24px}
   .vn-ld{min-width:0}
   #vnHh{min-width:520px}
   .vn-ld td.r{white-space:nowrap}
