@@ -40,7 +40,7 @@
     /* The Terminal comes before the Clause wherever both are listed: the way in first, then the
        contract it leads to (November 27, 2026). */
     [n, d, document.querySelector('.atom-footer-group a[href="/clause"]') && document.querySelector('.atom-footer-group a[href="/clause"]').parentNode].forEach(function(box){
-      var t = box && box.querySelector('a[href="/access"]'), c = box && box.querySelector('a[href="/clause"]');
+      var t = box && box.querySelector('a[href="/access"], a[href="/terminal"]'), c = box && box.querySelector('a[href="/clause"]');
       if(t && c && t.parentNode === c.parentNode && (c.compareDocumentPosition(t) & 4)) c.parentNode.insertBefore(t, c);
     });
     [['/indexes', /^\/indexes\/?$/], ['/access', /^\/access\/?$/]].forEach(function(r){
@@ -121,7 +121,7 @@
   }
   function tidy(){ noMcp(); fixLinks(); months(); zeros(); rails(); }
   function start(){
-    fixLinks(); nav(); tidy();
+    nav(); tidy();
     var t = 0; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(tidy, 120); }).observe(document.body, { childList:true, subtree:true });
     var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ months(); scrollers(); }, 300); });
     setTimeout(scrollers, 1500); setTimeout(scrollers, 5000);
