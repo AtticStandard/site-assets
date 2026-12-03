@@ -245,7 +245,7 @@ var IX = (function(){
   var BEH = [['Price Dispersion', 'Gap between the 25th and 75th percentile, as a multiple of the median price', 0, '×'],
     ['Vendor Concentration', 'Share of this index’s SKUs held by its largest single vendor', 1, '%'],
     ['Repricing Incidence', 'Share of SKUs priced now and 12 weeks ago that made a lasting price change', 2, '%'],
-    ['Index Volatility', 'Standard deviation of the index’s weekly change, trailing 12 weeks', 3, '%']];
+    ['Index Volatility', 'Standard deviation of the index’s week-on-week change, trailing 12 weeks', 3, '%']];
   var L = [], BY = {}, cur = null, D = null, reqN = 0, cache = {}, inflight = {}, famLast = {};
   var S = { bk:'all', leg:'output', mode:'lv', K:null, open:null, all:false };
 
@@ -741,7 +741,7 @@ var CS = (function(){
     if(single) D.months.some(function(m, i){ var a = m.L[D.legs[0]].limit_applied; if(a === 'floor' || a === 'cap'){ li = i; return true; } return false; });
     var S = { fx:fx, months:D.months.map(function(m){ return m.ym; }), pay:D.months.map(function(m){ return m.ix; }),
       unl:li >= 0 ? D.months.map(function(m){ var r = m.L[D.legs[0]]; return r.limit_applied ? num(r.index_level) : null; }) : null, lim:li >= 0 ? D.months[li].L[D.legs[0]].limit_applied : null,
-      gate:GATE, from:mon(D.months[0].ym), min:!!(c.terms && c.terms.commitment === 'minimum_spend') };
+      gate:GATE, yAxis:true, from:mon(D.months[0].ym), min:!!(c.terms && c.terms.commitment === 'minimum_spend') };
     mount(box, function(){ var r = ac.contract(S); ac.legend($('csLg'), r.legend); return r.svg; });
   }
   /* The weekly index on the contract base and the monthly settled level, floor and cap dashed; the month on
@@ -1246,4 +1246,26 @@ MO.start = function(){ ready.then(_start.models); };
 IX.start = function(){ ready.then(_start.indexes); };
 function go(){ if($('atomTP')) return; masthead(); shell(); ready.then(function(){ PINS.start(); }); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* ── December 3, 2026, phones: each table's unit note on its own line above the table, and the contract
+   table's two column groups spanning the columns that stay (the Signed columns give way). ── */
+(function(){
+  var MQ = window.matchMedia ? window.matchMedia('(max-width:767px)') : { matches:false }, tm = null;
+  function fix(){
+    [].forEach.call(document.querySelectorAll('.tp-ld'), function(t){
+      var th = t.querySelector('th.tp-unit'), wrap = t.closest('.tp-tw');
+      if(th && wrap && wrap.parentNode){
+        var p = wrap.previousElementSibling;
+        if(!p || !p.classList.contains('tp-unitm')){ p = document.createElement('p'); p.className = 'tp-unitm'; wrap.parentNode.insertBefore(p, wrap); }
+        if(p.textContent !== th.textContent) p.textContent = th.textContent;
+      }
+      if(t.classList.contains('n2') && t.closest('#tpContracts')){
+        [].forEach.call(t.querySelectorAll('tr.tp-hg th.tp-lgh'), function(h){ var n = MQ.matches ? 2 : 3; if(h.colSpan !== n) h.colSpan = n; });
+      }
+    });
+  }
+  function soon(){ clearTimeout(tm); tm = setTimeout(fix, 60); }
+  function start(){ fix(); if(window.MutationObserver) new MutationObserver(soon).observe(document.body, { childList:true, subtree:true }); if(MQ.addEventListener) MQ.addEventListener('change', fix); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

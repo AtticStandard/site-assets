@@ -652,3 +652,21 @@ html.tp-page .as-nav a.tp-nv{cursor:pointer}
 #tpContracts .tp-ixh{border-top:0;padding-top:0}
 #csTiles .tp-c3{flex-wrap:nowrap}#csTiles .tp-c3 .tp-lbl,#csTiles .tp-c3>span{white-space:nowrap}
 @media (max-width:767px){.tp-ld.n2{min-width:600px}}
+
+/* ── December 3, 2026: one type scale with the rest of the site ──
+   Every small capital label at the 11px label size (pinned and contract cards, change periods, the
+   behavior bars, table heads, the New badge, bar scales and codes), the panel figures at the 24px
+   figure size. On phones the three panels stack instead of scrolling sideways, each table's unit note
+   sits on its own line above the table, and the contract table drops its two Signed columns so it fits
+   the screen (both stay in the tiles above and on wider screens). */
+.tp-pk,.tp-bl .k,.tp-c3 .tp-lbl,.tp-ld th{font-size:11px;letter-spacing:var(--ls-label)}
+.tp-sc,.tp-cd2,.tp-nw{font-size:11px}
+.tp-lv{font-size:24px}
+.tp-unitm{display:none}
+@media (max-width:767px){
+  .tp-tiles,.tp-tiles.n1,.tp-tiles.n2,.tp-tiles.n3{grid-template-columns:minmax(0,1fr) !important;grid-auto-flow:row !important;grid-auto-columns:auto !important;overflow:visible !important;scroll-snap-type:none !important;padding-bottom:0 !important;gap:var(--s2)}
+  .tp-unitm{display:block;margin:0 0 var(--s3);font-size:12px;line-height:1.5;color:var(--l4);text-wrap:pretty}
+  .tp-ld .tp-hg th.tp-unit{font-size:0;color:transparent}
+  #tpContracts .tp-ld.n2{min-width:0}
+  #tpContracts .tp-ld.n2 tr:not(.tp-hg)>:nth-child(4),#tpContracts .tp-ld.n2 tr:not(.tp-hg)>:nth-child(7){display:none}
+}

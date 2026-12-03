@@ -11,6 +11,7 @@
     [/Read the Weekly Assessment/g, 'Read the weekly assessment'],
     [/We compute every measure (?:each week|at each publication) from/g, 'Attic Standard computes every measure at each publication from'],
     [/priced per token\b/g, 'priced per 1,000 tokens'],
+    [/weekly change, trailing 12 weeks/g, 'week-on-week change, trailing 12 weeks'],
     [/History builds each week\./g, 'History builds with each publication.'],
     [/compare this week(?:’|')s basket with/g, 'compare the current basket with'],
     [/what the market charges this week,/g, 'what the market charges now,'],

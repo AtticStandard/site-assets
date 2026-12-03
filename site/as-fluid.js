@@ -112,7 +112,9 @@
   function usd(n){ return '$' + Math.round(Number(n)).toLocaleString('en-US'); }
   var LONGM = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   C.contract = function(S){
-    var c = C, fx = +S.fx, AX = C.axis('2026-05-04', S.gate), i;
+    /* December 3, 2026: the axis opens on the contract's first settled month (S.start overrides), not on
+       May for every contract, so no empty month leads the chart. */
+    var c = C, fx = +S.fx, AX = C.axis(S.start || fmon(S.months[0]), S.gate), i;
     var pc = S.pay.map(function(p){ return p / fx * 100; }), un = (S.unl || []).filter(function(u){ return u != null; });
     var lo = Math.min.apply(null, [97].concat(pc.map(function(v){ return v - 1.5; }), un.map(function(u){ return u - 1.5; })));
     var hi = Math.max.apply(null, [100].concat(pc, un));
@@ -129,8 +131,16 @@
     var path = pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1]; }).join(' ');
     /* The fixed price runs only across the settled months, the same span as the gold area, so no
        grey line runs on past the last settlement (November 17, 2026). */
-    g.push('<line x1="' + pts[0][0].toFixed(1) + '" x2="' + pts[pts.length - 1][0].toFixed(1) + '" y1="' + Y(fx) + '" y2="' + Y(fx) + '" class="as-s-hist" stroke-width="1.5"></line>');
-    g.push('<polygon points="' + pts[0][0].toFixed(1) + ',' + Y(fx) + ' ' + path + ' ' + pts[pts.length - 1][0].toFixed(1) + ',' + Y(fx) + '" style="fill: var(--gold); fill-opacity: .12"></polygon>');
+    /* December 3, 2026: the fixed price at signing is a dashed line with no shading under it, as on the
+       homepage and the Clause page. With S.yAxis the monthly bill is read off a dollar scale on the left,
+       as the index and model charts are. */
+    if(S.yAxis){
+      var dlo = lo * fx / 100, dhi = hi * fx / 100, raw = (dhi - dlo) / 3, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), rr = raw / mag;
+      var st = (rr < 1.5 ? 1 : rr < 3 ? 2 : rr < 7 ? 5 : 10) * mag, fmt = function(v){ return v >= 1e6 ? '$' + (v / 1e6).toFixed(v % 1e6 ? 2 : 0) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : usd(v); };
+      for(var tv = Math.ceil(dlo / st) * st; tv <= dhi + st * 1e-9; tv += st){ var ty = Y(tv); if(ty < c.PT || ty > c.PB) continue;
+        if(c.rule) g.push(c.rule(ty, { cls:'as-s-grid' })); g.push(c.text(c.X0, ty - 4, fmt(tv), { cls:'as-f-l4', size:10 })); }
+    }
+    g.push('<line x1="' + pts[0][0].toFixed(1) + '" x2="' + pts[pts.length - 1][0].toFixed(1) + '" y1="' + Y(fx) + '" y2="' + Y(fx) + '" style="stroke: var(--series-history)" stroke-width="1.5" stroke-dasharray="3 3"></line>');
     var lg = [];
     if(S.unl){
       var up = [];
@@ -144,7 +154,7 @@
     /* The legend names the lines only, in the words of the homepage Simulated contracts (November 30, 2026:
        one set of words site-wide: bill under the Clause, fixed price at signing). */
     lg.push({ k:'line', c:'var(--gold)', n:S.min ? 'Usage at the index price' : 'Bill under the Clause' });
-    lg.push({ k:'line', c:'var(--series-history)', n:'Fixed price at signing' });
+    lg.push({ k:'dash', c:'var(--series-history)', n:'Fixed price at signing' });
     if(S.unl){ lg.push({ k:'dash', c:'var(--series)', n:'Without the ' + (S.lim || 'floor') }); }
     var ld = S.gate ? (function(p){ return LONGM[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; })(String(S.gate).split('-')) : '';
     return { legend:lg, svg:c.svg(g.join(''), 'Bills on the simulated contract under the Clause, ' + S.from + ' to ' + ld + ', against the fixed price at signing') };
