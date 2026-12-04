@@ -76,28 +76,40 @@
       d:'Independent reference prices for every segment of the inference market, the basis on which contracts are priced and settled.',
       g:['Index levels for input, cached input and output, measured against a fixed base', 'Spot prices in each segment\u2019s own pricing unit, the opening point for a contract rate', 'The structure behind each index: vendor concentration, price dispersion and repricing', 'The complete record of every index since its base period'],
       w:[['Buyer', 'Establishes the market reference before committing to a term, and measures how far prices have moved since signature.'], ['Vendor', 'Reads the competitive structure of each segment it sells into, including how often rivals reprice.'], ['Advisor', 'Grounds a client\u2019s sourcing strategy in independent market evidence.']],
+      sw:['Index level', 'Market structure'], img2:'indexes-structure.jpg', alt2:'The Terminal view behind the flagship index: its composition by vendor type, price dispersion, vendor concentration, repricing incidence and index volatility',
       img:'indexes-level.jpg', bar:'Terminal \u00b7 Indexes', l:['How to read the inference market', '/primer'],
       alt:'The Terminal view of the flagship index: input and output index levels and the output index by week since December 2025' },
     { id:'tml-t2', n:'Model prices', c:'Model prices', q:'Is the rate on the table in line with what the market charges for the same model?',
       d:'The prevailing market rate for each model across every vendor that sells it, against which any negotiated price can be tested.',
       g:['The market median for each price component, with the range from the lowest to the highest vendor', 'Every vendor listing the model, ranked by price, with plan, unit and source', 'Your own rate positioned against the median and the full vendor range', 'The price record since first listing, with each lasting change dated and measured'],
       w:[['Buyer', 'Tests a quotation against the full market before signature or renewal.'], ['Vendor', 'Sees where its list price sits for every model it sells.'], ['Advisor', 'Benchmarks a client\u2019s proposed terms with figures any counterparty can verify.']],
+      sw:['Market price', 'Your price'], img2:'models-history.jpg', alt2:'The Terminal price record for one model since February 2026: the output market median by week, the range across vendors and a subscriber\u2019s own price as a dashed line against it',
       img:'models-price.jpg', bar:'Terminal \u00b7 Models', l:null,
       alt:'The Terminal view of one model: the market median for input, cached input and output, and the range from the lowest to the highest vendor by week' },
     { id:'tml-t3', n:'Vendor positioning', c:'Vendor positioning', q:'How does each vendor price against the market across its whole catalog, and how has that position changed?',
       d:'Each vendor\u2019s price level relative to the market, measured across comparable models to inform sourcing and renewal decisions.',
       g:['Price level: what the vendor charges for every $100 the market charges for the same models', 'Rank among vendors with ten or more comparable models', 'The price level over time, from the vendor\u2019s first indexed week', 'The vendor record: models, SKUs, price changes and index membership'],
       w:[['Buyer', 'Compares vendors on price across a portfolio of models, rather than one list price at a time.'], ['Vendor', 'Measures its competitive position against the market and the effect of each repricing.'], ['Advisor', 'Supports vendor selection and renewal recommendations with an independent measure.']],
+      sw:['Price level', 'Model prices'], img2:'vendors-models.jpg', alt2:'The Terminal vendor record, the vendor\u2019s name left out: its price for each model it lists, its rank among the vendors that list the model and its distance from the market median',
       img:'vendors-level.jpg', bar:'Terminal \u00b7 Vendors', l:null,
       alt:'The Terminal view of one vendor, its name left out: its price level against the market, its rank among vendors and its price level by week since December 2025' },
     { id:'tml-t4', n:'Contract settlement', c:'Contract settlement', q:'What does each bill come to under the Clause, and how does it compare with the fixed price agreed at signing?',
       d:'Index-linked settlement for contracts priced under the Clause, with buyer and vendor working from a single, verifiable set of figures.',
       g:['Settled value against signed value, for each month and for the contract to date', 'Each price component beside its index level, with the floor and cap applied', 'The bill under the Clause against the fixed price at signing', 'Contract terms and the share of the term settled'],
       w:[['Buyer', 'Verifies each invoice against the published index before payment.'], ['Vendor', 'Invoices from the same published figure the buyer sees.'], ['Advisor', 'Demonstrates how a drafted clause settles in practice, month by month.']],
+      sw:['Bill', 'Settlement'], img2:'contracts-month.jpg', alt2:'The Terminal settlement table for November 2026: the five simulated contracts, then each model\u2019s settled and signed price on every leg, its share of the commitment and the month\u2019s value against the signed value',
       img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
       alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  var SWCSS = '.tml-tbar{height:auto;min-height:14px}.tml-sw{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
+    + '.tml-sw button{all:unset;box-sizing:border-box;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:5px 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
+    + '.tml-sw button:hover{color:var(--l2)}.tml-sw button[aria-pressed="true"]{color:var(--l1);background:var(--surface-hover,rgba(255,255,255,.06))}'
+    + '.tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
+    + '.tml-scr{position:relative}.tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.tml-scr img.on{opacity:1;position:relative}'
+    + '@media (prefers-reduced-motion:reduce){.tml-scr img{transition:none}}';
+  function swStyles(){ if(document.getElementById('tmlSwCss')) return; var st = document.createElement('style'); st.id = 'tmlSwCss'; st.textContent = SWCSS; document.head.appendChild(st); }
   function sections(){
+    swStyles();
     var o = $('tml-o'), sub = $('tml-s'); if(!o || !sub || !SRC || $('tml-t1')) return;
     var IMG = SRC.replace(/\/site\/[^\/]*$/, '/site/img/terminal/'), host = sub.parentNode;
     TABS.forEach(function(t, i){
@@ -106,8 +118,17 @@
         + '<p class="tml-lbl tml-sl">In this view</p><ul class="tml-gets">' + t.g.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
         + '<p class="tml-lbl tml-sl">Used by</p><div class="tml-wu">' + t.w.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join('') + '</div>'
         + (t.l ? '<a class="tml-more" href="' + t.l[1] + '">' + esc(t.l[0]) + ' →</a>' : '') + '</div>'
-        + '<figure class="tml-tf"><div class="tml-tbar" aria-hidden="true"><i></i><i></i><i></i></div><div class="tml-scr"><img src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></div></figure>';
+        /* Two screens per view (December 4, 2026): the view itself, then one layer beneath it, picked with a
+           switch in the window bar; nothing rotates on its own. */
+        + '<figure class="tml-tf"><div class="tml-tbar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'
+        + '<span class="tml-sw" role="group" aria-label="Screen">' + t.sw.map(function(x, j){ return '<button type="button" data-j="' + j + '" aria-pressed="' + (j ? 'false' : 'true') + '">' + esc(x) + '</button>'; }).join('') + '</span></div>'
+        + '<div class="tml-scr"><img class="on" src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async">'
+        + '<img src="' + IMG + t.img2 + '" alt="' + esc(t.alt2) + '" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async"></div></figure>';
       host.insertBefore(s, sub);
+      var sw = s.querySelector('.tml-sw'), ims = [].slice.call(s.querySelectorAll('.tml-scr img'));
+      sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; var j = +b.getAttribute('data-j');
+        [].slice.call(sw.querySelectorAll('button')).forEach(function(x, n){ x.setAttribute('aria-pressed', n === j ? 'true' : 'false'); });
+        ims.forEach(function(m, n){ var on = n === j; m.classList.toggle('on', on); if(on){ m.removeAttribute('aria-hidden'); m.loading = 'eager'; } else m.setAttribute('aria-hidden', 'true'); }); });
     });
     [o, $('tml-i')].forEach(function(e){ if(e) e.parentNode.removeChild(e); });
     var nav = TABS.map(function(t){ return [t.id, t.c]; }).concat([['tml-s', 'Subscription']]);
