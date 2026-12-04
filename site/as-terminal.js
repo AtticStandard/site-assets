@@ -101,8 +101,8 @@
       img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
       alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-  var SWCSS = '.tml-tbar{height:auto;min-height:14px}.tml-sw{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
-    + '.tml-sw button{all:unset;box-sizing:border-box;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:5px 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
+  var SWCSS = '.tml-tbar{height:auto;min-height:14px}.tml-sw{margin-left:auto;display:inline-flex;flex:none;width:max-content;min-width:max-content;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
+    + '.tml-sw button{all:unset;box-sizing:border-box;flex:none;white-space:nowrap;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:5px 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
     + '.tml-sw button:hover{color:var(--l2)}.tml-sw button[aria-pressed="true"]{color:var(--l1);background:var(--surface-hover,rgba(255,255,255,.06))}'
     + '.tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
     + '.tml-scr{position:relative}.tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.tml-scr img.on{opacity:1;position:relative}'
