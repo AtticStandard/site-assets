@@ -75,11 +75,12 @@ function hover(wrap, box, tipFor){
 function mount(box, draw){ var c = C(); if(c && c.mount) c.mount(box, draw); else if(c) box.innerHTML = draw(); }
 
 /* ═══ SHELL ═══ */
+/* Views run from the market to the contract: Indexes, Models, Vendors, Contracts (December 4, 2026). */
 var DASH = [
   { key:'indexes', label:'Indexes', el:'tpIndexes' },
   { key:'models', label:'Models', el:'tpPricing' },
-  { key:'contracts', label:'Contracts', el:'tpContracts' },
-  { key:'vendors', label:'Vendors', el:'tpVendors' }];
+  { key:'vendors', label:'Vendors', el:'tpVendors' },
+  { key:'contracts', label:'Contracts', el:'tpContracts' }];
 var ALIAS = { clause:'contracts', value:'models', pricing:'models', index:'indexes' };
 var cur = null, started = {};
 
@@ -87,7 +88,7 @@ function shell(){
   var h = '<div class="tp" id="atomTP">'
   + '<h1 class="tp-vh">Terminal</h1>'
   + '<div class="tp-bar" id="tpBar"><div class="as-vt" role="tablist" aria-label="Terminal dashboards" id="tpTabs"></div></div>'
-  + indexesHTML() + pricingHTML() + contractsHTML() + vendorsHTML() + '</div>';
+  + indexesHTML() + pricingHTML() + vendorsHTML() + contractsHTML() + '</div>';
   var d = document.createElement('div'); d.innerHTML = h; ROOT = d.firstChild;
   document.body.insertBefore(ROOT, document.body.firstChild);
   var row = $('tpTabs');

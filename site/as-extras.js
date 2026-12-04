@@ -37,11 +37,11 @@
     var pr = n && n.querySelector('a[href="/#pricing"]');
     if(pr){ pr.href = '/access'; pr.textContent = 'Terminal'; }
     var dp = d && d.querySelector('a[href="/#pricing"]'); if(dp) dp.remove();
-    /* The Terminal comes before the Clause wherever both are listed: the way in first, then the
-       contract it leads to (November 27, 2026). */
+    /* The Clause comes before the Terminal wherever both are listed: the contract first, then the
+       Terminal that follows it, next to the sign-in (December 4, 2026; reverses November 27). */
     [n, d, document.querySelector('.atom-footer-group a[href="/clause"]') && document.querySelector('.atom-footer-group a[href="/clause"]').parentNode].forEach(function(box){
       var t = box && box.querySelector('a[href="/access"], a[href="/terminal"]'), c = box && box.querySelector('a[href="/clause"]');
-      if(t && c && t.parentNode === c.parentNode && (c.compareDocumentPosition(t) & 4)) c.parentNode.insertBefore(t, c);
+      if(t && c && t.parentNode === c.parentNode && (t.compareDocumentPosition(c) & 4)) t.parentNode.insertBefore(c, t);
     });
     [['/indexes', /^\/indexes\/?$/], ['/access', /^\/access\/?$/]].forEach(function(r){
       if(r[1].test(location.pathname)) document.querySelectorAll('.as-nav a[href="' + r[0] + '"], #navDropdown a[href="' + r[0] + '"]').forEach(function(x){ x.setAttribute('aria-current', 'page'); });
