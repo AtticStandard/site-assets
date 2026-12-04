@@ -101,11 +101,11 @@
       img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
       alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-  var SWCSS = '.tml-tbar{height:auto;min-height:14px}.tml-sw{margin-left:auto;display:inline-flex;flex:none;width:max-content;min-width:max-content;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
-    + '.tml-sw button{all:unset;box-sizing:border-box;flex:none;white-space:nowrap;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:5px 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
-    + '.tml-sw button:hover{color:var(--l2)}.tml-sw button[aria-pressed="true"]{color:var(--l1);background:var(--surface-hover,rgba(255,255,255,.06))}'
-    + '.tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
-    + '.tml-scr{position:relative}.tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.tml-scr img.on{opacity:1;position:relative}'
+  var SWCSS = '.tml-tf .tml-tbar{height:auto;min-height:24px;margin-top:-4px}.tml-tf .tml-sw{margin-left:auto;display:inline-flex;flex:none;width:max-content;min-width:max-content;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
+    + '.tml-tf .tml-sw button{all:unset;box-sizing:border-box;flex:none;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;height:22px;max-height:none;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:0 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
+    + '.tml-tf .tml-sw button:hover{color:var(--l2)}.tml-tf .tml-sw button[aria-pressed="true"]{color:var(--l1);background:var(--surface-hover,rgba(255,255,255,.06))}'
+    + '.tml-tf .tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
+    + '.tml-tf .tml-scr{position:relative}.tml-tf .tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.tml-tf .tml-scr img.on{opacity:1;position:relative}'
     + '@media (prefers-reduced-motion:reduce){.tml-scr img{transition:none}}';
   function swStyles(){ if(document.getElementById('tmlSwCss')) return; var st = document.createElement('style'); st.id = 'tmlSwCss'; st.textContent = SWCSS; document.head.appendChild(st); }
   function sections(){
