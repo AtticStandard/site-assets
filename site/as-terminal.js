@@ -68,31 +68,34 @@
      The overview list and the pricing intelligence figures leave the page (coverage lives on Coverage). */
   /* Ordered from the market to the contract, as on the homepage. Each section is titled with the view's name,
      its question is the subtitle, and its contents answer it (December 1, 2026); d is the homepage description. */
+  /* December 4, 2026: the four sections follow the Terminal's own views, in its order (Indexes, Models, Vendors,
+     Contracts), with the homepage names and the screens from the November 30, 2026 publication. The wording sets
+     out what each view is for in a pricing decision; the vendor screen leaves out the vendor's name. */
   var TABS = [
-    { id:'tml-t1', n:'Market landscape', c:'Market landscape', q:'Which market segments carry the greatest price risk?',
-      d:'The conditions behind each index: the depth of vendor competition and the stability of prices over time.',
-      g:['Vendor count, by vendor type', 'Price dispersion for the same model', 'Concentration among the largest vendors', 'Repricing frequency and magnitude'],
-      w:[['Buyer', 'Assesses a segment before committing to a longer term.'], ['Vendor', 'Gauges competitive intensity and rivals’ repricing behavior.'], ['Advisor', 'Supports a client’s sourcing decision with market evidence.']],
-      img:'indexes-behavior.jpg', bar:'Terminal · Indexes · Flagship', l:['How to read the inference market', '/primer'],
-      alt:'The Terminal view of one index: its split by vendor type, price dispersion, vendor concentration and repricing' },
-    { id:'tml-t2', n:'Vendor comparison', c:'Vendor comparison', q:'Where does a quoted rate rank in the market for its model?',
-      d:'Every listing for a given model, with your rate positioned among them, ahead of signature or renewal.',
-      g:['Vendors ordered from lowest price', 'Your rate as a marked row', 'Plan, unit, price and source for each listing', 'Model specifications alongside pricing'],
-      w:[['Buyer', 'Tests a quotation against the full market before signature.'], ['Vendor', 'Monitors its price position for each model it sells.'], ['Advisor', 'Benchmarks a client’s proposed terms independently.']],
-      img:'models-vendors.jpg', bar:'Terminal · Models · Vendors', l:null,
-      alt:'The Terminal table for one model: every vendor, lowest price first, with your own price as a marked row among them' },
-    { id:'tml-t3', n:'Pricing history', c:'Pricing history', q:'What is each model’s pricing record?',
-      d:'The market price of each model from first listing to the latest publication, with your rate set against it.',
-      g:['The vendor median, period by period', 'The range from lowest to highest listing', 'The gap between your rate and the median', 'Each lasting price change, dated and measured'],
-      w:[['Buyer', 'Reviews rate performance ahead of renewal.'], ['Vendor', 'Tracks its list price against competing listings.'], ['Advisor', 'Documents price history for a renewal or a dispute.']],
-      img:'models-history.jpg', bar:'Terminal · Models · Price history', l:null,
-      alt:'The Terminal price history for one model: the market price at each publication, the range across vendors and your own price against it' },
-    { id:'tml-t4', n:'Contract tracking and settlement', c:'Contract settlement', q:'Does each period’s bill reflect the published index?',
-      d:'For contracts priced on the Clause, settlement at every billing date, with buyer and vendor working from the same figures.',
-      g:['Settled value against committed value', 'Each price component beside its index level', 'The billing record, against the fixed price agreed at signature', 'Contract terms, and the share of the term elapsed'],
-      w:[['Buyer', 'Verifies each invoice against the index level before payment.'], ['Vendor', 'Issues invoices from the same published figure.'], ['Advisor', 'Demonstrates how a drafted clause settles in practice.']],
-      img:'contracts-settlement.jpg', bar:'Terminal · Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
-      alt:'The Terminal view of a simulated contract on the flagship index: the settled value against the signed value, each part of the price against its index, and each bill against the fixed price at signing' }];
+    { id:'tml-t1', n:'Market benchmarks', c:'Market benchmarks', q:'What is the market price of AI inference in each segment, and how far has it moved since your contract was priced?',
+      d:'Independent reference prices for every segment of the inference market, the basis on which contracts are priced and settled.',
+      g:['Index levels for input, cached input and output, measured against a fixed base', 'Spot prices in each segment\u2019s own pricing unit, the opening point for a contract rate', 'The structure behind each index: vendor concentration, price dispersion and repricing', 'The complete record of every index since its base period'],
+      w:[['Buyer', 'Establishes the market reference before committing to a term, and measures how far prices have moved since signature.'], ['Vendor', 'Reads the competitive structure of each segment it sells into, including how often rivals reprice.'], ['Advisor', 'Grounds a client\u2019s sourcing strategy in independent market evidence.']],
+      img:'indexes-level.jpg', bar:'Terminal \u00b7 Indexes', l:['How to read the inference market', '/primer'],
+      alt:'The Terminal view of the flagship index: input and output index levels and the output index by week since December 2025' },
+    { id:'tml-t2', n:'Model prices', c:'Model prices', q:'Is the rate on the table in line with what the market charges for the same model?',
+      d:'The prevailing market rate for each model across every vendor that sells it, against which any negotiated price can be tested.',
+      g:['The market median for each price component, with the range from the lowest to the highest vendor', 'Every vendor listing the model, ranked by price, with plan, unit and source', 'Your own rate positioned against the median and the full vendor range', 'The price record since first listing, with each lasting change dated and measured'],
+      w:[['Buyer', 'Tests a quotation against the full market before signature or renewal.'], ['Vendor', 'Sees where its list price sits for every model it sells.'], ['Advisor', 'Benchmarks a client\u2019s proposed terms with figures any counterparty can verify.']],
+      img:'models-price.jpg', bar:'Terminal \u00b7 Models', l:null,
+      alt:'The Terminal view of one model: the market median for input, cached input and output, and the range from the lowest to the highest vendor by week' },
+    { id:'tml-t3', n:'Vendor positioning', c:'Vendor positioning', q:'How does each vendor price against the market across its whole catalog, and how has that position changed?',
+      d:'Each vendor\u2019s price level relative to the market, measured across comparable models to inform sourcing and renewal decisions.',
+      g:['Price level: what the vendor charges for every $100 the market charges for the same models', 'Rank among vendors with ten or more comparable models', 'The price level over time, from the vendor\u2019s first indexed week', 'The vendor record: models, SKUs, price changes and index membership'],
+      w:[['Buyer', 'Compares vendors on price across a portfolio of models, rather than one list price at a time.'], ['Vendor', 'Measures its competitive position against the market and the effect of each repricing.'], ['Advisor', 'Supports vendor selection and renewal recommendations with an independent measure.']],
+      img:'vendors-level.jpg', bar:'Terminal \u00b7 Vendors', l:null,
+      alt:'The Terminal view of one vendor, its name left out: its price level against the market, its rank among vendors and its price level by week since December 2025' },
+    { id:'tml-t4', n:'Contract settlement', c:'Contract settlement', q:'What does each bill come to under the Clause, and how does it compare with the fixed price agreed at signing?',
+      d:'Index-linked settlement for contracts priced under the Clause, with buyer and vendor working from a single, verifiable set of figures.',
+      g:['Settled value against signed value, for each month and for the contract to date', 'Each price component beside its index level, with the floor and cap applied', 'The bill under the Clause against the fixed price at signing', 'Contract terms and the share of the term settled'],
+      w:[['Buyer', 'Verifies each invoice against the published index before payment.'], ['Vendor', 'Invoices from the same published figure the buyer sees.'], ['Advisor', 'Demonstrates how a drafted clause settles in practice, month by month.']],
+      img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
+      alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function sections(){
     var o = $('tml-o'), sub = $('tml-s'); if(!o || !sub || !SRC || $('tml-t1')) return;
@@ -116,7 +119,7 @@
     [].slice.call(document.querySelectorAll('.tml-sheet dd')).forEach(function(d){ if(/Procurement, finance/.test(d.textContent)) d.textContent = 'Buyers, vendors and advisors'; });
     var nt = sub.querySelector('.tml-nt'); if(nt) nt.parentNode.removeChild(nt);
     var cov = sub.querySelector('.tml-x:not(.tml-h)');
-    if(cov) cov.textContent = 'Market landscape, vendor comparison, pricing history and contract settlement, with the source cited for every figure';
+    if(cov) cov.textContent = 'Market benchmarks, model prices, vendor positioning and contract settlement, with the source cited for every figure';
   }
   function init(){
     sections(); shot(); pub(); counts(); strip();
