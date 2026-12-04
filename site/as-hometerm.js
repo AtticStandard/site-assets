@@ -18,13 +18,13 @@ var ONECOL = window.matchMedia ? window.matchMedia('(max-width:991px)') : { matc
    a vendor, then contract settlement. The wording stays at the level of what each view is for; the screens are
    from the November 30, 2026 publication, and the vendor view leaves out the vendor's name. */
 var PTS = [
-  { n:'Market benchmarks', d:'Where the price of AI inference stands in each segment of the market, and how it has moved.',
+  { n:'Market benchmarks', d:'Independent reference prices for every segment of the inference market, the basis on which contracts are priced and settled.',
     img:'indexes-level.jpg', t:'Terminal \u00b7 Indexes', alt:'The Terminal view of the flagship index: input and output index levels and the output index by week since December 2025' },
-  { n:'Model prices', d:'The market price of each model across the vendors that sell it, the reference for any rate under negotiation.',
+  { n:'Model prices', d:'The prevailing market rate for each model across every vendor that sells it, against which any negotiated price can be tested.',
     img:'models-price.jpg', t:'Terminal \u00b7 Models', alt:'The Terminal view of one model: the market median for input, cached input and output, and the range from the lowest to the highest vendor by week' },
-  { n:'Vendor positioning', d:'Where each vendor prices against the market, across the models it lists.',
+  { n:'Vendor positioning', d:'Each vendor\u2019s price level relative to the market, measured across comparable models to inform sourcing and renewal decisions.',
     img:'vendors-level.jpg', t:'Terminal \u00b7 Vendors', alt:'The Terminal view of one vendor, its name left out: its price level against the market, its rank among vendors and its price level by week since December 2025' },
-  { n:'Contract settlement', c:1, d:'Contracts priced under the Clause, settled against their index, with buyer and vendor working from the same figures.',
+  { n:'Contract settlement', c:1, d:'Index-linked settlement for contracts priced under the Clause, with buyer and vendor working from a single, verifiable set of figures.',
     img:'contracts-bill.jpg', t:'Terminal \u00b7 Contracts', alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
 
 /* The section's styles, kept with it (homepage only). */
