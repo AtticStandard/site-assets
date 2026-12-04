@@ -101,12 +101,13 @@
       img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
       alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
-  var SWCSS = '.tml-tf .tml-tbar{height:auto;min-height:24px;margin-top:-4px}.tml-tf .tml-sw{margin-left:auto;display:inline-flex;flex:none;width:max-content;min-width:max-content;gap:2px;padding:2px;border:1px solid var(--border);border-radius:6px}'
-    + '.tml-tf .tml-sw button{all:unset;box-sizing:border-box;flex:none;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;height:22px;max-height:none;font-size:11px;font-weight:500;letter-spacing:.4px;line-height:1;padding:0 9px;border-radius:4px;color:var(--l4);transition:color .15s,background .15s}'
-    + '.tml-tf .tml-sw button:hover{color:var(--l2)}.tml-tf .tml-sw button[aria-pressed="true"]{color:var(--l1);background:var(--surface-hover,rgba(255,255,255,.06))}'
-    + '.tml-tf .tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}'
-    + '.tml-tf .tml-scr{position:relative}.tml-tf .tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.tml-tf .tml-scr img.on{opacity:1;position:relative}'
-    + '@media (prefers-reduced-motion:reduce){.tml-scr img{transition:none}}';
+  var SWCSS = '.tml-tf .tml-tbar{height:auto;min-height:14px}.tml-tf .tml-sw{margin-left:auto;display:inline-flex;flex:none;gap:2px}'
+    + '.tml-tf .tml-sw button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%}'
+    + '.tml-tf .tml-sw button::after{content:"";width:7px;height:7px;border-radius:50%;box-sizing:border-box;border:1px solid var(--l1);background:transparent;transition:background .2s}'
+    + '.tml-tf .tml-sw button[aria-pressed="true"]::after{background:var(--l1)}.tml-tf .tml-sw button:hover::after{border-color:var(--l1)}'
+    + '.tml-tf .tml-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:0}'
+    + '.tml-tf .tml-scr{position:relative}.tml-tf .tml-scr img{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}.tml-tf .tml-scr img.on{opacity:1;position:relative}'
+    + '@media (prefers-reduced-motion:reduce){.tml-tf .tml-scr img{transition:none}}';
   function swStyles(){ if(document.getElementById('tmlSwCss')) return; var st = document.createElement('style'); st.id = 'tmlSwCss'; st.textContent = SWCSS; document.head.appendChild(st); }
   function sections(){
     swStyles();
@@ -118,17 +119,24 @@
         + '<p class="tml-lbl tml-sl">In this view</p><ul class="tml-gets">' + t.g.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
         + '<p class="tml-lbl tml-sl">Used by</p><div class="tml-wu">' + t.w.map(function(x){ return '<p><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</p>'; }).join('') + '</div>'
         + (t.l ? '<a class="tml-more" href="' + t.l[1] + '">' + esc(t.l[0]) + ' →</a>' : '') + '</div>'
-        /* Two screens per view (December 4, 2026): the view itself, then one layer beneath it, picked with a
-           switch in the window bar; nothing rotates on its own. */
+        /* Two screens per view (December 4, 2026): the view itself, then one layer beneath it. Two dots at the
+           right of the window bar show which is on, white for the screen shown, an outline for the other; the
+           screens alternate every six seconds while the section is on screen, hovering pauses them, picking a
+           dot stops them there, and nothing moves for readers who ask for reduced motion. */
         + '<figure class="tml-tf"><div class="tml-tbar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'
-        + '<span class="tml-sw" role="group" aria-label="Screen">' + t.sw.map(function(x, j){ return '<button type="button" data-j="' + j + '" aria-pressed="' + (j ? 'false' : 'true') + '">' + esc(x) + '</button>'; }).join('') + '</span></div>'
+        + '<span class="tml-sw" role="group" aria-label="Screens">' + t.sw.map(function(x, j){ return '<button type="button" data-j="' + j + '" aria-pressed="' + (j ? 'false' : 'true') + '" aria-label="' + esc(x) + '" title="' + esc(x) + '"></button>'; }).join('') + '</span></div>'
         + '<div class="tml-scr"><img class="on" src="' + IMG + t.img + '" alt="' + esc(t.alt) + '" width="1600" height="900" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async">'
         + '<img src="' + IMG + t.img2 + '" alt="' + esc(t.alt2) + '" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async"></div></figure>';
       host.insertBefore(s, sub);
-      var sw = s.querySelector('.tml-sw'), ims = [].slice.call(s.querySelectorAll('.tml-scr img'));
-      sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; var j = +b.getAttribute('data-j');
+      var sw = s.querySelector('.tml-sw'), ims = [].slice.call(s.querySelectorAll('.tml-scr img')), fig = s.querySelector('.tml-tf'), cur = 0, seen = false, hold = false;
+      function show(j){ cur = j;
         [].slice.call(sw.querySelectorAll('button')).forEach(function(x, n){ x.setAttribute('aria-pressed', n === j ? 'true' : 'false'); });
-        ims.forEach(function(m, n){ var on = n === j; m.classList.toggle('on', on); if(on){ m.removeAttribute('aria-hidden'); m.loading = 'eager'; } else m.setAttribute('aria-hidden', 'true'); }); });
+        ims.forEach(function(m, n){ var on = n === j; m.classList.toggle('on', on); if(on){ m.removeAttribute('aria-hidden'); m.loading = 'eager'; } else m.setAttribute('aria-hidden', 'true'); }); }
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = still ? null : setInterval(function(){ if(seen && !hold && !document.hidden) show((cur + 1) % ims.length); }, 6000);
+      sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(timer){ clearInterval(timer); timer = null; } show(+b.getAttribute('data-j')); });
+      fig.addEventListener('mouseenter', function(){ hold = true; }); fig.addEventListener('mouseleave', function(){ hold = false; });
+      if(window.IntersectionObserver) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if(seen) ims.forEach(function(m){ m.loading = 'eager'; }); }, { threshold:0.5 }).observe(fig); else seen = true;
     });
     [o, $('tml-i')].forEach(function(e){ if(e) e.parentNode.removeChild(e); });
     var nav = TABS.map(function(t){ return [t.id, t.c]; }).concat([['tml-s', 'Subscription']]);
