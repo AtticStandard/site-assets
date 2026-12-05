@@ -23,7 +23,7 @@
      match a whole text node. */
   var VOICE = {
     '/': [
-      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'Its indexes, built from published vendor rates, are the reference on which AI contracts settle, keeping the agreed price in line with the market.'],
+      ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'It converts official vendor list prices into indexes that buyers and vendors can use to price and settle their contracts.'],
       ['The price of AI inference keeps moving, before and after you buy.', 'The price of AI inference moves continuously, before and after purchase.'],
       ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave a fixed-price contract exposed.'],
       ['The Attic Standard Clause keeps your AI contract at the market price.', 'The Attic Standard Clause keeps an AI contract at the market price.'],
