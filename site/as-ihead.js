@@ -75,12 +75,6 @@
       ['We describe this as alignment rather than compliance', 'Attic Standard describes this as alignment rather than compliance'],
       ['Prices are dated to the Monday of their capture week and published once verified.', 'Prices are dated to the start of their capture week and published once verified.']
     ],
-    '/terms-and-conditions': [
-      ['and provides subscriptions, with access to the Terminal, for contracts priced on those indexes under the Clause.', 'and provides Terminal subscriptions, per seat, and contract subscriptions, with access to the Terminal, for contracts priced on those indexes under the Clause.'],
-      ['Contract subscriptions are billed yearly in advance, together with any setup fee, as set out on the Terminal page.', 'Terminal subscriptions are billed per seat, and contract subscriptions by the commitment stated in the contract, each annually in advance, together with any setup fee, as set out on the Terminal and Clause pages.'],
-      ['stated in the contract, as published on the Terminal page.', 'stated in the contract, as published on the Clause page.'],
-      ['November 11, 2026', 'December 3, 2026', '=']
-    ],
     '/contact': [
       ['Questions about the indexes, the Clause or the Terminal go straight to the people who build them. We reply within one business day.', 'Questions about the indexes, the Clause or the Terminal are answered by the team that builds them, within one business day.']
     ]
