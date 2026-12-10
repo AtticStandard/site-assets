@@ -52,7 +52,7 @@ var FLG = {
 var FFIG = {
   reprice:{ v:'242', d:'(lasting price changes in 12 months)' },
   spread:{ v:'1 in 5', d:'(listings at double the cheapest price)' },
-  drift:{ v:'\u221214.5%', d:'(market price change since May)' } };
+  drift:{ v:'\u221214.5%', d:'(text output price change since May)' } };
 var FTXT = {
   reprice:'Vendors made <strong>242</strong> lasting changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
@@ -341,7 +341,7 @@ if(sp && +sp.ge2 && +sp.listings){
 }
 if(dr && dr.spot_vs_base != null && dr.index_level != null){
   var sv = +dr.spot_vs_base, iv = +dr.index_level - 100;
-  FFIG.drift = { v:(sv < 0 ? '−' : '+') + Math.abs(sv).toFixed(1) + '%', d:'(market price change since May)' };
+  FFIG.drift = { v:(sv < 0 ? '−' : '+') + Math.abs(sv).toFixed(1) + '%', d:'(text output price change since May)' };
   FTXT.drift = 'Since May the median text output price has ' + (sv < 0 ? 'fallen' : 'risen') + ' <strong>' + Math.abs(sv).toFixed(1) + '%</strong>, while the index of models already on sale in May is ' + (iv < 0 ? 'down' : 'up') + ' ' + Math.abs(iv).toFixed(1) + '%.'
     + (sv < iv ? ' The fall came from models launched since, which a contract tied to its May models does not get.' : '');
 }
