@@ -81,7 +81,7 @@
       alt:'The Terminal view of the flagship index: input and output index levels and the output index by week since December 2025' },
     { id:'tml-t2', n:'Model prices', c:'Model prices', q:'Is the rate on the table in line with what the market charges for the same model?',
       d:'The prevailing market rate for each model across every vendor that sells it, against which any negotiated price can be tested.',
-      g:['The market median for each price component, with the range from the lowest to the highest vendor', 'Every vendor listing the model, ranked by price, with plan, unit and source', 'Your own rate positioned against the median and the full vendor range', 'The price record since first listing, with each lasting change dated and measured'],
+      g:['The market median for each price component, with the range from the lowest to the highest vendor', 'Every vendor listing the model, ranked by price, with plan, unit and source', 'Your own rate positioned against the median and the full vendor range', 'The price record since first listing, with each sustained change dated and measured'],
       w:[['Buyer', 'Tests a quotation against the full market before signature or renewal.'], ['Vendor', 'Sees where its list price sits for every model it sells.'], ['Advisor', 'Benchmarks a client\u2019s proposed terms with figures any counterparty can verify.']],
       sw:['Market price', 'Your price'], img2:'models-history.jpg', alt2:'The Terminal price record for one model since February 2026: the output market median by week, the range across vendors and a subscriber\u2019s own price as a dashed line against it',
       img:'models-price.jpg', bar:'Terminal \u00b7 Models', l:null,
