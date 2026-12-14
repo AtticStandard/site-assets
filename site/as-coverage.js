@@ -235,9 +235,9 @@
            the same corner, shrinking only where the tile is too small for it; the name shows in the line under the field on hover, as before. */
         var L = v.logo && v.logo.paths && v.logo.paths.length ? v.logo : null, m = Math.min(bw, bh), x0 = r.x + P, y0 = r.y + P;
         h += '<title>' + esc(v.name) + ', ' + int(v.skus) + ' SKUs</title>';
-        var LS = 18, PD = 8, d = L ? lgDim(L, LS) : null, kt = int(v.skus) + ' SKUs', tw = d ? PD + d.w + 8 + kt.length * 6.1 + PD : 0;
+        var LS = 18, PD = 8, d = L ? lgDim(L, LS) : null, kt = int(v.skus) + ' SKUs', tw = d ? PD + d.w + 7 + kt.length * 5.7 + PD - 2 : 0;
         if(L && bw >= tw + 1 && bh > 44){
-          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="34"/>' + lgSvg(L, x0 + .5 + PD, y0 + .5 + (34 - d.h) / 2, d.w, d.h) + '<text x="' + (x0 + .5 + PD + d.w + 8).toFixed(1) + '" y="' + (y0 + 21.5).toFixed(1) + '" class="cvf-k">' + esc(kt) + '</text>'; }
+          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="34"/>' + lgSvg(L, x0 + .5 + PD, y0 + .5 + (34 - d.h) / 2, d.w, d.h) + '<text x="' + (x0 + .5 + PD + d.w + 7).toFixed(1) + '" y="' + (y0 + 21.5).toFixed(1) + '" class="cvf-k">' + esc(kt) + '</text>'; }
         else if(L && m >= 14){ var pd = m >= 38 ? PD : 3, k = Math.min(1, (bw - 1 - 2 * pd) / d.w, (bh - 1 - 2 * pd) / d.h), lw = d.w * k, lh = d.h * k;
           if(LS * k >= 7){ var bxh = pd === PD ? Math.max(34, lh + 2 * pd) : lh + 2 * pd;
             h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + (lw + 2 * pd).toFixed(1) + '" height="' + bxh.toFixed(1) + '"/>' + lgSvg(L, x0 + .5 + pd, y0 + .5 + (bxh - lh) / 2, lw, lh); } }
