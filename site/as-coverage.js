@@ -82,8 +82,29 @@
     var l = v.logo; if(l && l.paths && l.paths.length) return '<span class="cov-lg"><svg viewBox="' + esc(l.vb || '0 0 24 24') + '" aria-hidden="true">' + l.paths.map(function(p){ return '<path d="' + esc(p.d) + '"' + (p.o != null && p.o < 1 ? ' fill-opacity="' + p.o + '"' : '') + '/>'; }).join('') + '</svg></span>';
     return '<span class="cov-lg">' + esc(String(v.name).replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w[0]; }).join('').toUpperCase()) + '</span>';
   }
-  function lgSvg(l, x, y, sz){
-    return '<svg class="cvf-lg" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="' + esc(l.vb || '0 0 24 24') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + l.paths.map(function(p){ return '<path d="' + esc(p.d) + '"' + (p.o != null && p.o < 1 ? ' fill-opacity="' + p.o + '"' : '') + '/>'; }).join('') + '</svg>';
+  /* Field logos (December 14, 2026): every logo is cropped to its own drawing and given the same visual
+     weight (area-normalized, so a wordmark is wider and shorter than a mark), in one white, with no
+     partial opacity. */
+  var FITC = null;
+  function lgFit(l){
+    if(l._fit) return l._fit;
+    var ns = 'http://www.w3.org/2000/svg', vb = String(l.vb || '0 0 24 24').split(/[\s,]+/).map(Number), f = { vb:vb.join(' '), a:vb[2] / vb[3] || 1 };
+    try {
+      if(!FITC){ FITC = document.createElementNS(ns, 'svg'); FITC.setAttribute('style', 'position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden'); document.body.appendChild(FITC); }
+      var g = document.createElementNS(ns, 'g'); l.paths.forEach(function(p){ var e = document.createElementNS(ns, 'path'); e.setAttribute('d', p.d); g.appendChild(e); });
+      FITC.appendChild(g); var bb = g.getBBox(); FITC.removeChild(g);
+      if(bb.width > 0 && bb.height > 0) f = { vb:[bb.x, bb.y, bb.width, bb.height].map(function(n){ return +n.toFixed(2); }).join(' '), a:bb.width / bb.height };
+    } catch(e){}
+    return (l._fit = f);
+  }
+  function lgDim(l, sz){
+    var a = lgFit(l).a, w = sz * Math.sqrt(a), h = sz / Math.sqrt(a);
+    if(w > 1.9 * sz){ w = 1.9 * sz; h = w / a; }
+    if(h > 1.1 * sz){ h = 1.1 * sz; w = h * a; }
+    return { w:w, h:h };
+  }
+  function lgSvg(l, x, y, w, h){
+    return '<svg class="cvf-lg" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" viewBox="' + esc(lgFit(l).vb) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + l.paths.map(function(p){ return '<path d="' + esc(p.d) + '"/>'; }).join('') + '</svg>';
   }
   function panel(v){
     var k = CH[v.channel] || [v.channel], mix = Object.keys(v.mix || {}).map(function(m){ return [m, v.mix[m]]; }).sort(function(a, b){ return b[1] - a[1]; });
@@ -214,10 +235,12 @@
            the same corner, shrinking only where the tile is too small for it; the name shows in the line under the field on hover, as before. */
         var L = v.logo && v.logo.paths && v.logo.paths.length ? v.logo : null, m = Math.min(bw, bh), x0 = r.x + P, y0 = r.y + P;
         h += '<title>' + esc(v.name) + ', ' + int(v.skus) + ' SKUs</title>';
-        if(L && bw > 76 && bh > 44){ var kt = int(v.skus) + ' SKUs';
-          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + Math.min(44 + kt.length * 6.1, bw - 1).toFixed(1) + '" height="34"/>' + lgSvg(L, x0 + 8, y0 + 7.5, 20) + '<text x="' + (x0 + 36).toFixed(1) + '" y="' + (y0 + 21.5).toFixed(1) + '" class="cvf-k">' + esc(kt) + '</text>'; }
-        else if(L && m >= 14){ var s = Math.max(8, Math.min(20, Math.floor(m - 14))), pd = s >= 16 ? 7 : 3;
-          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + (s + 2 * pd) + '" height="' + (s + 2 * pd) + '"/>' + lgSvg(L, x0 + .5 + pd, y0 + .5 + pd, s); }
+        var LS = 18, PD = 8, d = L ? lgDim(L, LS) : null, kt = int(v.skus) + ' SKUs', tw = d ? PD + d.w + 8 + kt.length * 6.1 + PD : 0;
+        if(L && bw >= tw + 1 && bh > 44){
+          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="34"/>' + lgSvg(L, x0 + .5 + PD, y0 + .5 + (34 - d.h) / 2, d.w, d.h) + '<text x="' + (x0 + .5 + PD + d.w + 8).toFixed(1) + '" y="' + (y0 + 21.5).toFixed(1) + '" class="cvf-k">' + esc(kt) + '</text>'; }
+        else if(L && m >= 14){ var pd = m >= 38 ? PD : 3, k = Math.min(1, (bw - 1 - 2 * pd) / d.w, (bh - 1 - 2 * pd) / d.h), lw = d.w * k, lh = d.h * k;
+          if(LS * k >= 7){ var bxh = pd === PD ? Math.max(34, lh + 2 * pd) : lh + 2 * pd;
+            h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + (lw + 2 * pd).toFixed(1) + '" height="' + bxh.toFixed(1) + '"/>' + lgSvg(L, x0 + .5 + pd, y0 + .5 + (bxh - lh) / 2, lw, lh); } }
         else if(bw > 76 && bh > 36){ var mxc = Math.floor((bw - 18) / 6.7), nm = String(v.name); if(nm.length > mxc) nm = nm.slice(0, Math.max(mxc - 1, 3)) + '…';
           h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + Math.min(nm.length * 6.9 + 16, bw - 1).toFixed(1) + '" height="36"/><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 19).toFixed(1) + '" class="cvf-n">' + esc(nm) + '</text><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 33).toFixed(1) + '" class="cvf-k">' + int(v.skus) + ' SKUs</text>'; }
         h += '</g>'; });
