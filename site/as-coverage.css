@@ -418,6 +418,7 @@ select.cov-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 .cvf-tg{fill:var(--bg);fill-opacity:.82}
 .cvf-n{font-family:var(--font-sans);font-size:12px;font-weight:600;fill:var(--l1)}
 .cvf-k{font-family:var(--font-sans);font-size:11px;fill:var(--l4)}
+.cvf-lg{fill:var(--l1);pointer-events:none}
 .cvf-st{flex-direction:column;gap:var(--s5)}
 .cvf-st .cvf-c{flex:none!important;width:100%}
 .cvf-tools{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}

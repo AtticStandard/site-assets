@@ -82,6 +82,9 @@
     var l = v.logo; if(l && l.paths && l.paths.length) return '<span class="cov-lg"><svg viewBox="' + esc(l.vb || '0 0 24 24') + '" aria-hidden="true">' + l.paths.map(function(p){ return '<path d="' + esc(p.d) + '"' + (p.o != null && p.o < 1 ? ' fill-opacity="' + p.o + '"' : '') + '/>'; }).join('') + '</svg></span>';
     return '<span class="cov-lg">' + esc(String(v.name).replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w[0]; }).join('').toUpperCase()) + '</span>';
   }
+  function lgSvg(l, x, y, sz){
+    return '<svg class="cvf-lg" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + sz + '" height="' + sz + '" viewBox="' + esc(l.vb || '0 0 24 24') + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + l.paths.map(function(p){ return '<path d="' + esc(p.d) + '"' + (p.o != null && p.o < 1 ? ' fill-opacity="' + p.o + '"' : '') + '/>'; }).join('') + '</svg>';
+  }
   function panel(v){
     var k = CH[v.channel] || [v.channel], mix = Object.keys(v.mix || {}).map(function(m){ return [m, v.mix[m]]; }).sort(function(a, b){ return b[1] - a[1]; });
     var mx = key(mix.map(function(m, i){ return { c:RAMP[i] || RAMP[5], n:esc(m[0]), v:int(m[1]) }; }))
@@ -206,8 +209,17 @@
       squarify(c.vs.map(function(v){ return { k:v, v:v.skus }; }), 0, 0, W, H).forEach(function(r){
         var v = r.k, i = FV.indexOf(v), bw = Math.max(r.w - 2 * P, 1), bh = Math.max(r.h - 2 * P, 1), on = fsel === v ? ' cvf-on' : '', dim = fq && String(v.name).toLowerCase().indexOf(fq) < 0 ? ' cvf-dim' : '';
         h += '<g class="cvf-v' + on + dim + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(v.name) + ', ' + int(v.skus) + ' SKUs"><rect fill="url(#cvfDots' + ci + ')" x="' + (r.x + P).toFixed(1) + '" y="' + (r.y + P).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '"/>';
-        if(bw > 76 && bh > 36){ var mxc = Math.floor((bw - 18) / 6.7), nm = String(v.name); if(nm.length > mxc) nm = nm.slice(0, Math.max(mxc - 1, 3)) + '…';
-          h += '<rect class="cvf-tg" x="' + (r.x + P + .5).toFixed(1) + '" y="' + (r.y + P + .5).toFixed(1) + '" width="' + Math.min(nm.length * 6.9 + 16, bw - 1).toFixed(1) + '" height="36"/><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 19).toFixed(1) + '" class="cvf-n">' + esc(nm) + '</text><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 33).toFixed(1) + '" class="cvf-k">' + int(v.skus) + ' SKUs</text>'; }
+        /* December 14, 2026: each vendor shows its logo in white, as in the vendor table. Tiles with room
+           carry the logo and the SKU count in a tag at the top left; smaller tiles carry the logo alone,
+           centred and sized to fit; the name shows in the line under the field on hover, as before. */
+        var L = v.logo && v.logo.paths && v.logo.paths.length ? v.logo : null, m = Math.min(bw, bh), x0 = r.x + P, y0 = r.y + P;
+        h += '<title>' + esc(v.name) + ', ' + int(v.skus) + ' SKUs</title>';
+        if(L && bw > 76 && bh > 44){ var kt = int(v.skus) + ' SKUs';
+          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + Math.min(44 + kt.length * 6.1, bw - 1).toFixed(1) + '" height="34"/>' + lgSvg(L, x0 + 8, y0 + 7.5, 20) + '<text x="' + (x0 + 36).toFixed(1) + '" y="' + (y0 + 21.5).toFixed(1) + '" class="cvf-k">' + esc(kt) + '</text>'; }
+        else if(L && m >= 14){ var s = Math.max(8, Math.min(20, Math.floor(m * .5))), cx = x0 + bw / 2, cy = y0 + bh / 2;
+          h += '<rect class="cvf-tg" x="' + (cx - s / 2 - 3).toFixed(1) + '" y="' + (cy - s / 2 - 3).toFixed(1) + '" width="' + (s + 6) + '" height="' + (s + 6) + '"/>' + lgSvg(L, cx - s / 2, cy - s / 2, s); }
+        else if(bw > 76 && bh > 36){ var mxc = Math.floor((bw - 18) / 6.7), nm = String(v.name); if(nm.length > mxc) nm = nm.slice(0, Math.max(mxc - 1, 3)) + '…';
+          h += '<rect class="cvf-tg" x="' + (x0 + .5).toFixed(1) + '" y="' + (y0 + .5).toFixed(1) + '" width="' + Math.min(nm.length * 6.9 + 16, bw - 1).toFixed(1) + '" height="36"/><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 19).toFixed(1) + '" class="cvf-n">' + esc(nm) + '</text><text x="' + (r.x + 9).toFixed(1) + '" y="' + (r.y + 33).toFixed(1) + '" class="cvf-k">' + int(v.skus) + ' SKUs</text>'; }
         h += '</g>'; });
       b.innerHTML = h + '</svg>';
     });
