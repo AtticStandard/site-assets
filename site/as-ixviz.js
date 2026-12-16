@@ -143,17 +143,21 @@
     var above = parts.filter(function(p){ return p.v >= TH; });
     var last = parts.length - 1;
     above.forEach(function(p){ var cell = cells[parts.indexOf(p)]; cell.innerHTML = label(p, parts.indexOf(p) === last ? 'R' : 'L'); if(parts.indexOf(p) === last) cell.style.justifyContent = 'flex-end'; });
-    for(var guard = 0; guard < 6; guard++){
+    /* The group below is always the tail of the bar: a label that collides takes every
+       segment after it down with it, so the label below always names the bar's end. */
+    for(var guard = 0; guard < 8; guard++){
       var hit = null, shown = cells.filter(function(cl){ return cl.firstChild; });
       for(var k = 0; k < shown.length - 1 && !hit; k++){
         var a = shown[k].firstChild.getBoundingClientRect(), b = shown[k + 1].firstChild.getBoundingClientRect();
-        if(a.right + 8 > b.left) hit = shown[k]._p.v <= shown[k + 1]._p.v ? shown[k] : shown[k + 1];
+        if(a.right + 8 > b.left) hit = shown[k + 1];
       }
       var lastShown = shown[shown.length - 1];
       if(!hit && lastShown){ var r = lastShown.firstChild.getBoundingClientRect(), u = up.getBoundingClientRect(); if(r.right > u.right + 1 || r.left < u.left - 1) hit = lastShown; }
       if(!hit) break;
-      hit.innerHTML = ''; below.push(hit._p);
+      for(var q = hit._i; q < cells.length; q++){ cells[q].innerHTML = ''; if(below.indexOf(parts[q]) < 0) below.push(parts[q]); }
     }
+    var first = Math.min.apply(null, below.map(function(p){ return parts.indexOf(p); }).concat([parts.length]));
+    for(var q2 = first; q2 < parts.length; q2++){ cells[q2].innerHTML = ''; if(below.indexOf(parts[q2]) < 0) below.push(parts[q2]); }
     below.sort(function(a, b){ return parts.indexOf(a) - parts.indexOf(b); });
     dn.innerHTML = below.length ? labelDown(below) : '';
     dn.style.display = below.length ? '' : 'none';
