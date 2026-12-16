@@ -93,7 +93,7 @@
       });
       if(done){
         var note = bh.parentElement.querySelector('.sec-note');
-        if(note) note.innerHTML = '<span class="ixv-key"><span><i style="width:9px;height:9px;background:var(--l1)"></i>' + esc(code.replace(/^AIPI /, '')) + '</span><span><i style="width:7px;height:7px;background:var(--bar-3)"></i>Every other published index</span></span>';
+        if(note) note.innerHTML = '<span class="ixv-key"><span><i style="width:9px;height:9px;background:var(--l1)"></i>This index</span><span><i style="width:7px;height:7px;background:var(--bar-3)"></i>Every other published index</span></span>';
         bh.dataset.ixv = code; drawStrips(bh);
       }
     }).catch(function(e){ console.error('Attic Standard behavior strips unavailable:', e); });
@@ -181,6 +181,7 @@
       [].slice.call(cmp.parentElement.querySelectorAll(':scope > .ixv-cmp, :scope > .ixv-note')).forEach(function(n){ n.remove(); });
       var wrap = document.createElement('div'); wrap.className = 'ixv-cmp';
       blocks.forEach(function(x){ wrap.appendChild(x); });
+      var cs = getComputedStyle(cmp); wrap.style.marginTop = cs.marginTop; wrap.style.marginBottom = cs.marginBottom;
       cmp.style.display = 'none'; cmp.insertAdjacentElement('afterend', wrap);
       if(unk > 0){
         var note = document.createElement('p'); note.className = 'ixv-note';
