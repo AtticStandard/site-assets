@@ -25,7 +25,7 @@
     '/': [
       ['We turn published vendor rates into indexes that AI contracts settle on, so the price you sign follows the market.', 'It converts official list prices into indexes that buyers and vendors use to price and settle their contracts.'],
       ['The price of AI inference keeps moving, before and after you buy.', 'The price of AI inference moves continuously, before and after purchase.'],
-      ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave a fixed-price contract exposed.'],
+      ['Five drivers of price volatility, each moving in either direction, leave your contract exposed.', 'Five drivers of price volatility, each acting in either direction, leave buyers and vendors exposed.'],
       ['The Attic Standard Clause keeps your AI contract at the market price.', 'The Attic Standard Clause keeps an AI contract at the market price.'],
       ['Your bill follows an Attic Standard index, at a price neither side sets, for the whole term.', 'The contract price follows an Attic Standard index, which neither party sets, for the full term.'],
       ['A rise at one vendor moves your bill only as far as it moves the market behind the index.', 'A price increase at one vendor affects the bill only to the extent that it moves the market behind the index.'],
