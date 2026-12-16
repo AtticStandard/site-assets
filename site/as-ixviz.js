@@ -25,9 +25,10 @@
 
   /* ---------- styles ---------- */
   var css = ''
-    + '#atomIC .bh .ixv-st{display:block;width:100%;height:20px;overflow:visible}'
-    + '#atomIC .bh-r.ixv-r{flex-wrap:wrap}'
-    + '#atomIC .ixv-rk{flex-basis:100%;margin:2px 0 0;font-size:var(--fs-label);line-height:1.4;color:var(--l4);font-variant-numeric:tabular-nums}'
+    + '#atomIC .ixv-sw{flex:1 1 0;min-width:60px;display:flex;flex-direction:column;gap:2px;padding-top:9px}'
+    + '#atomIC .bh-r.ixv-r{align-items:flex-start}'
+    + '#atomIC .bh .ixv-st{display:block;width:100%;height:20px;overflow:visible;margin-top:-9px}'
+    + '#atomIC .ixv-rk{margin:0;padding-left:1px;font-size:var(--fs-label);line-height:1.4;color:var(--l4);font-variant-numeric:tabular-nums}'
     + '#atomIC .ixv-key{display:inline-flex;align-items:center;gap:var(--s4);flex-wrap:wrap;font-size:var(--fs-ui);color:var(--l4)}'
     + '#atomIC .ixv-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}'
     + '#atomIC .ixv-key i{display:inline-block;border-radius:50%}'
@@ -83,8 +84,9 @@
           var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'ixv-st'); sv.setAttribute('role', 'img');
           sv.setAttribute('aria-label', dn + ': ' + (r.querySelector('.bh-v') || {}).textContent + ', ' + ord(rank) + ' of ' + n + ' indexes');
           sv._d = [others, me, lo, hi];
-          bar.replaceWith(sv); r.classList.add('ixv-r');
-          var rk = document.createElement('p'); rk.className = 'ixv-rk'; rk.textContent = ord(rank) + ' of ' + n + ' indexes'; r.appendChild(rk);
+          var sw = document.createElement('span'); sw.className = 'ixv-sw'; sw.appendChild(sv);
+          var rk = document.createElement('span'); rk.className = 'ixv-rk'; rk.textContent = ord(rank) + ' of ' + n + ' indexes'; sw.appendChild(rk);
+          bar.replaceWith(sw); r.classList.add('ixv-r');
           done++;
         });
         var sc = col.querySelector('.bh-sc'); if(sc) sc.remove();
@@ -166,8 +168,7 @@
       ]);
     }).then(function(r){
       var row = r[0][0], depth = r[1]; if(!row || !cmp.isConnected) throw new Error('no composition');
-      var og = (row.composition_origin || []), unk = og.filter(function(x){ return /unknown|unconfirmed/i.test(x.country); }).reduce(function(a, x){ return a + Number(x.skus); }, 0);
-      var ogT = og.reduce(function(a, x){ return a + Number(x.skus); }, 0);
+      var og = (row.composition_origin || []), unk = og.filter(function(x){ return /unknown|unconfirmed/i.test(x.country); }).reduce(function(a, x){ return a + Number(x.share_pct); }, 0);
       var blocks = [];
       var o = topN(og.filter(function(x){ return !/unknown|unconfirmed/i.test(x.country); }).map(function(x){ return { n:x.country, v:Number(x.share_pct) }; }), 4);
       if(o.length) blocks.push(block('Model origin', 'Country where each model was built, by share of SKUs', o));
@@ -181,9 +182,9 @@
       var wrap = document.createElement('div'); wrap.className = 'ixv-cmp';
       blocks.forEach(function(x){ wrap.appendChild(x); });
       cmp.style.display = 'none'; cmp.insertAdjacentElement('afterend', wrap);
-      if(unk && ogT){
+      if(unk > 0){
         var note = document.createElement('p'); note.className = 'ixv-note';
-        note.textContent = 'Model origin is confirmed for ' + f1(100 - unk / ogT * 100) + '% of SKUs.';
+        note.textContent = 'Model origin is confirmed for ' + (100 - Number(f1(unk))).toFixed(1) + '% of SKUs.';
         wrap.insertAdjacentElement('afterend', note);
       }
       cmp._ixv = wrap; layoutCmp(wrap);
