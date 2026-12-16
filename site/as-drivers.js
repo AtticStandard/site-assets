@@ -14,7 +14,7 @@ var DRV = [
 /* Option B (November 17, 2026): each tab carries its driver's headline figure and, in brackets,
    what it is made of; the chart's legend names the marks only; what the chart measures is the
    last line of the footnote, after the standard source line, as "Label: note." */
-var FN = { spread:'Unit: price per 1,000 tokens.', reprice:'Scale: size of each lasting list price change, capped at \u00b1100%.',
+var FN = { spread:'Unit: price per 1,000 tokens.', reprice:'Scale: size of each sustained list price change, capped at \u00b1100%.',
   drift:'Base: May 2026 = 100.', components:'Base: May 2026 = 100, text indexes.', turnover:'Listing: one model sold by one vendor, so a model sold by five vendors is five listings.' };
 var FIG = {}, SRC = '';
 var NAMES = { FLG:'Flagship', CMP:'Compact', COR:'Core', TXT:'Text', DEV:'Model developers', EMB:'Embeddings', MML:'Multimodal', CLD:'Cloud marketplaces', PLT:'Inference platforms', NCL:'Neoclouds' };
@@ -24,7 +24,7 @@ var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, FUSE = {}, s
 
 /* ═══ THE MARKET FIELD (November 29, 2026) ═══
    One picture for all five drivers: every SKU on sale as a point, grouped into one block per vendor
-   (sized by its SKUs), and each tab lights its own footprint: listings added and withdrawn, lasting
+   (sized by its SKUs), and each tab lights its own footprint: listings added and withdrawn, sustained
    price changes, the vendors selling the most widely sold text model, the SKUs in the index that moved
    most, and the text SKUs with a cached input price. Counts per vendor come from the same 13 weeks and
    rules as the figures. Vendors are never named. The figures below are the November 23, 2026 snapshot,
@@ -46,15 +46,15 @@ var FLG = {
   spread:[{ k:'dot', c:COL.sa, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.sb, n:'Price more than 3\u00d7 the cheapest vendor' }],
   drift:[{ k:'dot', c:COL.da, n:'Text models launched after May' }, { k:'dot', c:COL.db, n:'Text models already on sale in May' }],
   components:[{ k:'dot', c:COL.ca, n:'Text SKUs with a cached input price' }] };
-/* Twelve months and the whole token market for three of the forces (November 29, 2026): every lasting
+/* Twelve months and the whole token market for three of the forces (November 29, 2026): every sustained
    list price change since tracking began; every listing of a model sold by three or more vendors; the
    median text output price against the index of models already on sale in May. */
 var FFIG = {
-  reprice:{ v:'242', d:'(lasting price changes in 12 months)' },
+  reprice:{ v:'242', d:'(sustained price changes in 12 months)' },
   spread:{ v:'1 in 5', d:'(listings at double the cheapest price)' },
   drift:{ v:'\u221214.5%', d:'(text output price change since May)' } };
 var FTXT = {
-  reprice:'Vendors made <strong>242</strong> lasting changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
+  reprice:'Vendors made <strong>242</strong> sustained changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
   drift:'Since May the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale in May is down 0.8%. The fall came from models launched since, which a contract tied to its May models does not get.' };
 var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
@@ -143,11 +143,11 @@ TXT.drift = 'The text output index is <strong>' + Math.abs(tl).toFixed(2) + '%</
 return svg(g.join(''), 'Index legs since May: text output is ' + Math.abs(tl).toFixed(2) + '% ' + (tl <= 0 ? 'below' : 'above') + ' its May level; others have moved by as much as ' + mx.toFixed(1) + '%');
 }
 
-/* Every lasting price change since May, by week and size. The scale sits inside the plot at its
+/* Every sustained price change since May, by week and size. The scale sits inside the plot at its
 left edge; the medians are named in the legend. */
 function reprice(){
 var c = C(), r = P.reprice, ev = P.reprice_events;
-TXT.reprice = 'Vendors made <strong>' + H.int(r.n) + '</strong> lasting changes to their list prices in 13 weeks: ' + H.int(r.down) + ' cuts and ' + H.int(r.up) + ' rises.';
+TXT.reprice = 'Vendors made <strong>' + H.int(r.n) + '</strong> sustained changes to their list prices in 13 weeks: ' + H.int(r.down) + ' cuts and ' + H.int(r.up) + ' rises.';
 if(!ev || !ev.length) return '';
 var top = 44, bot = c.PB - 6, zero = (top + bot) / 2, from = H.addDays(WEEKS[WEEKS.length - 1], -84);
 var Y = function(v){ return zero - Math.max(-100, Math.min(100, v)) / 100 * (zero - top); };
@@ -172,7 +172,7 @@ g.push('<path d="M' + (x - 4).toFixed(1) + ',' + (top + 4) + ' L' + x.toFixed(1)
 g.push(AX.svg());
 LGD.reprice = [{ k:'dot', c:'var(--series)', n:'List price change' }];
 FIG.reprice = { v:H.int(r.n), d:'(price changes in 13 weeks: ' + H.int(r.down) + ' cuts, ' + H.int(r.up) + ' rises)' };
-return svg(g.join(''), 'Every lasting price change since May, by week and size; in the last 13 weeks ' + r.n + ' changes, ' + r.down + ' cuts with a median of ' + r.med_down + ' percent and ' + r.up + ' rises with a median of ' + r.med_up + ' percent');
+return svg(g.join(''), 'Every sustained price change since May, by week and size; in the last 13 weeks ' + r.n + ' changes, ' + r.down + ' cuts with a median of ' + r.med_down + ' percent and ' + r.up + ' rises with a median of ' + r.med_up + ' percent');
 }
 
 /* Listings added and withdrawn each week since May. */
@@ -332,8 +332,8 @@ FV = f.vendors; FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; }); FL = f.lit; 
 var r = f.reprice, sp = f.spread, dr = f.drift;
 if(r && +r.n){
   var span = +r.of > 52 ? 'since December 2025' : 'in 12 months';
-  FFIG.reprice = { v:I(r.n), d:'(lasting price changes ' + span + ')' };
-  FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> lasting changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
+  FFIG.reprice = { v:I(r.n), d:'(sustained price changes ' + span + ')' };
+  FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> sustained changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
 }
 if(sp && +sp.ge2 && +sp.listings){
   FFIG.spread = { v:'1 in ' + Math.round(sp.listings / sp.ge2), d:'(listings at double the cheapest price)' };

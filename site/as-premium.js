@@ -249,7 +249,7 @@ var IX = (function(){
     'R17-NOHOME':'No index home', 'R18-NOTAMODEL':'Not a model', 'R20-PROCESS':'Processing tool', 'R21-TASK':'Task-specific', 'R6-CURRENT':'Current model', 'R19-PRODUCT':'Priced product' };
   var BEH = [['Price Dispersion', 'Saving of the 25th percentile price against the 75th percentile price', 0, '%'],
     ['Vendor Concentration', 'Share of this index’s SKUs held by its largest single vendor', 1, '%'],
-    ['Repricing Incidence', 'Share of SKUs priced now and 12 weeks ago that made a lasting price change', 2, '%'],
+    ['Repricing Incidence', 'Share of SKUs priced now and 12 weeks ago that made a sustained price change', 2, '%'],
     ['Index Volatility', 'Standard deviation of the index’s week-on-week change, trailing 12 weeks', 3, '%']];
   var L = [], BY = {}, cur = null, D = null, reqN = 0, cache = {}, inflight = {}, famLast = {};
   var S = { bk:'all', leg:'output', mode:'lv', K:null, open:null, all:false };
