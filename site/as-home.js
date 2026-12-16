@@ -75,7 +75,7 @@
   function mab(s){
     var dot = s.querySelector('circle[style*="fill: var(--gold)"]'); if(!dot || s.querySelector('.as-mab')) return;
     var ln = s.querySelector('polyline[style*="gold"]'), p0 = ln ? ln.getAttribute('points').trim().split(/\s+/)[0].split(',') : null;
-    s.querySelectorAll('text').forEach(function(t){ if(t.textContent.trim() === 'Your contract price' && p0){ t.setAttribute('x', p0[0]); t.setAttribute('y', (+p0[1] - 12).toFixed(1)); } });
+    s.querySelectorAll('text').forEach(function(t){ if(/^(Your contract price|Contract price)$/.test(t.textContent.trim()) && p0){ t.setAttribute('x', p0[0]); t.setAttribute('y', (+p0[1] - 12).toFixed(1)); } });
     var ring = document.createElementNS(NS, 'circle');
     ring.setAttribute('cx', dot.getAttribute('cx')); ring.setAttribute('cy', dot.getAttribute('cy')); ring.setAttribute('r', '9');
     ring.setAttribute('class', 'as-mab-ring'); ring.setAttribute('fill', 'none'); ring.setAttribute('stroke-width', '1.5'); ring.setAttribute('style', 'stroke: var(--gold); opacity: .45');

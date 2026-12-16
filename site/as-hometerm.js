@@ -44,7 +44,7 @@ function words(){
   var ih = document.querySelector('#hpHeat h2.as-st'); if(ih) ih.textContent = 'Attic Standard indexes every segment of the inference market.';
   var is = document.querySelector('#hpHeat .as-ss'); if(is) is.textContent = 'Your contract can settle on a published, blended or custom index, and start from its spot price.';
   var ch = document.querySelector('#hpCov h2.as-st'); if(ch) ch.textContent = 'Every index is built from vendor list prices worldwide.';
-  var cv = document.querySelector('#hpCov .as-ss'); if(cv) cv.textContent = 'Each price is captured at source and verified, so an index reflects the whole market, not one vendor\u2019s list.';
+  var cv = document.querySelector('#hpCov .as-ss'); if(cv) cv.textContent = 'Each price is captured at source and verified, so each index reflects prices across the market rather than any single rate card.';
   /* The drivers move the price on both sides of the signature; the research is for the people who buy, not who spend. */
   txt(find('#hpDrivers h2.as-st', 'keeps moving after you sign'), 'The price of AI inference keeps moving after you sign.', 'The price of AI inference keeps moving, before and after you buy.');
   txt(find('#hpDrivers .as-ss', 'Your contract is exposed to five drivers'), 'Your contract is exposed to five drivers of price volatility, each moving on its own schedule and in either direction.', 'Five drivers of price volatility, each moving in either direction, leave your contract exposed.');
@@ -91,7 +91,7 @@ function frames(){
   frame(cx, ce - cx, '#D4AF37', 'rgba(212,175,55,.05)', 'ATTIC STANDARD CLAUSE', 'Contract and settle on the index');
   s.insertBefore(g, s.firstChild);
   /* The Clause frame now names the gold line, so its own label goes (the phone legend keeps it). */
-  [].slice.call(s.querySelectorAll('text')).forEach(function(t){ if(t.textContent.trim() === 'Your contract price'){ t.classList.add('as-fr-hide'); t.style.display = 'none'; } });
+  [].slice.call(s.querySelectorAll('text')).forEach(function(t){ if(/^(Your contract price|Contract price)$/.test(t.textContent.trim())){ t.classList.add('as-fr-hide'); t.style.display = 'none'; } });
   /* The two links, real HTML anchors over the frames. */
   var fig = s.closest('figure') || s.parentNode, L = document.createElement('div'); L.className = 'as-frl';
   L.innerHTML = '<a href="/terminal" data-x0="' + tx + '" data-x="' + (x1 - 6) + '"><i style="border-color:#8B93A0"></i>Explore the Terminal &rarr;</a><a href="/clause" data-x0="' + cx + '" data-x="' + ce + '"><i style="border-color:#D4AF37"></i>Explore the Clause &rarr;</a>';
