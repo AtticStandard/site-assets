@@ -1,4 +1,6 @@
-/* ATTIC STANDARD · PRIMER (December 2, 2026)
+/* ATTIC STANDARD · PRIMER (December 17, 2026: Part Two follows the redesigned Indexes page, on the
+   December 14, 2026 publication; the four composition bars replace the country map and the vendor type
+   bar, so Part Two has eleven sections)
    The Primer's wording lives here, in one place, and both the page and the downloadable PDF
    (as-primer-pdf.js) are built from it, so the two always read the same. Figures in {braces} fill
    from the latest publication (get_coverage_page); the page carries the November 30, 2026 figures
@@ -34,7 +36,7 @@
         { n: '1.5', id: 'pr-m5', h: 'Spot price and index level', vis: 'refs',
           p: ['A price reference answers two questions: where the market stands, and which way it is moving.'] },
         { n: '1.6', id: 'pr-m6', h: 'Why prices move', vis: 'drivers',
-          p: ['A rate agreed at signing rarely matches the market a few months later, because five forces keep moving prices.'] }
+          p: ['A rate agreed at signing rarely matches the market a few months later, because five drivers of price volatility, each acting in either direction, keep moving prices.'] }
       ]
     },
     routes: { 'Model developers': 'Sell the models they build', 'Cloud marketplaces': 'Resell models inside enterprise cloud platforms',
@@ -42,7 +44,7 @@
     drivers: [['Model turnover', 'Models launch and retire constantly, so the set of models on sale changes from month to month.'],
               ['Vendor repricing', 'Vendors change list prices at will, and a cut by one is often answered by others.'],
               ['Vendor spread', 'The same model sells at different prices across vendors, so the price paid depends on where it is bought.'],
-              ['Price drift', 'A model&rsquo;s price tends to fall after launch as more vendors take it up.'],
+              ['Price drift', 'A model&rsquo;s price moves after launch, most often down as more vendors take it up.'],
               ['Component shifts', 'Input, output and cached rates move independently, so the cost of a workload moves with its mix.']],
     glossary: [['Base', 'The period set to 100 against which an index level is measured: May 2026 for the global indexes.'],
                ['Basket', 'The vendors, models and SKUs behind an index.'],
@@ -59,34 +61,34 @@
            ['Index level', 'Direction', 'The same models over time against May 2026 at 100, moving only when vendors reprice.']],
     two: {
       id: 'pr-t', part: 'Part Two', title: 'Reading an index',
-      lead: 'Each section of an index, in order, shown on the Multimodal index of November 9, 2026.',
+      lead: 'Each section of an index, in order, shown on the Multimodal index of December 14, 2026.',
       secs: [
         { n: '2.1', id: 'pr-s1', h: 'The header',
-          p: ['The header gives the publication date, the number of indexes published and the base, the period set to 100 against which every index level is measured.'] },
+          p: ['The ticker across the top runs through every published index, with the latest level of each leg against the base. Under the page title, a market board gives every index a row and every publication a cell, coloured by the direction of its move.'] },
         { n: '2.2', id: 'pr-s2', h: 'Choosing an index', fam: true,
           p: ['An index is selected by family, then by index, then by market. Global indexes are priced in US dollars, and the China and Europe indexes in yuan and euros.'] },
         { n: '2.3', id: 'pr-s3', h: 'What the index measures',
-          p: ['The code identifies the index: AIPI for AI Price Index, followed by the segment (MML, multimodal) and the market (GLB, global). The question states what the index answers, and Priced in gives its unit.'] },
+          p: ['The code identifies the index: AIPI for AI Price Index, followed by the segment (MML, multimodal) and the market (GLB, global). The question states what the index answers, Priced in gives its unit, and Base the period set to 100 against which every index level is measured.'] },
         { n: '2.4', id: 'pr-s4', h: 'The basket',
-          p: ['The basket counts the vendors, models and SKUs behind the index, a SKU being one priced listing. 205 models (192 at base) means 205 models are priced in the current publication and 192 were priced in the base period.'] },
+          p: ['The basket counts the vendors, models and SKUs behind the index, a SKU being one priced listing. 215 models (192 at base) means 215 models are priced in the current publication and 192 were priced in the base period.'] },
         { n: '2.5', id: 'pr-s5', h: 'Index level',
-          p: ['The index level compares each model with its own earlier price, so it moves only when a vendor reprices. A level of 98.2 means prices are 1.8% below the May 2026 base, or $180,000 on a $10 million contract.',
+          p: ['The index level compares each model with its own earlier price, so it moves only when a vendor reprices. A level of 98.1 means prices are 1.9% below the May 2026 base, or $190,000 on a $10 million contract. Beside the level, the change is shown in turn against the base, over one month and over one week.',
               'Each leg has its own chart. History before the base is shown in grey, and a dotted line marks a week in which a single model produced at least half of the move.'] },
         { n: '2.6', id: 'pr-s6', h: 'Spot price', rt: true,
           p: ['The spot price is the typical price at the latest publication, in dollars per unit: the median across models, each model counted once however many vendors sell it.',
               'The band spans the middle half of the market. A quote below the median is keen, one inside the band is ordinary, and one above it is high. Read with the index level, the spot price shows why the market moved.'] },
         { n: '2.7', id: 'pr-s7', h: 'The caching cohort',
-          p: ['Models sold with a cached rate form their own group, with standard input shown beside cached input, so both rates are read on the same models. In this example, cached input is 5.1% below May, against 4.7% for standard input.'] },
-        { n: '2.8', id: 'pr-s8', h: 'Origin and supply',
-          p: ['Each country carries two shares: the models built there, and the supply from vendors based there. In this index, 56.5% of models were built in the United States, and vendors based there carry 85.8% of supply.'] },
-        { n: '2.9', id: 'pr-s9', h: 'Supply by channel',
-          p: ['The index divided by type of vendor. In this index, inference platforms carry 41.4% of the SKUs.'] },
-        { n: '2.10', id: 'pr-s10', h: 'Market behavior',
-          p: ['Four readings, each placed against the range across all indexes: dispersion, how far prices spread; concentration, how much of the supply the largest vendor holds; repricing frequency, how often prices change; and volatility, how far the index level moves.'] },
-        { n: '2.11', id: 'pr-s11', h: 'Coverage and method',
-          p: ['Two notes close each index: what it covers and what changed in the latest publication, and how it is calculated.'] },
-        { n: '2.12', id: 'pr-s12', h: 'Market measures',
-          p: ['Nine measures of how the market prices, in three groups: price structure, price dynamics and competition. Each shows its latest value, its change and its history since January 2026.'] }
+          p: ['Models sold with a cached rate form their own group, with standard input, cached input and output shown side by side, so every rate is read on the same models. In this example, cached input is 4.3% below May, against 5.0% for standard input.'] },
+        { n: '2.8', id: 'pr-s8', h: 'Index composition',
+          p: ['Four bars divide the index by share of SKUs: the country where each model was built, the country where each selling vendor is based, the type of vendor, and the number of vendors selling each model. Groups too small to label on a bar are combined in one figure beneath it.',
+              'In this index, 57.2% of SKUs belong to models built in the United States, vendors based there carry 86.0%, inference platforms carry 41.7%, and 38.7% belong to models sold by a single vendor.'] },
+        { n: '2.9', id: 'pr-s10', h: 'Index behavior',
+          p: ['Four readings for each leg: dispersion, how far prices spread; concentration, how much of the index the largest vendor holds; repricing incidence, how often prices change; and volatility, how far the index level moves.',
+              'Each reading places the index as a white dot among every other published index, with its rank beneath. Output price dispersion of 94.00% ranks this index 2nd of 27.'] },
+        { n: '2.10', id: 'pr-s11', h: 'Coverage and method',
+          p: ['Two notes close each index: what it covers and what changed in the latest publication, and how it is calculated. The source line beneath them gives the publication date.'] },
+        { n: '2.11', id: 'pr-s12', h: 'Market measures',
+          p: ['Nine measures of how the market prices, in three groups: price structure, price dynamics and competition. Each shows its latest value on a scale from 0% to 100%, and the three measures read as a median carry a band for the middle half of the market.'] }
       ]
     },
     fam: [['Modality', 'The kind of model: text, multimodal, image, video, audio, voice and embeddings'],
