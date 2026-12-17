@@ -84,7 +84,7 @@
               'In this index, 57.2% of SKUs belong to models built in the United States, vendors based there carry 86.0%, inference platforms carry 41.7%, and 38.7% belong to models sold by a single vendor.'] },
         { n: '2.9', id: 'pr-s10', h: 'Index behavior',
           p: ['Four readings for each leg: dispersion, how far prices spread; concentration, how much of the index the largest vendor holds; repricing incidence, how often prices change; and volatility, how far the index level moves.',
-              'Each reading places the index as a white dot among every other published index, with its rank beneath. Output price dispersion of 94.00% ranks this index 2nd of 27.'] },
+              'Each reading places the index as a white dot among every other published index, with its rank beneath. Output price dispersion of 94.00% ranks this index 2nd of 25.'] },
         { n: '2.10', id: 'pr-s11', h: 'Coverage and method',
           p: ['Two notes close each index: what it covers and what changed in the latest publication, and how it is calculated. The source line beneath them gives the publication date.'] },
         { n: '2.11', id: 'pr-s12', h: 'Market measures',
