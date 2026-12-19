@@ -12,10 +12,7 @@
   6. Index codes sit on the first line of their names; coverage counts sit above the map.
   7. Primary buttons use the link blue; on hover they turn to a blue outline with no fill.
    ═══════════════════════════════════════════════════════════ */
-/* Content width (December 19, 2026): on wide screens content stops at --content-max and centers, and the header,
-   ticker and footer use the same gutter, so every edge lines up. Below about 1,750px nothing changes. */
-:root{--content-max:1600px}
-@media (min-width:1440px){:root{--gutter:max(clamp(40px,2.6vw,72px),calc((100vw - var(--content-max)) / 2))}}
+@media (min-width:1440px){:root{--gutter:clamp(40px,2.6vw,72px)}}
 body .as-hero:has(.as-vx){padding-left:0 !important;padding-right:0 !important}
 body .as-hero:has(.as-vx) figure{max-width:none !important}
 body #hpHeat{container-type:inline-size}
@@ -255,3 +252,13 @@ body h2 + .as-close-p{margin-top:12px!important}
    one line no longer breaks early and a short one never wraps. Page heroes keep 760px beside their picture. */
 body .as-ss,body .as-close-p,body :is(section,div):has(> .as-cl-a) > div > p.as-prose:not(.as-x),
 body :is(.abo-lede,.cla-lede,.cov-lede,.lgl-lede,.mth-lede,.tml-lede),body .pr-pg .pr-blk>.pr-lead{max-width:880px !important;text-wrap:pretty !important}
+
+/* LINE BREAKS FOR TAGLINES AND SUBTITLES (December 19, 2026), one rule for the site and the Terminal. A subtitle is
+   one sentence and sits on one line wherever it fits: its measure is 1,040px, about 130 characters at 16px. A longer
+   subtitle, or any subtitle on a narrower screen, breaks into lines of even length, so no line ends with two or three
+   words on their own. Page subtitles under the title keep their 760px measure under the same rule. Running text
+   (paragraphs, notes and the legal introductions) keeps the 880px measure and only avoids a single word on its last
+   line. */
+body .as-ss,body .as-close-p,body :is(section,div):has(> .as-cl-a) > div > p.as-prose:not(.as-x),
+body :is(.abo-lede,.cla-lede,.cov-lede,.mth-lede,.tml-lede),body .pr-pg .pr-blk>.pr-lead{max-width:1040px !important;text-wrap:balance !important}
+body .as-ih h1 + p,body :is(.pr-hsub,.cla-hsub,.cov-hsub,.mth-hsub,.tml-hsub,.lgl-hsub,.abo-hsub,.ix-sub),body :is(.tp-hsub,.tp-ss){text-wrap:balance !important}
