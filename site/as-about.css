@@ -491,14 +491,13 @@ body .abo-coin figcaption{font-size:13px;color:var(--l4)}
 @media (max-width:767px){.abo-gvc{grid-template-columns:minmax(0,1fr)}}
 
 /* Who we are with both founders (December 19, 2026): two columns, no portrait; each has name and title, one line of
-   background and the LinkedIn link; the quote sits under Stamos. One column on phones. */
-.abo-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7);align-items:start}
-.abo-pm{display:flex;flex-direction:column;gap:var(--s3);min-width:0;max-width:640px}
+   background and the LinkedIn link, each on the same row in both columns. One column on phones. */
+.abo-team{display:grid;grid-template-columns:repeat(2,minmax(0,520px));justify-content:start;column-gap:var(--s7);row-gap:var(--s6);align-items:start}
+.abo-fdr{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:var(--s3);min-width:0}
 .abo-pn{margin:0;display:flex;flex-direction:column;gap:var(--s1)}
 .abo-pn b{font-size:16px;font-weight:600;color:var(--l1)}
 .abo-pn span{font-size:13px;color:var(--l4)}
 .abo-pb{margin:0;font-size:15px;line-height:var(--lh-prose);color:var(--l3)}
-.abo-pm blockquote{margin:var(--s2) 0 0;font-size:18px;line-height:1.5;color:var(--l2);font-weight:400}
-.abo-pm .abo-li{margin-top:var(--s1);display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;line-height:1;width:max-content}
-.abo-pm .abo-li:hover{color:var(--accent-hover)}
+.abo-fdr .abo-li{margin-top:0;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;line-height:1;width:max-content}
+.abo-fdr .abo-li:hover{color:var(--accent-hover)}
 @media (max-width:767px){.abo-team{grid-template-columns:minmax(0,1fr);gap:var(--s6)}}
