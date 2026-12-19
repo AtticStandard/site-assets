@@ -263,15 +263,23 @@ body .as-ss,body .as-close-p,body :is(section,div):has(> .as-cl-a) > div > p.as-
 body :is(.abo-lede,.cla-lede,.cov-lede,.mth-lede,.tml-lede),body .pr-pg .pr-blk>.pr-lead{max-width:1040px !important;text-wrap:balance !important}
 body .as-ih h1 + p,body :is(.pr-hsub,.cla-hsub,.cov-hsub,.mth-hsub,.tml-hsub,.lgl-hsub,.abo-hsub,.ix-sub),body :is(.tp-hsub,.tp-ss){text-wrap:balance !important}
 
+/* PALETTE ADDITIONS (December 19, 2026). The segment ramp runs six steps, light to dark, for any whole split into
+   parts (index composition, coverage by modality); the map has two fills of its own; --tint is the faint lift of a
+   ticker group, a hovered row or an empty heat cell. */
+:root{--bar-5:#363A40;--bar-6:#2C2F35;--map-land:#24272D;--map-covered:#334771;--tint:rgba(255,255,255,.03)}
+
 /* COVERAGE MAP COLORS (December 19, 2026), one palette for the homepage and Coverage maps. Countries with a tracked
-   vendor keep the brand blue, deeper and less saturated (#334771 in place of #2A55A9); the other countries sit in a
-   neutral dark grey; markers, rings and leads are white, sized by share of SKUs as before. No green and no pulse:
-   green on this site signals price movement and liveness. */
-body .as-cv-co,body .cvm-c{fill:#24272F;stroke:#24272F}
-body .as-cv-lit,body .cvm-c.lit{fill:#334771;stroke:#334771}
+   vendor take --map-covered, the brand blue deeper and less saturated; the other countries --map-land; markers,
+   rings and leads are white, sized by share of SKUs. No green and no pulse: green on this site signals price
+   movement and liveness. */
+body .as-cv-co,body .cvm-c{fill:var(--map-land);stroke:var(--map-land)}
+body .as-cv-lit,body .cvm-c.lit{fill:var(--map-covered);stroke:var(--map-covered)}
 body .as-cv-lead,body .cvm .mk-lead{stroke:rgba(255,255,255,.35)}
 body .cvm .mk-lead-end{fill:rgba(255,255,255,.4)}
 body .as-cv-halo,body .cvm .mk-halo{fill:rgba(255,255,255,.08)}
 body .as-cv-ring,body .cvm .mk-ring{fill:none;stroke:rgba(255,255,255,.6)}
-body .as-cv-core,body .cvm .mk-core{fill:#FFFFFF}
+body .as-cv-core,body .cvm .mk-core{fill:var(--l1)}
 body .as-cv-pulse,body .cvm .mk-pulse{display:none;animation:none}
+
+/* The page close (headline and line) is in the site face wherever it sits; on Indexes it had fallen back to Arial. */
+body .as-close-t,body .as-close-p{font-family:var(--font-sans)}

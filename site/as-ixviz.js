@@ -107,7 +107,7 @@
   }
 
   /* ---------- index composition ---------- */
-  var TONES = ['var(--bar-1)', 'var(--bar-2)', 'var(--bar-3)', 'var(--bar-4)', '#33373E'], TH = 8;
+  var TONES = ['var(--bar-1)', 'var(--bar-2)', 'var(--bar-3)', 'var(--bar-4)', 'var(--bar-5)'], TH = 8;
   var TYPE = { 'Inference Platforms':'Inference platforms', 'Cloud Marketplaces':'Cloud marketplaces', 'Model Developers':'Model developers', 'Neocloud':'Neoclouds', 'Neoclouds':'Neoclouds' };
   var DEPTH = { 1:'Single vendor', 2:'Two vendors', 3:'Three to five', 4:'Six or more' };
   function topN(list, n){
