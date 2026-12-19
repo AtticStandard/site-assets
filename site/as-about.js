@@ -102,7 +102,7 @@
           m.appendChild(el('p', 'abo-pb', bio));
           return { box:m, link:el('a', 'abo-li', icon + 'Connect on LinkedIn') , url:url };
         }
-        var a = member('Stamos Kanellakis', 'Founder and CEO', 'An information economist with 25 years in technology markets, he worked in research at Analysys Mason and in strategy at PwC before advising enterprise technology companies across North America, Europe and the Gulf on the pricing of AI products and services. He is accountable for the methodology, the indexing process and every figure Attic Standard publishes.', 'https://www.linkedin.com/in/stamoskanellakis/');
+        var a = member('Stamos Kanellakis', 'Founder and CEO', 'An information economist with 25 years in technology markets, he worked in research at Analysys Mason and strategy at PwC before advising enterprise technology companies across North America, Europe and the Gulf on the pricing of AI products and services. He is accountable for the methodology and every figure Attic Standard publishes.', 'https://www.linkedin.com/in/stamoskanellakis/');
         var b = member('Steriani Karamanlis', 'Co-founder and Chief Commercial Officer', 'Before co-founding Attic Standard, she spent two decades managing institutional relationships in New York, from the office of HBO’s chairman to the United World Colleges and an endowed chair at Tufts University. She is responsible for strategic and enterprise accounts, partnerships and the distribution of the indexes.', 'https://www.linkedin.com/in/sterianikaramanlis/');
         [a, b].forEach(function(x){ x.link.href = x.url; x.link.target = '_blank'; x.link.rel = 'noopener'; });
         a.box.appendChild(a.link); b.box.appendChild(b.link);
