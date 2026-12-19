@@ -102,7 +102,7 @@
           m.appendChild(el('p', 'abo-pb', bio));
           return { box:m, link:el('a', 'abo-li', icon + 'Connect on LinkedIn') , url:url };
         }
-        var a = member('Stamos Kanellakis', 'Founder and CEO', 'Twenty-five years pricing technology products and services, as an information economist and a senior pricing strategist at Zuora.', 'https://www.linkedin.com/in/stamoskanellakis/');
+        var a = member('Stamos Kanellakis', 'Founder and CEO', 'Twenty-five years as an information economist, pricing technology products and services.', 'https://www.linkedin.com/in/stamoskanellakis/');
         var b = member('Steriani Karamanlis', 'Co-founder and Chief Commercial Officer', 'Two decades managing institutional relationships in New York, from the office of HBO’s chairman to the United World Colleges and an endowed chair at Tufts University.', 'https://www.linkedin.com/in/sterianikaramanlis/');
         [a, b].forEach(function(x){ x.link.href = x.url; x.link.target = '_blank'; x.link.rel = 'noopener'; });
         if(q) a.box.appendChild(q);
