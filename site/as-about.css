@@ -490,11 +490,11 @@ body .abo-coin figcaption{font-size:13px;color:var(--l4)}
 .abo-gvc a{color:var(--accent)}
 @media (max-width:767px){.abo-gvc{grid-template-columns:minmax(0,1fr)}}
 
-/* Who we are with both founders (December 19, 2026): two columns on the 880px measure and the same card rule as
-   Who it serves above, no portrait; each has name and title, one line of
+/* Who we are with both founders (December 19, 2026): two columns on the 880px measure, open like the
+   cards above (no rule), no portrait; each has name and title, one line of
    background and the LinkedIn link, each on the same row in both columns. One column on phones. */
 .abo-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;column-gap:var(--s6);row-gap:var(--s5);align-items:start}
-.abo-fdr{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:var(--s2);min-width:0;border-top:1px solid var(--border);padding-top:var(--s3)}
+.abo-fdr{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:var(--s2);min-width:0}
 .abo-pn{margin:0;display:flex;flex-direction:column;gap:var(--s1)}
 .abo-pn b{font-size:15px;font-weight:600;color:var(--l1)}
 .abo-pn span{font-size:13px;color:var(--l4)}
