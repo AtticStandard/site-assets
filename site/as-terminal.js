@@ -7,7 +7,7 @@
   function $(id){ return document.getElementById(id); }
   var SRC = (document.currentScript && document.currentScript.src) || '';
   /* The overview figure showed the ATOM-era dashboard; it now shows the rebuilt Terminal (Models view,
-     November 23, 2026 publication, with an example price entered). Folds into the page image when the
+     December 14, 2026 publication, with an example price entered, retaken December 19, 2026). Folds into the page image when the
      Terminal page is next edited (November 27, 2026). */
   function shot(){
     var im = document.querySelector('img[src*="terminal-dashboard"]'); if(!im || !SRC) return;
@@ -69,7 +69,7 @@
   /* Ordered from the market to the contract, as on the homepage. Each section is titled with the view's name,
      its question is the subtitle, and its contents answer it (December 1, 2026); d is the homepage description. */
   /* December 4, 2026: the four sections follow the Terminal's own views, in its order (Indexes, Models, Vendors,
-     Contracts), with the homepage names and the screens from the November 30, 2026 publication. The wording sets
+     Contracts), with the homepage names and the screens from the December 14, 2026 publication (retaken December 19, 2026). The wording sets
      out what each view is for in a pricing decision; the vendor screen leaves out the vendor's name. */
   var TABS = [
     { id:'tml-t1', n:'Market benchmarks', c:'Market benchmarks', q:'What is the market price of AI inference in each segment, and how far has it moved since your contract was priced?',
@@ -97,9 +97,9 @@
       d:'Index-linked settlement for contracts priced under the Clause, with buyer and vendor working from a single, verifiable set of figures.',
       g:['Settled value against signed value, for each month and for the contract to date', 'Each price component beside its index level, with the floor and cap applied', 'The bill under the Clause against the fixed price at signing', 'Contract terms and the share of the term settled'],
       w:[['Buyer', 'Verifies each invoice against the published index before payment.'], ['Vendor', 'Invoices from the same published figure the buyer sees.'], ['Advisor', 'Demonstrates how a drafted clause settles in practice, month by month.']],
-      sw:['Bill', 'Settlement'], img2:'contracts-month.jpg', alt2:'The Terminal settlement table for November 2026: the five simulated contracts, then each model\u2019s settled and signed price on every leg, its share of the commitment and the month\u2019s value against the signed value',
+      sw:['Bill', 'Settlement'], img2:'contracts-month.jpg', alt2:'The Terminal settlement table for December 2026: the five simulated contracts, then each model\u2019s settled and signed price on every leg, its share of the commitment and the month\u2019s value against the signed value',
       img:'contracts-bill.jpg', bar:'Terminal \u00b7 Contracts', l:['How the Clause sets the price', '/clause#cla-h'],
-      alt:'The Terminal view of a simulated $10 million contract on the flagship index: the November settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
+      alt:'The Terminal view of a simulated $10 million contract on the flagship index: the December settled value against the signed value, each part of the price against its index, and the monthly bill against the fixed price at signing' }];
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   var SWCSS = '.tml-tf .tml-tbar em{margin-left:10px;font-style:normal;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--l5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
     + '.tml-tb .tml-tf{position:relative;margin-bottom:22px}'
