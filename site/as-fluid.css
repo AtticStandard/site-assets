@@ -12,7 +12,10 @@
   6. Index codes sit on the first line of their names; coverage counts sit above the map.
   7. Primary buttons use the link blue; on hover they turn to a blue outline with no fill.
    ═══════════════════════════════════════════════════════════ */
-@media (min-width:1440px){:root{--gutter:clamp(40px,2.6vw,72px)}}
+/* Content width (December 19, 2026): on wide screens content stops at --content-max and centers, and the header,
+   ticker and footer use the same gutter, so every edge lines up. Below about 1,750px nothing changes. */
+:root{--content-max:1600px}
+@media (min-width:1440px){:root{--gutter:max(clamp(40px,2.6vw,72px),calc((100vw - var(--content-max)) / 2))}}
 body .as-hero:has(.as-vx){padding-left:0 !important;padding-right:0 !important}
 body .as-hero:has(.as-vx) figure{max-width:none !important}
 body #hpHeat{container-type:inline-size}
