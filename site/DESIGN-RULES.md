@@ -85,9 +85,13 @@ notes, footnotes, table cells, list items), breaks into lines of even length, so
 alone. A paragraph longer than six lines keeps the 880px measure and never ends on a single word. Labels set not to
 wrap stay on one line.
 
-Text columns: every grid of text columns on a page sits on one 48px gap, and text set in columns fills its
-column (no lone last word) instead of balancing, so the space between columns reads the same everywhere. Pairs
-inside a card keep 24px; charts keep their own spacing.
+Text columns: every grid of text columns on a page sits on one 48px gap. Text in columns keeps the even-lines
+rule, so where the space beside a column looks different, it is the words. Pairs inside a card keep 24px; charts
+keep their own spacing.
+
+Titles and short lines fit: on desktop (1280px and wider) every title, card title and button label sits on one
+line, and a subtitle or note that misses one line by a few words is reworded to fit. Wording is trimmed, never the
+type size. Tablet and phone widths may wrap, always into even lines.
 
 ## Other visuals
 
