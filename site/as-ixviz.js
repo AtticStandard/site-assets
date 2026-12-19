@@ -246,9 +246,9 @@
      its base, a note under the details row says so, so the flat line reads as measured, not missing. */
   var FLAT = {};
   function flat(card, code){
-    var all = document.querySelectorAll('#atomIC .ixv-flat'), note = all[0] || null;
-    for(var i = 1; i < all.length; i++) all[i].remove();
     function show(base){
+      var all = document.querySelectorAll('#atomIC .ixv-flat'), note = all[0] || null;
+      for(var i = 1; i < all.length; i++) all[i].remove();
       if(!base){ if(note) note.remove(); return; }
       if(!note){ note = document.createElement('p'); note.className = 'as-note ixv-flat'; }
       var at = document.querySelector('#atomIC .isel-meta');
@@ -259,7 +259,8 @@
     if(code in FLAT){ show(FLAT[code]); return; }
     get('/v_index_rebased?index_code=eq.' + encodeURIComponent(code) + '&select=date,level&order=date.asc').then(function(rows){
       var still = rows.length > 1 && rows.every(function(r){ return Math.abs(+r.level - 100) < 0.005; });
-      FLAT[code] = still ? rows[0].date : null; show(FLAT[code]);
+      FLAT[code] = still ? rows[0].date : null;
+      var now = document.getElementById('selCode'); if(!now || now.textContent.trim() === code) show(FLAT[code]);
     }).catch(function(){ FLAT[code] = null; });
   }
 
