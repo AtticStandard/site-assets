@@ -15,7 +15,7 @@ var DRV = [
    what it is made of; the chart's legend names the marks only; what the chart measures is the
    last line of the footnote, after the standard source line, as "Label: note." */
 var FN = { spread:'Unit: price per 1,000 tokens.', reprice:'Scale: size of each sustained list price change, capped at \u00b1100%.',
-  drift:'Base: May 2026 = 100.', components:'Base: May 2026 = 100, text indexes.', turnover:'Listing: one model sold by one vendor, so a model sold by five vendors is five listings.' };
+  drift:'Base: May 2026 = 100.', components:'Base: May 2026 = 100, text indexes.', turnover:'Listing: one model sold by one vendor, counted under its canonical model name. A withdrawal counts once a listing is absent from two publications; when more than a quarter of the listings at the same vendor change in one week, the change is treated as a change in capture and left out.' };
 var FIG = {}, SRC = '';
 var NAMES = { FLG:'Flagship', CMP:'Compact', COR:'Core', TXT:'Text', DEV:'Model developers', EMB:'Embeddings', MML:'Multimodal', CLD:'Cloud marketplaces', PLT:'Inference platforms', NCL:'Neoclouds' };
 var LEGS = { input:'input', output:'output', cached:'cached input' };
