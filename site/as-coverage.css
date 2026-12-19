@@ -510,3 +510,15 @@ select.cov-in{appearance:none;-webkit-appearance:none;background-image:linear-gr
 .cvm.cvm-all .cvm-list{display:grid}
 @media (max-width:991px){.cvm-l,.cvm-leads{display:none}.cvm-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.cvm-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Countries ranked (December 19, 2026): one row a country, its share of SKUs as a bar on one 0 to 100% scale. */
+.cvb{display:flex;flex-direction:column}
+.cvb-h,.cvb-r{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 80px 80px;column-gap:var(--s6);align-items:center}
+.cvb-h{padding-bottom:var(--s2);border-bottom:1px solid var(--border);font-size:var(--fs-label);font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--l4)}
+.cvb-r{padding:var(--s2) 0;border-bottom:1px solid var(--border);font-size:var(--fs-ui);color:var(--l3);font-variant-numeric:tabular-nums}
+.cvb .nr{text-align:right}
+.cvb-n{color:var(--l2);font-weight:600}
+.cvb-b{display:flex;align-items:center;gap:var(--s3);min-width:0}
+.cvb-b i{display:block;height:8px;border-radius:2px;background:var(--bar-1);flex:0 0 auto;max-width:calc(100% - 64px)}
+.cvb-b b{color:var(--l1);font-weight:600;white-space:nowrap}
+@media (max-width:767px){.cvb-h,.cvb-r{grid-template-columns:minmax(0,1fr) 56px 56px;column-gap:var(--s4)}.cvb-h>span:nth-child(2){display:none}.cvb-b{grid-column:1/-1;grid-row:2;margin-top:var(--s1)}}
