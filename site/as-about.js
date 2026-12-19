@@ -87,9 +87,9 @@
     }
     /* 4. Who it serves: no link on each card */
     if(u) [].forEach.call(u.querySelectorAll('.abo-g3 > div > a'), function(a){ a.remove(); });
-    /* 5. Who we are: the founder and the name */
+    /* 5. Leadership (Who we are until December 19, 2026): the founders */
     if(f){
-      var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
+      var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Leadership';
       if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'The people who built the benchmark run it, and answer for every figure it publishes.'), fh.nextSibling);
       /* December 19, 2026: both founders side by side on the same rows, no portrait and no quote. */
       var fq = f.querySelector('.abo-fq');
@@ -121,7 +121,7 @@
         nm.remove(); }
     }
     /* Contents and chips */
-    var NAMES = { 'abo-w':'Why we exist', 'abo-d':'What we do', 'abo-i':'Independence', 'abo-u':'Who it serves', 'abo-f':'Who we are', 'abo-c':'Company' };
+    var NAMES = { 'abo-w':'Why we exist', 'abo-d':'What we do', 'abo-i':'Independence', 'abo-u':'Who it serves', 'abo-f':'Leadership', 'abo-c':'Company' };
     [].forEach.call(document.querySelectorAll('.abo-toc, .abo-chips'), function(nav){
       var n = 0;
       [].forEach.call(nav.querySelectorAll('a'), function(a){ var id = a.getAttribute('href').slice(1);
