@@ -40,16 +40,21 @@ Data marks (shapes, not text):
 | Axis | `--axis` | #3A4048 | Axis lines, ticks, dashed baselines |
 | Map land | `--map-land` | #24272D | Countries without a tracked vendor |
 | Map covered | `--map-covered` | #334771 | Countries where a tracked vendor is headquartered |
+| Highlight, strong | `--mark-1` | #A9BDE6 | The measured subset, stronger case (drivers field) |
+| Highlight, mild | `--mark-2` | #4D6AAE | The measured subset, milder case (drivers field) |
 
 Rules:
 1. Color carries meaning, never decoration. Blue is clickable or an index; gold is standards and the contract price;
-   green, red and amber are price direction; bright green is liveness. Nothing else is colored.
+   green, red and amber are price direction; bright green is liveness; the highlight blue family (map covered,
+   `--mark-1`, `--mark-2`) marks the subset a chart measures. Nothing else is colored.
 2. Categories are never given hues. Parts of a whole take the grey segment ramp in size order.
 3. Static elements (dividers, frames, backgrounds) stay neutral.
 4. Heat cells tint the direction color, stronger for a larger move; an unchanged cell is flat amber, an empty one the
    tint.
 5. Map markers, rings and leads are white; the map has no green and no pulse.
 6. Process flows and tables sit on the page with no tinted fill.
+7. A chart that lights part of a field uses the highlight blue: `--mark-1` for the stronger case, `--mark-2` for the
+   milder one, on a `--bar-5` field. Green and red replace them only where a price moved (the repricing driver).
 
 ## Type
 
@@ -89,8 +94,3 @@ text keeps the 880px measure and never ends on a single word.
   each index publication."
 - Story tabs for topics read in sequence; toggle buttons for views of the same chart or table.
 - The site runs full width; charts use the whole width of the page.
-
-## Open point
-
-The homepage five drivers chart gives each driver its own hue (blue, orange, purple, teal) for the events it counts,
-which breaks rule 2. Awaiting a decision.

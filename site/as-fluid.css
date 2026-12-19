@@ -266,7 +266,7 @@ body .as-ih h1 + p,body :is(.pr-hsub,.cla-hsub,.cov-hsub,.mth-hsub,.tml-hsub,.lg
 /* PALETTE ADDITIONS (December 19, 2026). The segment ramp runs six steps, light to dark, for any whole split into
    parts (index composition, coverage by modality); the map has two fills of its own; --tint is the faint lift of a
    ticker group, a hovered row or an empty heat cell. */
-:root{--bar-5:#363A40;--bar-6:#2C2F35;--map-land:#24272D;--map-covered:#334771;--tint:rgba(255,255,255,.03)}
+:root{--bar-5:#363A40;--bar-6:#2C2F35;--map-land:#24272D;--map-covered:#334771;--mark-1:#A9BDE6;--mark-2:#4D6AAE;--tint:rgba(255,255,255,.03)}
 
 /* COVERAGE MAP COLORS (December 19, 2026), one palette for the homepage and Coverage maps. Countries with a tracked
    vendor take --map-covered, the brand blue deeper and less saturated; the other countries --map-land; markers,

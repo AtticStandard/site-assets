@@ -36,16 +36,17 @@ var FL = {
   spread:{ alibaba_cloud_model_studio:[10,7], amazon_bedrock:[20,15], baseten:[12,3], bytedance:[3,3], cerebras:[0,3], cloudflare:[11,22], crusoe:[8,7], deepinfra:[17,4], deepseek:[2,1], featherless:[15,17], fireworks_ai:[6,3], friendliai:[1,3], gmi_cloud:[20,12], google:[31,7], groq:[1,1], ibm_watsonx:[1,4], ionos:[1,4], microsoft:[9,18], minimax:[3,0], mistral_ai:[4,1], morph:[5,1], near_ai:[3,0], nebius_token_factory:[13,10], novita_ai:[16,10], oracle_oci:[2,2], parasail:[13,9], perplexity_ai:[5,2], reka_ai:[5,2], relace:[2,0], replicate:[2,5], sambanova:[3,6], siliconflow:[17,12], together_ai:[11,7], venice:[22,16], writer_ai:[1,1], yandex:[1,5], zhipu_ai:[2,3] },
   drift:{ ai21_labs:[0,2], alibaba_cloud_model_studio:[5,10], amazon_bedrock:[3,49], baseten:[6,1], bytedance:[2,1], cerebras:[0,1], cloudflare:[4,16], cohere:[0,2], crusoe:[2,2], deepinfra:[11,21], featherless:[45,72], fireworks_ai:[4,0], friendliai:[2,0], gmi_cloud:[12,22], google:[1,16], ibm_watsonx:[0,4], inception:[3,0], ionos:[0,3], microsoft:[3,27], mistral_ai:[1,1], morph:[4,0], nebius_token_factory:[6,6], novita_ai:[12,19], openai:[3,0], oracle_oci:[0,2], parasail:[5,10], perplexity_ai:[2,1], reka_ai:[1,0], relace:[2,2], replicate:[2,18], sambanova:[1,1], siliconflow:[8,26], stepfun:[0,2], together_ai:[6,1], upstage:[2,0], venice:[15,16], writer_ai:[1,9], yandex:[4,0], zhipu_ai:[2,10] },
   components:{ venice:23, novita_ai:21, deepinfra:20, gmi_cloud:15, parasail:15, siliconflow:14, nebius_token_factory:12, zhipu_ai:11, google:9, together_ai:6, baseten:6, microsoft:5, cloudflare:4, relace:4, fireworks_ai:4, crusoe:4, inception:3, bytedance:3, perplexity_ai:3, openai:3, friendliai:2, amazon_bedrock:2, mistral_ai:2, stepfun:2, upstage:2, sambanova:1, yandex:1, morph:1 } };
-var COL = { base:'#343941', ta:'#7FB2FF', tb:'#3A63B8', ru:'#35D07F', rd:'#E5484D', sa:'#E5A33D', sb:'#F2662B', da:'#C9A2FF', db:'#7058A8', ca:'#2EC4B6' };
-/* Each force has its own colours (November 29, 2026): turnover blues, repricing green and red, spread
-   amber to orange, drift violets, component shifts teal. */
-var FMAP = { turnover:['ta', 'tb'], reprice:['ru', 'rd'], spread:['sa', 'sb'], drift:['da', 'db'], components:['ca'] };
+/* Palette tokens (December 19, 2026): green and red only where a price moved (repricing); every other
+   driver lights its SKUs in the highlight blue, the map's family, light for the stronger case and deep
+   for the milder one; the field is the fifth grey (--bar-5). Colours come from the site tokens in as-fluid.css. */
+var COL = { base:'var(--bar-5)', hi:'var(--mark-1)', lo:'var(--mark-2)', ru:'var(--up)', rd:'var(--down)' };
+var FMAP = { turnover:['hi', 'lo'], reprice:['ru', 'rd'], spread:['lo', 'hi'], drift:['hi', 'lo'], components:['hi'] };
 var FLG = {
-  turnover:[{ k:'dot', c:COL.ta, n:'Model addition' }, { k:'dot', c:COL.tb, n:'Model delist' }],
+  turnover:[{ k:'dot', c:COL.hi, n:'Model addition' }, { k:'dot', c:COL.lo, n:'Model delist' }],
   reprice:[{ k:'dot', c:COL.ru, n:'Price increase' }, { k:'dot', c:COL.rd, n:'Price reduction' }],
-  spread:[{ k:'dot', c:COL.sa, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.sb, n:'Price more than 3\u00d7 the cheapest vendor' }],
-  drift:[{ k:'dot', c:COL.da, n:'Text models launched after May' }, { k:'dot', c:COL.db, n:'Text models already on sale in May' }],
-  components:[{ k:'dot', c:COL.ca, n:'Text SKUs with a cached input price' }] };
+  spread:[{ k:'dot', c:COL.lo, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.hi, n:'Price more than 3\u00d7 the cheapest vendor' }],
+  drift:[{ k:'dot', c:COL.hi, n:'Text models launched after May' }, { k:'dot', c:COL.lo, n:'Text models already on sale in May' }],
+  components:[{ k:'dot', c:COL.hi, n:'Text SKUs with a cached input price' }] };
 /* Twelve months and the whole token market for three of the forces (November 29, 2026): every sustained
    list price change since tracking began; every listing of a model sold by three or more vendors; the
    median text output price against the index of models already on sale in May. */
@@ -104,7 +105,7 @@ function field(k){
   });
   var lab = { turnover:'listings added and withdrawn', reprice:'the SKUs whose list price changed in 12 months', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since May against those sold in May', components:'the text SKUs with a cached input price' }[k];
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
-    + Object.keys(groups).map(function(c){ return '<g fill="' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
+    + Object.keys(groups).map(function(c){ return '<g style="fill:' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
   FC = {}; FC[key] = out; return out;
 }
 
