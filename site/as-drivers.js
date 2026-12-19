@@ -342,7 +342,7 @@ if(r && +r.n){
   FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> sustained changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
 }
 if(sp && +sp.ge2 && +sp.listings){
-  FFIG.spread = { v:'1 in ' + Math.round(sp.listings / sp.ge2), d:'(listings at double the cheapest price)' };
+  FFIG.spread = { v:I(sp.ge2), d:'(listings at double the cheapest price or more)' };
   FTXT.spread = 'Of ' + I(sp.listings) + ' listings for ' + sp.models + ' models sold by three or more vendors, <strong>' + I(sp.ge2) + '</strong> cost at least twice what the cheapest vendor charges for the same model, at ' + sp.vendors_2x + ' of ' + sp.vendors + ' vendors.';
 }
 if(dr && dr.spot_vs_base != null && dr.index_level != null){
