@@ -207,3 +207,35 @@
   }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
+
+/* 4. Line breaks (December 19, 2026): the stylesheet balances every text block; browsers balance up to six lines
+   only, so a longer paragraph is marked .as-long and keeps the measure with no lone last word instead. Checked
+   after fonts load, on resize, and when sections draw themselves. */
+(function(){
+  var SEL = 'p,li,dd,blockquote,figcaption,td,.as-prose,div,span';
+  function lines(el){
+    var r = document.createRange(); r.selectNodeContents(el);
+    var tops = {}, n = 0;
+    [].forEach.call(r.getClientRects(), function(x){ if(x.width < 1) return; var k = Math.round(x.top / 4); if(!tops[k]){ tops[k] = 1; n++; } });
+    return n;
+  }
+  function mark(root){
+    [].forEach.call((root || document).querySelectorAll(SEL), function(el){
+      if((el.textContent || '').length < 280) { if(el.classList.contains('as-long')) el.classList.remove('as-long'); return; }
+      if([].some.call(el.children, function(c){ return /^(P|DIV|LI|UL|OL|TABLE|SECTION)$/.test(c.tagName); })) return;
+      el.classList.remove('as-long');
+      if(lines(el) > 6) el.classList.add('as-long');
+    });
+  }
+  var t = 0; function soon(){ clearTimeout(t); t = setTimeout(function(){ mark(); }, 200); }
+  function start(){
+    soon();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', soon);
+    var mo = new MutationObserver(soon); mo.observe(document.body, { childList:true, subtree:true });
+    setTimeout(function(){ mo.disconnect(); }, 15000);
+    document.addEventListener('click', function(){ setTimeout(soon, 300); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

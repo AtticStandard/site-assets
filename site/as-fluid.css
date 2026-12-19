@@ -287,3 +287,8 @@ body .as-close-t,body .as-close-p{font-family:var(--font-sans)}
 @media (max-width:767px){.as-cd:not(.up){transform:translateY(100%)}.as-cd:not(.up) .as-cd-tab{bottom:calc(100% + var(--s4) + env(safe-area-inset-bottom,0px));right:var(--gutter);height:36px;padding:0 var(--s4);gap:var(--s2);border-bottom:1px solid var(--border);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4)}.as-cd:not(.up) .as-cd-tab svg{display:none}}
 /* The footer keeps LinkedIn and X; the code repository link is withdrawn (December 19, 2026). */
 .atom-footer-socials a[href*="github.com"]{display:none !important}
+/* One line-break rule for all text (December 19, 2026): every block of up to six lines breaks into lines of even
+   length, so no line ends with a few words alone; a longer paragraph (marked .as-long by as-extras.js) keeps the
+   measure and avoids a lone last word. Only the wrapping style is set, so nowrap labels stay on one line. */
+html body,html body :is(p,li,dd,dt,figcaption,blockquote,td,th,label,span,div,a,h1,h2,h3,h4,h5,h6,button){text-wrap-style:balance !important}
+html body .as-long{text-wrap-style:pretty !important}

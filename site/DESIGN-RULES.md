@@ -80,9 +80,10 @@ Size scale (nothing on the site sits between these steps):
 | 11px | Labels and eyebrows, upper case with letter spacing |
 | 10px | Axis text |
 
-Line breaks: a subtitle or tagline stays on one line up to 1,040px; a longer one, or any one on a narrower screen,
-breaks into lines of even length so no line ends with two or three words alone. Headlines break evenly too. Running
-text keeps the 880px measure and never ends on a single word.
+Line breaks: every block of text up to six lines long, at any size (headlines, subtitles, taglines, descriptions,
+notes, footnotes, table cells, list items), breaks into lines of even length, so no line ends with a few words
+alone. A paragraph longer than six lines keeps the 880px measure and never ends on a single word. Labels set not to
+wrap stay on one line.
 
 ## Other visuals
 
