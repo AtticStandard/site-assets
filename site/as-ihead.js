@@ -12,9 +12,10 @@
      about        the ancient Attic standard: routes from Athens across the Mediterranean
      contact      Athens and New York, joined
      legal        ruled lines of a document (Privacy Policy, Terms and Conditions)
+   December 19, 2026: the coverage, contact and about pictures are drawn from the site's one map (site/as-map.js).
    Loaded site-wide as a registered script; it does nothing on pages not listed here. */
 (function(){
-  var BASE = 'https://cdn.jsdelivr.net/gh/AtticStandard/site-assets@a1892b38c0f56b361ca199cf6a13412c82df7797/site/ihead/';
+  var BASE = 'https://cdn.jsdelivr.net/gh/AtticStandard/site-assets@775cab892ba896b58d72f852921c34bb034c307d/site/ihead/';
   var MAP = { '/indexes':'indexes', '/coverage':'coverage', '/clause':'clause', '/access':'terminal', '/primer':'primer',
     '/methodology':'methodology', '/about':'about', '/contact':'contact', '/privacy-policy':'legal', '/terms-and-conditions':'legal' };
 
