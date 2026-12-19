@@ -90,7 +90,26 @@
     /* 5. Who we are: the founder and the name */
     if(f){
       var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
-      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded and led by an information economist.'), fh.nextSibling);
+      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Founded and led by Stamos Kanellakis and Steriani Karamanlis, with 45 years between them in pricing and institutional relationships.'), fh.nextSibling);
+      /* December 19, 2026: both founders side by side, no portrait; the quote sits under Stamos. */
+      var fq = f.querySelector('.abo-fq');
+      if(fq && !f.querySelector('.abo-team')){
+        var q = fq.querySelector('blockquote'), li = fq.querySelector('.abo-li');
+        var svg = li ? li.querySelector('svg') : null, icon = svg ? svg.outerHTML : '';
+        function member(name, role, bio, url){
+          var m = el('div', 'abo-pm');
+          m.appendChild(el('p', 'abo-pn', '<b>' + name + '</b><span>' + role + '</span>'));
+          m.appendChild(el('p', 'abo-pb', bio));
+          return { box:m, link:el('a', 'abo-li', icon + 'Connect on LinkedIn') , url:url };
+        }
+        var a = member('Stamos Kanellakis', 'Founder and CEO', 'Twenty-five years pricing technology products and services, as an information economist and a senior pricing strategist at Zuora.', 'https://www.linkedin.com/in/stamoskanellakis/');
+        var b = member('Steriani Karamanlis', 'Co-founder and Chief Commercial Officer', 'Two decades managing institutional relationships in New York, from the office of HBO’s chairman to the United World Colleges and an endowed chair at Tufts University.', 'https://www.linkedin.com/in/sterianikaramanlis/');
+        [a, b].forEach(function(x){ x.link.href = x.url; x.link.target = '_blank'; x.link.rel = 'noopener'; });
+        if(q) a.box.appendChild(q);
+        a.box.appendChild(a.link); b.box.appendChild(b.link);
+        var team = el('div', 'abo-team'); team.appendChild(a.box); team.appendChild(b.box);
+        fq.parentNode.replaceChild(team, fq);
+      }
     }
     /* 6. Company: one sentence in place of the facts table (no contact line), then the name and its origin */
     var co = $('abo-c');
