@@ -134,9 +134,11 @@
   /* House voice (December 2, 2026): formal, third-person wording in the PRA voice; the three conditions read as the
      cause of the gap the opening sentence names, and the closing line states the consequence. */
   var FORMAL = [
+    ['Any figure can be queried or challenged at info@atticstandard.com. Each is logged, acknowledged, and answered in writing.', 'Each query or challenge, sent to info@atticstandard.com, is logged and answered in writing.'],
+    ['followed by an independent review of IOSCO alignment.', 'then an independent review of IOSCO alignment.'],
     ['Energy, metals and freight are bought against independent benchmarks that both sides of a contract accept, while AI inference, one of the fastest-growing infrastructure markets, had none.', 'Energy, metals and freight are bought against independent benchmarks that both sides of a contract accept, while AI inference, one of the fastest-growing infrastructure markets, had none. Three features of the market account for the gap.'],
     ['Units of each vendor’s choosing', 'Units set by each vendor', '='],
-    ['Tokens, images, seconds of video and characters, with cached tiers, context bands and modes that differ from one vendor to the next.', 'Prices are quoted in tokens, images, seconds of video or characters, with cached tiers, context bands and modes that differ from one vendor to the next.'],
+    ['Tokens, images, seconds of video and characters, with cached tiers, context bands and modes that differ from one vendor to the next.', 'Prices are quoted in tokens, images, seconds of video or characters, with tiers and modes set by each vendor.'],
     ['Prices that move after signing', 'Prices revised after signing', '='],
     ['Rates are cut, raised and repackaged, and each change is announced by the vendor it suits.', 'Rates are reduced, increased and repackaged, and each revision is announced by the vendor making it.'],
     ['Contracts that outlast the rate card', 'Terms that outlast the rate card', '='],
@@ -148,10 +150,10 @@
     ['Early sight of a figure', 'Advance sight of a figure', '='],
     ['No vendor, client or salesperson sees an assessment before it is published.', 'No vendor, client or member of the commercial team sees an assessment before it is published.'],
     ['One published figure, read by both sides of a contract and the people around it.', 'A single published figure, used by both parties to a contract and by those who advise them.'],
-    ['Check a quote against the market before signing, and put the commitment on an index so its price follows the market.', 'Assess a quotation against the market before signing, and link the commitment to an index so that its price follows the market.'],
-    ['Budget inference against a published series rather than a vendor’s rate card, and see where the market has moved.', 'Budget for inference against a published series rather than a vendor’s rate card, and track how the market has moved.'],
+    ['Check a quote against the market before signing, and put the commitment on an index so its price follows the market.', 'Assess a quotation against the market before signing, and link the commitment to an index that follows it.'],
+    ['Budget inference against a published series rather than a vendor’s rate card, and see where the market has moved.', 'Budget against a published series rather than a vendor’s rate card, and track how the market has moved.'],
     ['Model wording that ties a commitment to an index, with every settlement written out.', 'Model contract wording that links a commitment to an index, with each settlement set out in full.'],
-    ['Inclusion is free and decided under published admission rules. A price can be queried and corrected at source.', 'Inclusion is free of charge and decided under published admission rules, and any price can be queried and corrected at source.'],
+    ['Inclusion is free and decided under published admission rules. A price can be queried and corrected at source.', 'Inclusion is free under published admission rules, and any price can be queried and corrected at source.'],
     ['Benchmark what a client pays for inference against an independent reference rather than a sample of quotes.', 'Benchmark a client’s inference prices against an independent reference rather than a sample of quotations.'],
     ['Index levels and market measures may be cited with attribution, each with its publication date.', 'Index levels and market measures may be cited with attribution and their publication date.'],
     ['Advisers', 'Advisors', '='],

@@ -40,6 +40,7 @@
       ['See your contract against the market it follows.', 'Contracts measured against the market.'],
       ['Nothing is estimated or modeled, so every level traces back to its prices.', 'Nothing is estimated or modeled, so every level traces to its prices.'],
       ['so contracts settle on rules both sides know.', 'so contracts settle on known rules.'],
+      ['from government schedules to cloud and data platform terms, to find where the unit price is set and what fixes it for the term. Finds ten gaps for procurement, finance and legal to check before they sign.', 'from government schedules to platform terms, to find where the unit price is set and what fixes it. Finds ten gaps to check before signing.'],
       ['In the Attic Standard Terminal, both sides of a contract see the index it settles on, the prices behind it, and what each bill comes to under the Clause.', 'In the Terminal, both parties see the index a contract settles on, the prices behind it and each bill under the Clause.'],
       ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
     ],
@@ -81,6 +82,7 @@
       ['Prices are dated to the Monday of their capture week and published once verified.', 'Prices are dated to the start of their capture week and published once verified.']
     ],
     '/contact': [
+      ['Market research and analyst coverage', 'Research and analyst coverage', '='],
       ['Questions about the indexes, the Clause or the Terminal go straight to the people who build them. We reply within one business day.', 'Questions about the indexes, the Clause or the Terminal are answered by the team that builds them, within one business day.']
     ]
   };
