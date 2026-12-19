@@ -41,13 +41,13 @@ var FL = {
    driver lights its SKUs in the highlight blue, the map's family, light for the stronger case and deep
    for the milder one; the field is the fifth grey (--bar-5). Colours come from the site tokens in as-fluid.css. */
 var COL = { base:'var(--bar-5)', hi:'var(--mark-1)', lo:'var(--mark-2)', ru:'var(--up)', rd:'var(--down)' };
-var FMAP = { turnover:['hi', 'lo'], reprice:['ru', 'rd'], spread:['lo', 'hi'], drift:['hi', 'lo'], components:['hi'] };
+var FMAP = { turnover:['hi', 'lo'], reprice:['ru', 'rd'], spread:['lo', 'hi'], drift:['hi', 'lo'], components:['hi', 'lo'] };
 var FLG = {
   turnover:[{ k:'dot', c:COL.hi, n:'Model addition' }, { k:'dot', c:COL.lo, n:'Model delist' }],
   reprice:[{ k:'dot', c:COL.ru, n:'Price increase' }, { k:'dot', c:COL.rd, n:'Price reduction' }],
   spread:[{ k:'dot', c:COL.lo, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.hi, n:'Price more than 3\u00d7 the cheapest vendor' }],
   drift:[{ k:'dot', c:COL.hi, n:'Text models launched since Base' }, { k:'dot', c:COL.lo, n:'Text models on sale at Base' }],
-  components:[{ k:'dot', c:COL.hi, n:'SKUs with a cached input price' }] };
+  components:[{ k:'dot', c:COL.hi, n:'Cached input price' }, { k:'dot', c:COL.lo, n:'Input price compared' }] };
 /* Twelve months and the whole token market for three of the forces (November 29, 2026): every sustained
    list price change since tracking began; every listing of a model sold by three or more vendors; the
    median text output price against the index of models already on sale in May. */
@@ -106,7 +106,7 @@ function field(k){
       groups[cls].push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (cls === 'base' ? r : Math.min(r * 1.3, r + 0.8)).toFixed(2) + '"></circle>');
     }
   });
-  var lab = { turnover:'listings added and withdrawn since Base', reprice:'the SKUs whose list price changed since Base', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since Base against those on sale at Base', components:'the SKUs with a cached input price' }[k];
+  var lab = { turnover:'listings added and withdrawn since Base', reprice:'the SKUs whose list price changed since Base', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since Base against those on sale at Base', components:'the SKUs with a cached input price and the input prices they are compared with' }[k];
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
     + Object.keys(groups).map(function(c){ return '<g style="fill:' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
   FC = {}; FC[key] = out; return out;
