@@ -85,6 +85,10 @@ notes, footnotes, table cells, list items), breaks into lines of even length, so
 alone. A paragraph longer than six lines keeps the 880px measure and never ends on a single word. Labels set not to
 wrap stay on one line.
 
+Text columns: every grid of text columns on a page sits on one 48px gap, and text set in columns fills its
+column (no lone last word) instead of balancing, so the space between columns reads the same everywhere. Pairs
+inside a card keep 24px; charts keep their own spacing.
+
 ## Other visuals
 
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48px; nothing in between.
