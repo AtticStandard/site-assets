@@ -59,6 +59,8 @@ var FTXT = {
   reprice:'Vendors made <strong>242</strong> sustained changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
   drift:'Since Base the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale at Base is down 0.8%. The fall came from models launched since, which a contract tied to the models it signed for at Base does not get.' };
+var FFNK = { turnover:'Listing: one model sold by one vendor. Renamed models count once, withdrawals count after two publications, and bulk changes in capture are left out.',
+  spread:'Each model is compared in its own unit and currency; a price below a third of the model\u2019s median is not taken as the cheapest.' };
 var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure. Base: May 2026, the starting point of every Attic Standard index.';
 /* The legend opens on what a block is, the same on all five tabs (December 1, 2026): a small block of
    points in the field's own grey, named Vendor (pricing SKUs). */
@@ -323,7 +325,7 @@ b.setAttribute('aria-label', DRV[n].name + ': ' + f.v + ' ' + f.d);
 function note(k){
 var n = document.querySelector('#hpDrivers .as-note'); if(!n || !AS.footnote) return;
 n.removeAttribute('data-fn');
-AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN + (k === 'turnover' ? ' ' + FN.turnover : '') : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
+AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN + (FFNK[k] ? ' ' + FFNK[k] : '') : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
 }
 
 /* The field from the publication itself (November 29, 2026): build_clause_page() returns the vendor
