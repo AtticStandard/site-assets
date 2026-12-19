@@ -25,6 +25,7 @@
 
   /* ---------- styles ---------- */
   var css = ''
+    + '#atomIC .ixv-flat{margin:0 0 var(--s5);font-size:var(--fs-ui);color:var(--l4)}'
     + '#atomIC .ixv-sw{flex:1 1 0;min-width:60px;display:flex;flex-direction:column;gap:2px;padding-top:9px}'
     + '#atomIC .bh-r.ixv-r{align-items:flex-start}'
     + '#atomIC .bh .ixv-st{display:block;width:100%;height:20px;overflow:visible;margin-top:-9px}'
@@ -240,10 +241,31 @@
     });
   }
 
+  /* ---------- an index that has not moved since its base (December 19, 2026) ----------
+     When every price component of the selected index has stood at 100.00 at every publication since
+     its base, a note under the details row says so, so the flat line reads as measured, not missing. */
+  var FLAT = {};
+  function flat(card, code){
+    var meta = card.querySelector('.isel-meta') || card.querySelector('#atomIC .isel-meta'), note = card.querySelector('.ixv-flat');
+    function show(base){
+      if(!base){ if(note) note.remove(); return; }
+      if(!note){ note = document.createElement('p'); note.className = 'as-note ixv-flat'; }
+      var at = document.querySelector('#atomIC .isel-meta');
+      if(at && note.previousElementSibling !== at) at.parentNode.insertBefore(note, at.nextSibling);
+      var d = window.AS && AS.fmtDate ? AS.fmtDate(base) : base;
+      note.textContent = 'No list price in this index has changed since its ' + d + ' base, so every price component stands at 100.0.';
+    }
+    if(code in FLAT){ show(FLAT[code]); return; }
+    get('/v_index_rebased?index_code=eq.' + encodeURIComponent(code) + '&select=date,level&order=date.asc').then(function(rows){
+      var still = rows.length > 1 && rows.every(function(r){ return Math.abs(+r.level - 100) < 0.005; });
+      FLAT[code] = still ? rows[0].date : null; show(FLAT[code]);
+    }).catch(function(){ FLAT[code] = null; });
+  }
+
   /* ---------- wiring ---------- */
   function run(){
     var card = document.getElementById('atom-index-card'), codeEl = document.getElementById('selCode');
-    if(card && codeEl){ var code = codeEl.textContent.trim(); if(code){ behaviour(card, code); composition(card, code); } }
+    if(card && codeEl){ var code = codeEl.textContent.trim(); if(code){ behaviour(card, code); composition(card, code); flat(card, code); } }
     kpis();
   }
   var tm = 0; function soon(){ clearTimeout(tm); tm = setTimeout(run, 60); }
