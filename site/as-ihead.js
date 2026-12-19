@@ -36,7 +36,7 @@
       ['Your contract can settle on a published, blended or custom index, and start from its spot price.', 'A contract can settle on a published, blended or custom index, and start from its spot price.'],
       ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every figure traces to the prices behind it.'],
       ['The instrument, not a participant: no capacity resold, no requests routed, no margin earned on prices, and no vendor sees a figure before publication.', 'Attic Standard resells no capacity, routes no requests and earns no margin on prices, and no vendor sees a figure before publication.'],
-      ['See your contract against the market it follows.', 'Every contract, measured against the market it follows.'],
+      ['See your contract against the market it follows.', 'Contracts measured against the market.'],
       ['In the Attic Standard Terminal, both sides of a contract see the index it settles on, the prices behind it, and what each bill comes to under the Clause.', 'In the Terminal, both parties see the index a contract settles on, the prices behind it and each bill under the Clause.'],
       ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
     ],
@@ -54,7 +54,7 @@
       ['The index, plus or minus your agreed terms', 'The index, adjusted by the agreed terms', '='],
       ['Contract wording for counsel to adapt. A starting point, not legal advice.', 'Contract wording for counsel to adapt, provided as a starting point and not as legal advice.'],
       ['Eight provisions. The optional ones are switched on in Schedule A.', 'Eight provisions, of which the optional ones are activated in Schedule A.'],
-      ['One subscription per contract, billed yearly and set by the commitment in Schedule A. No fee depends on the level an index publishes.', 'One subscription per contract, billed annually and set by the commitment in Schedule A, with no fee dependent on the level an index publishes.'],
+      ['One subscription per contract, billed yearly and set by the commitment in Schedule A. No fee depends on the level an index publishes.', 'One subscription per contract, billed annually and set by the commitment in Schedule A, never by the level an index publishes.'],
       ['for blend weights from your own use, tested on the published history.', 'for blend weights derived from the buyer’s own usage, tested on the published history.'],
       ['We take your models, terms and volumes, and set out the index and wording your contract would use.', 'From the models, terms and volumes provided, Attic Standard sets out the index and wording the contract would use.'],
       ['Minimum spend', 'Minimum commitment', '='],
