@@ -136,6 +136,7 @@
     ['Inclusion is free and decided under published admission rules. A price can be queried and corrected at source.', 'Inclusion is free of charge and decided under published admission rules, and any price can be queried and corrected at source.'],
     ['Benchmark what a client pays for inference against an independent reference rather than a sample of quotes.', 'Benchmark a client’s inference prices against an independent reference rather than a sample of quotations.'],
     ['Index levels and market measures may be cited with attribution, each with its publication date.', 'Index levels and market measures may be cited with attribution and their publication date.'],
+    ['Advisers', 'Advisors', '='],
     ['Quoting a figure', 'Citation', '='],
     ['Credit Attic Standard and the publication date with any index level you quote.', 'Any index level cited should credit Attic Standard and state its publication date.']
   ];
