@@ -239,3 +239,43 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* 5. Text columns (December 19, 2026): text set in columns fills its column (as-fluid.css), so the space between
+   columns is the same everywhere. Where that leaves a two-line block with only a few words on its second line, the
+   block is marked .as-bal and breaks into two even lines. Checked at the same moments as section 4. */
+(function(){
+  var COLS = '.as-mb-l,.as-pb,.cg,.ixv-cmp,.bh,.covgrid,.mk-grid,.cov-crit,.mth-g3,.mth-g2,.cla-bn-g,.cla-bn-two,.abo-g3,.abo-pay,.abo-gvc,.abo-team,.cx-of';
+  var BLK = /^(block|flex|grid|list-item|table|flow-root)$/;
+  function rows(el){
+    var r = document.createRange(); r.selectNodeContents(el);
+    var m = {}, keys = [];
+    [].forEach.call(r.getClientRects(), function(x){ if(x.width < 1) return; var k = Math.round(x.top / 4);
+      var hit = null; keys.forEach(function(q){ if(Math.abs(q - k) <= 2) hit = q; });
+      if(hit === null){ keys.push(k); m[k] = 0; hit = k; } m[hit] += x.width; });
+    keys.sort(function(a, b){ return a - b; });
+    return keys.map(function(k){ return m[k]; });
+  }
+  function mark(){
+    [].forEach.call(document.querySelectorAll(COLS), function(g){
+      [].forEach.call(g.querySelectorAll('p,li,dd,dt,span,div,a'), function(el){
+        if((el.textContent || '').trim().length < 20) return;
+        if([].some.call(el.children, function(c){ return BLK.test(getComputedStyle(c).display); })) return;
+        el.classList.remove('as-bal');
+        var w = el.clientWidth; if(!w) return;
+        var r = rows(el);
+        if(r.length === 2 && r[1] < 0.4 * w) el.classList.add('as-bal');
+      });
+    });
+  }
+  var t = 0; function soon(){ clearTimeout(t); t = setTimeout(mark, 250); }
+  function start(){
+    soon();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', soon);
+    var mo = new MutationObserver(soon); mo.observe(document.body, { childList:true, subtree:true });
+    setTimeout(function(){ mo.disconnect(); }, 15000);
+    document.addEventListener('click', function(){ setTimeout(soon, 300); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
