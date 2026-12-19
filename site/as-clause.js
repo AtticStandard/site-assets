@@ -152,7 +152,7 @@
     var h = '<div class="cla-h">Contract</div><div class="cla-h cla-x">Terms</div><div class="cla-h cla-r cla-x">At signing</div><div class="cla-h cla-r cla-x">Under the Clause</div><div class="cla-h cla-r">Difference</div>';
     LIST.forEach(function(C){
       h += '<div class="cla-nm">' + esc(C.c.tab) + '</div><div class="cla-x">' + esc(C.c.terms) + '</div><div class="cla-r cla-x">' + money(C.fixedTd) + '</div><div class="cla-r cla-x">' + money(C.min ? C.fixedTd : C.indTd) + '</div>' +
-        '<div class="cla-r cla-sv">' + (C.min ? money(C.use) + ' more usage' : C.saved >= 0 ? money(C.saved) + ' saved' : money(-C.saved) + ' above') + '</div>';
+        '<div class="cla-r cla-sv">' + (C.min ? money(C.use) + ' in added usage' : C.saved >= 0 ? money(C.saved) + ' saved' : money(-C.saved) + ' above') + '</div>';
     });
     set('clTbl', h);
   }

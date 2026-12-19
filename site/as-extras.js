@@ -154,7 +154,7 @@
     '<div class="as-cd-row">' + f('email', 'Work email', inp('email', 'email', 'email')) + f('company', 'Company', inp('company', 'text', 'organization')) + '</div>' +
     '<div class="as-cd-row">' + f('topic', 'What can we help with', '<select class="as-cd-i" id="asCd-topic" name="topic"><option value="">Select an option</option>' + TOPICS.map(function(t){ return '<option>' + t + '</option>'; }).join('') + '</select>', true) + '</div>' +
     '<div class="as-cd-row">' + f('msg', 'Message', '<textarea class="as-cd-i" id="asCd-msg" name="msg" placeholder="Tell us what you are working on"></textarea>', true) + '</div>' +
-    '<div class="as-cd-act"><button type="submit" class="as-cd-go">Send message</button><p class="as-cd-n as-cd-r">Your details are used to answer your enquiry and are not shared with third parties.</p></div></form></div>';
+    '<div class="as-cd-act"><button type="submit" class="as-cd-go">Send message</button><p class="as-cd-n as-cd-r">Your details are used to answer your inquiry and are not shared with third parties.</p></div></form></div>';
 
   function mount(){
     var cd = document.createElement('div'); cd.className = 'as-cd'; cd.id = 'asCd'; cd.innerHTML = html;

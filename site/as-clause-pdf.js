@@ -115,7 +115,7 @@
       var saved = st.reduce(function(a, m){ return a + (m.fx - m.ix); }, 0);
       var use = st.reduce(function(a, m){ return a + (m.set ? m.fx * (100 / m.set - 1) : m.fx * (m.fx / m.ix - 1)); }, 0);
       var t = TERMS[id] || [id, ct.label || ''];
-      var diff = min ? money(use) + ' more usage' : saved >= 0 ? money(saved) + ' saved' : money(-saved) + ' above';
+      var diff = min ? money(use) + ' in added usage' : saved >= 0 ? money(saved) + ' saved' : money(-saved) + ' above';
       rows += '<tr><td>' + esc(t[0]) + '</td><td>' + esc(t[1]) + '</td><td class="r">' + money(ct.fixed_td) + '</td><td class="r">' + money(min ? ct.fixed_td : ct.indexed_td) + '</td><td class="r">' + diff + '</td></tr>';
       if(id === 'ILLUS-FLG-2026-06' && st.length){
         var from = MONTH[+st[0].ym.slice(5, 7) - 1];

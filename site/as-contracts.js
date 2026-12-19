@@ -82,7 +82,7 @@
     var saved = st.reduce(function(a, m){ return a + (m.fx - m.ix); }, 0);
     var use = st.reduce(function(a, m){ return a + (m.set ? m.fx * (100 / m.set - 1) : m.fx * (m.fx / m.ix - 1)); }, 0);
     var out = Math.round(min ? use : saved), c = COPY[ct.id] || { tab:ct.id, terms:ct.label || '' };
-    return { tab:c.tab, terms:c.terms, min:min, out:out, kind:min ? 'more usage' : out >= 0 ? 'saved' : 'paid above',
+    return { tab:c.tab, terms:c.terms, min:min, out:out, kind:min ? 'in added usage' : out >= 0 ? 'saved' : 'paid above',
       pay:st.map(function(m){ return m.ix / m.fx * 100; }),
       idx:st.map(function(m){ return (m.legs || []).reduce(function(a, l){ return a + (+l.idx) * (+l.share); }, 0) || null; }),
       mons:st.map(function(m){ return MON3[+String(m.ym).slice(5, 7) - 1]; }) };
