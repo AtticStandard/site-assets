@@ -162,6 +162,9 @@
     var ser = p.series || {}, last = function(k){ var s = ser['AIPI TXT GLB|' + k]; return s && s.length ? +s[s.length - 1][1] - 100 : 0; };
     var tl = last('output'), dc = last('cached'), r = p.reprice || {}, L = p.listings || {};
     var pr = ((p.spread || {}).prices || []).map(Number).sort(function(a, b){ return a - b; }), ratio = pr.length ? pr[pr.length - 1] / pr[0] : 0;
+    /* Since Base (December 19, 2026): repricing and turnover count from the May 2026 base, as on the homepage;
+       the 13-week figures remain the fallback for older publications. */
+    var RB = (p.field || {}).reprice || {}, rn = RB.since ? RB.n : r.n, MA = L.added_may != null, la = MA ? L.added_may : L.added_13w, lg = MA ? L.gone_may : L.gone_13w;
     /* Since November 17, 2026 the five drivers read exactly as on the homepage: the same order, the
        same headline figures and the same breakdown in brackets. Drift shows the input or output index
        leg that has moved most since May; cached input belongs to Component shifts. */
@@ -171,15 +174,15 @@
     var hk = hl[0].split('|'), hn = (NAMES[hk[0].split(' ')[1]] || hk[0]) + ' ' + (LEG[hk[1]] || hk[1]);
     var di = -last('input'), dcf = -dc;
     var D = [['Vendor spread', ratio.toFixed(1) + '&times;', '(highest price over lowest for one model, ' + pr.length + ' vendors)'],
-             ['Vendor repricing', int(r.n), '(price changes in 13 weeks: ' + int(r.down) + ' cuts, ' + int(r.up) + ' rises)'],
-             ['Price drift', pct(hl[1], 2), '(' + hn.toLowerCase() + ' index since May)'],
-             ['Component shifts', (di > 0.05 && dcf > 0) ? (dcf / di).toFixed(1) + '&times;' : pct(dc, 2), '(cached input ' + pct(dc, 2) + ' vs input ' + pct(-di, 2) + ' since May)'],
-             ['Model turnover', int(+L.added_13w + +L.gone_13w), '(model listings in 13 weeks: ' + int(L.added_13w) + ' added, ' + int(L.gone_13w) + ' withdrawn)']];
+             ['Vendor repricing', int(rn), RB.since ? '(sustained price changes since Base)' : '(price changes in 13 weeks: ' + int(r.down) + ' cuts, ' + int(r.up) + ' rises)'],
+             ['Price drift', pct(hl[1], 2), '(' + hn.toLowerCase() + ' index since Base)'],
+             ['Component shifts', (di > 0.05 && dcf > 0) ? (dcf / di).toFixed(1) + '&times;' : pct(dc, 2), '(cached input ' + pct(dc, 2) + ' vs input ' + pct(-di, 2) + ' since Base)'],
+             ['Model turnover', int(+la + +lg), '(model listings ' + (MA ? 'since Base' : 'in 13 weeks') + ': ' + int(la) + ' added, ' + int(lg) + ' withdrawn)']];
     D.forEach(function(d, i){ var e = $('clD' + i); if(!e) return; e.querySelector('.cla-k').textContent = d[0]; e.querySelector('.cla-n').innerHTML = d[1]; e.querySelector('.cla-t').textContent = d[2]; });
     var gap = Math.round(Math.abs(tl) / 100 * 1e7 / 1000) * 1000;
     set('clScaleN', money(gap) + ' a year');
     set('clScaleT', 'What a $10 million contract held at May prices now pays ' + (tl <= 0 ? 'above' : 'below') + ' the market.');
-    set('clFact', 'In the last 13 weeks, vendors added <b>' + int(L.added_13w) + '</b> model listings and withdrew&nbsp;<b>' + int(L.gone_13w) + '</b>.');
+    set('clFact', (MA ? 'Since the May 2026 base' : 'In the last 13 weeks') + ', vendors added <b>' + int(la) + '</b> model listings and withdrew&nbsp;<b>' + int(lg) + '</b>.');
   }
 
   function fill(p){

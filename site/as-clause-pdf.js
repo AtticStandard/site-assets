@@ -101,12 +101,15 @@
     var ser = p.series || {}, last = function(k){ var s = ser['AIPI TXT GLB|' + k]; return s && s.length ? +s[s.length - 1][1] - 100 : 0; };
     var tl = last('output'), dc = last('cached'), r = p.reprice || {}, L = p.listings || {};
     var pr = ((p.spread || {}).prices || []).map(Number).sort(function(a, b){ return a - b; }), ratio = pr.length ? pr[pr.length - 1] / pr[0] : 0;
-    [[Math.abs(tl).toFixed(2) + '%', (tl <= 0 ? 'Fall' : 'Rise') + ' in text output prices on the same models since May'],
-     [int(r.n), 'List price changes in 13 weeks: ' + int(r.down) + ' cuts, ' + int(r.up) + ' rises'],
-     [int(L.added_13w), 'Model listings added in 13 weeks, with ' + int(L.gone_13w) + ' withdrawn'],
-     [Math.abs(dc).toFixed(2) + '%', (dc <= 0 ? 'Fall' : 'Rise') + ' in cached input prices since May'],
+    /* Since Base (December 19, 2026): repricing and turnover count from the May 2026 base, as on the homepage;
+       the 13-week figures remain the fallback for older publications. */
+    var RB = (p.field || {}).reprice || {}, rn = RB.since ? RB.n : r.n, MA = L.added_may != null, la = MA ? L.added_may : L.added_13w, lg = MA ? L.gone_may : L.gone_13w;
+    [[Math.abs(tl).toFixed(2) + '%', (tl <= 0 ? 'Fall' : 'Rise') + ' in text output prices on the same models since the May 2026 base'],
+     [int(rn), RB.since ? 'Sustained list price changes since the May 2026 base' : 'List price changes in 13 weeks: ' + int(r.down) + ' cuts, ' + int(r.up) + ' rises'],
+     [int(la), 'Model listings added ' + (MA ? 'since the May 2026 base' : 'in 13 weeks') + ', with ' + int(lg) + ' withdrawn'],
+     [Math.abs(dc).toFixed(2) + '%', (dc <= 0 ? 'Fall' : 'Rise') + ' in cached input prices since the May 2026 base'],
      [ratio.toFixed(1) + '&times;', 'Highest to lowest price for one model, ' + pr.length + ' vendors']].forEach(function(d, i){ put('d' + i + 'n', d[0]); put('d' + i + 't', d[1]); });
-    put('fact', 'In the last 13 weeks, vendors added ' + int(L.added_13w) + ' model listings and withdrew ' + int(L.gone_13w) + '.');
+    put('fact', (MA ? 'Since the May 2026 base' : 'In the last 13 weeks') + ', vendors added ' + int(la) + ' model listings and withdrew ' + int(lg) + '.');
     var by = {}, rows = '';
     (p.contracts || []).forEach(function(ct){ by[ct.id] = ct; });
     var ids = ORDER.filter(function(id){ return by[id]; }); (p.contracts || []).forEach(function(ct){ if(ids.indexOf(ct.id) < 0) ids.push(ct.id); });

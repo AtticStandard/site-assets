@@ -46,7 +46,7 @@ var FLG = {
   turnover:[{ k:'dot', c:COL.hi, n:'Model addition' }, { k:'dot', c:COL.lo, n:'Model delist' }],
   reprice:[{ k:'dot', c:COL.ru, n:'Price increase' }, { k:'dot', c:COL.rd, n:'Price reduction' }],
   spread:[{ k:'dot', c:COL.lo, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.hi, n:'Price more than 3\u00d7 the cheapest vendor' }],
-  drift:[{ k:'dot', c:COL.hi, n:'Text models launched after May' }, { k:'dot', c:COL.lo, n:'Text models already on sale in May' }],
+  drift:[{ k:'dot', c:COL.hi, n:'Text models launched since Base' }, { k:'dot', c:COL.lo, n:'Text models on sale at Base' }],
   components:[{ k:'dot', c:COL.hi, n:'SKUs with a cached input price' }] };
 /* Twelve months and the whole token market for three of the forces (November 29, 2026): every sustained
    list price change since tracking began; every listing of a model sold by three or more vendors; the
@@ -54,12 +54,12 @@ var FLG = {
 var FFIG = {
   reprice:{ v:'242', d:'(sustained price changes in 12 months)' },
   spread:{ v:'1 in 5', d:'(listings at double the cheapest price)' },
-  drift:{ v:'\u221214.5%', d:'(text output price change since May)' } };
+  drift:{ v:'\u221214.5%', d:'(text output price change since Base)' } };
 var FTXT = {
   reprice:'Vendors made <strong>242</strong> sustained changes to their list prices in 12 months, at 38 vendors and in 37 of 51 weeks. The median rise was <strong>+42.9%</strong>, 25 rises at least doubled the price, and the median cut was 20%.',
   spread:'Of 2,394 listings for 158 models sold by three or more vendors, <strong>522</strong> cost at least twice what the cheapest vendor charges for the same model, at 41 of 48 vendors.',
-  drift:'Since May the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale in May is down 0.8%. The fall came from models launched since, which a contract tied to its May models does not get.' };
-var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure.';
+  drift:'Since Base the median text output price has fallen <strong>14.5%</strong>, while the index of models already on sale at Base is down 0.8%. The fall came from models launched since, which a contract tied to the models it signed for at Base does not get.' };
+var FFN = 'Each block is a vendor and each point one of its SKUs; lit points follow the selected figure. Base: May 2026, the starting point of every Attic Standard index.';
 /* The legend opens on what a block is, the same on all five tabs (December 1, 2026): a small block of
    points in the field's own grey, named Vendor (pricing SKUs). */
 var VBLK = { k:'block', c:COL.base, n:'Vendor (pricing SKUs)' };
@@ -104,7 +104,7 @@ function field(k){
       groups[cls].push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (cls === 'base' ? r : Math.min(r * 1.3, r + 0.8)).toFixed(2) + '"></circle>');
     }
   });
-  var lab = { turnover:'listings added and withdrawn since May', reprice:'the SKUs whose list price changed since May', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since May against those sold in May', components:'the SKUs with a cached input price' }[k];
+  var lab = { turnover:'listings added and withdrawn since Base', reprice:'the SKUs whose list price changed since Base', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since Base against those on sale at Base', components:'the SKUs with a cached input price' }[k];
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
     + Object.keys(groups).map(function(c){ return '<g style="fill:' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
   FC = {}; FC[key] = out; return out;
@@ -115,11 +115,11 @@ function T(x, y, s, cls, anchor, size, w){ return C().text(x, y, s, { cls:cls ||
 function svg(inner, label){ return C().svg(inner, label); }
 function pct(v, dp){ var a = Math.abs(v).toFixed(dp); return (Number(a) === 0 ? '' : (v > 0 ? '+' : '−')) + a + '%'; }
 
-/* Index levels since May for the legs the Clause page follows. Legend with values above the chart
+/* Index levels since Base for the legs the Clause page follows. Legend with values above the chart
 (site rule C); each line names itself on hover. */
 function drift(){
 var c = C(), ser = P.series, keys = Object.keys(ser), hl = keys[0];
-/* The line drawn in white is the index leg that has moved most since May (November 17, 2026). */
+/* The line drawn in white is the index leg that has moved most since Base (November 17, 2026). */
 /* Cached input is left to Component shifts, so drift shows the most-moved input or output leg. */
 var cand = keys.filter(function(k){ return k.split('|')[1] !== 'cached'; }); if(!cand.length) cand = keys; hl = cand[0];
 cand.forEach(function(k){ var a = ser[k], b = ser[hl]; if(Math.abs(+a[a.length - 1][1] - 100) > Math.abs(+b[b.length - 1][1] - 100)) hl = k; });
@@ -140,12 +140,12 @@ g.push(AX.svg());
 var mx = 0; keys.forEach(function(k){ mx = Math.max(mx, Math.abs(chg(k))); });
 var nmh = nm(hl); nmh = nmh.charAt(0).toUpperCase() + nmh.slice(1);
 LGD.drift = [{ k:'line', c:'var(--series)', n:nmh + ' index' }, { k:'thin', c:'var(--bar-3)', n:'Other indexes' }];
-FIG.drift = { v:pct(tl, 2), d:'(' + nm(hl).toLowerCase() + ' index since May)' };
-TXT.drift = 'The text output index is <strong>' + Math.abs(tl).toFixed(2) + '%</strong> ' + (tl <= 0 ? 'below' : 'above') + ' its May level, and other indexes have moved by as much as ' + mx.toFixed(1) + '%.';
-return svg(g.join(''), 'Index legs since May: text output is ' + Math.abs(tl).toFixed(2) + '% ' + (tl <= 0 ? 'below' : 'above') + ' its May level; others have moved by as much as ' + mx.toFixed(1) + '%');
+FIG.drift = { v:pct(tl, 2), d:'(' + nm(hl).toLowerCase() + ' index since Base)' };
+TXT.drift = 'The text output index is <strong>' + Math.abs(tl).toFixed(2) + '%</strong> ' + (tl <= 0 ? 'below' : 'above') + ' its Base level, and other indexes have moved by as much as ' + mx.toFixed(1) + '%.';
+return svg(g.join(''), 'Index legs since Base: text output is ' + Math.abs(tl).toFixed(2) + '% ' + (tl <= 0 ? 'below' : 'above') + ' its Base level; others have moved by as much as ' + mx.toFixed(1) + '%');
 }
 
-/* Every sustained price change since May, by week and size. The scale sits inside the plot at its
+/* Every sustained price change since Base, by week and size. The scale sits inside the plot at its
 left edge; the medians are named in the legend. */
 function reprice(){
 var c = C(), r = P.reprice, ev = P.reprice_events;
@@ -174,10 +174,10 @@ g.push('<path d="M' + (x - 4).toFixed(1) + ',' + (top + 4) + ' L' + x.toFixed(1)
 g.push(AX.svg());
 LGD.reprice = [{ k:'dot', c:'var(--series)', n:'List price change' }];
 FIG.reprice = { v:H.int(r.n), d:'(price changes in 13 weeks: ' + H.int(r.down) + ' cuts, ' + H.int(r.up) + ' rises)' };
-return svg(g.join(''), 'Every sustained price change since May, by week and size; in the last 13 weeks ' + r.n + ' changes, ' + r.down + ' cuts with a median of ' + r.med_down + ' percent and ' + r.up + ' rises with a median of ' + r.med_up + ' percent');
+return svg(g.join(''), 'Every sustained price change since Base, by week and size; in the last 13 weeks ' + r.n + ' changes, ' + r.down + ' cuts with a median of ' + r.med_down + ' percent and ' + r.up + ' rises with a median of ' + r.med_up + ' percent');
 }
 
-/* Listings added and withdrawn each week since May. */
+/* Listings added and withdrawn each week since Base. */
 function turnover(){
 var c = C(), L = P.listings, w = L.weeks, n = w.length, mx = 1, i;
 w.forEach(function(r){ mx = Math.max(mx, r[1], r[2]); });
@@ -191,13 +191,13 @@ g.push('<rect x="' + x.toFixed(1) + '" y="' + (mid + 1).toFixed(1) + '" width="'
 g.push(AX.svg());
 LGD.turnover = [{ k:'bar', c:'var(--series)', n:'Model listings added' }, { k:'bar', c:'var(--bar-3)', n:'Model listings withdrawn' }];
 /* Since the May base when the publication carries it (December 19, 2026), as the other drivers. */
-var LA = L.added_may != null ? L.added_may : L.added_13w, LG = L.gone_may != null ? L.gone_may : L.gone_13w, LW = L.added_may != null ? 'since May' : 'in 13 weeks';
+var LA = L.added_may != null ? L.added_may : L.added_13w, LG = L.gone_may != null ? L.gone_may : L.gone_13w, LW = L.added_may != null ? 'since Base' : 'in 13 weeks';
 FIG.turnover = { v:H.int(+LA + +LG), d:'(model listings ' + LW + ': ' + H.int(LA) + ' added, ' + H.int(LG) + ' withdrawn)' };
 TXT.turnover = 'Vendors added <strong>' + H.int(LA) + '</strong> listings and withdrew <strong>' + H.int(LG) + '</strong> ' + LW + ', with ' + H.int(L.live) + ' on sale today.';
-return svg(g.join(''), 'Model listings added and withdrawn each week since May; in the last 13 weeks ' + L.added_13w + ' were added and ' + L.gone_13w + ' withdrawn');
+return svg(g.join(''), 'Model listings added and withdrawn each week since Base; in the last 13 weeks ' + L.added_13w + ' were added and ' + L.gone_13w + ' withdrawn');
 }
 
-/* The text index's three components since May. */
+/* The text index's three components since Base. */
 function components(){
 var c = C(), ser = P.series, k = function(l){ return ser['AIPI TXT GLB|' + l]; };
 if(!k('input') || !k('cached') || !k('output')) return '';
@@ -214,12 +214,12 @@ g.push('<circle cx="' + AX.x(sc[sc.length - 1][0]).toFixed(1) + '" cy="' + Y(las
 g.push(AX.svg());
 LGD.components = [{ k:'line', c:'var(--series)', n:'Cached input' }, { k:'line', c:'var(--series-history)', n:'Input and output' }];
 var di = 100 - last('input'), dc = 100 - last('cached');
-FIG.components = (di > 0.05 && dc > 0) ? { v:(dc / di).toFixed(1) + '\u00d7', d:'(cached input ' + pct(-dc, 2) + ' vs input ' + pct(-di, 2) + ' since May)' }
+FIG.components = (di > 0.05 && dc > 0) ? { v:(dc / di).toFixed(1) + '\u00d7', d:'(cached input ' + pct(-dc, 2) + ' vs input ' + pct(-di, 2) + ' since Base)' }
   : { v:pct(-dc, 2), d:'(cached input; input ' + pct(-di, 2) + ')' };
 TXT.components = (di > 0.05 && dc > 0)
-? 'Since May, cached input prices have fallen <strong>' + (dc / di).toFixed(1) + ' times</strong> as fast as standard input prices.'
-: 'Since May, cached input prices have moved <strong>' + pct(-dc, 1) + '</strong> and standard input prices ' + pct(-di, 1) + '.';
-return svg(g.join(''), 'Text index since May: cached input ' + pct(-dc, 2) + ' against its May level, input ' + pct(-di, 2));
+? 'Since Base, cached input prices have fallen <strong>' + (dc / di).toFixed(1) + ' times</strong> as fast as standard input prices.'
+: 'Since Base, cached input prices have moved <strong>' + pct(-dc, 1) + '</strong> and standard input prices ' + pct(-di, 1) + '.';
+return svg(g.join(''), 'Text index since Base: cached input ' + pct(-dc, 2) + ' against its Base level, input ' + pct(-di, 2));
 }
 
 /* One model, every vendor's price for it. */
@@ -335,7 +335,7 @@ var I = function(n){ return Number(n).toLocaleString('en-US'); }, P1 = function(
 FV = f.vendors; FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; }); FL = f.lit; FC = {};
 var r = f.reprice, sp = f.spread, dr = f.drift;
 if(r && +r.n){
-  var span = r.since ? 'since May' : (+r.of > 52 ? 'since December 2025' : 'in 12 months');
+  var span = r.since ? 'since Base' : (+r.of > 52 ? 'since December 2025' : 'in 12 months');
   FFIG.reprice = { v:I(r.n), d:'(sustained price changes ' + span + ')' };
   FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> sustained changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
 }
@@ -345,9 +345,9 @@ if(sp && +sp.ge2 && +sp.listings){
 }
 if(dr && dr.spot_vs_base != null && dr.index_level != null){
   var sv = +dr.spot_vs_base, iv = +dr.index_level - 100;
-  FFIG.drift = { v:(sv < 0 ? '−' : '+') + Math.abs(sv).toFixed(1) + '%', d:'(text output price change since May)' };
-  FTXT.drift = 'Since May the median text output price has ' + (sv < 0 ? 'fallen' : 'risen') + ' <strong>' + Math.abs(sv).toFixed(1) + '%</strong>, while the index of models already on sale in May is ' + (iv < 0 ? 'down' : 'up') + ' ' + Math.abs(iv).toFixed(1) + '%.'
-    + (sv < iv ? ' The fall came from models launched since, which a contract tied to its May models does not get.' : '');
+  FFIG.drift = { v:(sv < 0 ? '−' : '+') + Math.abs(sv).toFixed(1) + '%', d:'(text output price change since Base)' };
+  FTXT.drift = 'Since Base the median text output price has ' + (sv < 0 ? 'fallen' : 'risen') + ' <strong>' + Math.abs(sv).toFixed(1) + '%</strong>, while the index of models already on sale at Base is ' + (iv < 0 ? 'down' : 'up') + ' ' + Math.abs(iv).toFixed(1) + '%.'
+    + (sv < iv ? ' The fall came from models launched since, which a contract tied to the models it signed for at Base does not get.' : '');
 }
 }
 
@@ -366,7 +366,7 @@ try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driv
 DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = [VBLK].concat(FLG[k]); FUSE[k] = true;
   if(FFIG[k]) FIG[k] = FFIG[k]; if(FTXT[k]) TXT[k] = FTXT[k]; });
 /* Short brackets (November 29, 2026). */
-if(FIG.turnover) FIG.turnover.d = '(model listings added or withdrawn ' + (P && P.listings && P.listings.added_may != null ? 'since May' : 'in 13 weeks') + ')';
+if(FIG.turnover) FIG.turnover.d = '(model listings added or withdrawn ' + (P && P.listings && P.listings.added_may != null ? 'since Base' : 'in 13 weeks') + ')';
 if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input fall against input)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
   st.textContent = '#hpDrivers .as-lg-k.k-block{width:13px;height:13px;border-radius:0;background:radial-gradient(circle,#4a505a 1.15px,transparent 1.6px) 0 0/4.33px 4.33px}#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:1199px){#hpDrivers .as-ds-s{white-space:normal;overflow:visible;text-overflow:clip}}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
