@@ -493,12 +493,13 @@ body .abo-coin figcaption{font-size:13px;color:var(--l4)}
 /* Who we are with both founders (December 19, 2026): two columns on the 880px measure, open like the
    cards above (no rule), no portrait; each has name and title, one line of
    background and the LinkedIn link, each on the same row in both columns. One column on phones. */
-.abo-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;column-gap:var(--s6);row-gap:var(--s5);align-items:start}
+.abo-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;column-gap:var(--s7);row-gap:var(--s5);align-items:start}
 .abo-fdr{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:var(--s2);min-width:0}
 .abo-pn{margin:0;display:flex;flex-direction:column;gap:var(--s1)}
 .abo-pn b{font-size:15px;font-weight:600;color:var(--l1)}
 .abo-pn span{font-size:13px;color:var(--l4)}
 .abo-pb{margin:0;font-size:15px;line-height:var(--lh-prose);color:var(--l3)}
+html body .abo-team .abo-pb{text-wrap-style:pretty !important}
 .abo-fdr .abo-li{margin-top:0;align-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;line-height:1;width:max-content}
 .abo-fdr .abo-li:hover{color:var(--accent-hover)}
 @media (max-width:767px){.abo-team{grid-template-columns:minmax(0,1fr);row-gap:var(--s4)}}

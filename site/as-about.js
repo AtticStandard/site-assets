@@ -90,7 +90,7 @@
     /* 5. Who we are: the founder and the name */
     if(f){
       var fh = f.querySelector('h2'); if(fh) fh.textContent = 'Who we are';
-      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Led by its two founders, with the methodology and the commercial relationships in separate hands.'), fh.nextSibling);
+      if(fh) fh.parentNode.insertBefore(el('p', 'abo-lede', 'Attic Standard is led by its founders and independent of every vendor and buyer whose prices it publishes.'), fh.nextSibling);
       /* December 19, 2026: both founders side by side on the same rows, no portrait and no quote. */
       var fq = f.querySelector('.abo-fq');
       if(fq && !f.querySelector('.abo-team')){
