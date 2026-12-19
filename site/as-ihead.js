@@ -38,6 +38,8 @@
       ['The international standard for financial benchmarks. Every published figure traces back to the published prices behind it.', 'The international standard for financial benchmarks, under which every figure traces to the prices behind it.'],
       ['The instrument, not a participant: no capacity resold, no requests routed, no margin earned on prices, and no vendor sees a figure before publication.', 'Attic Standard resells no capacity, routes no requests and earns no margin on prices, and no vendor sees a figure before publication.'],
       ['See your contract against the market it follows.', 'Contracts measured against the market.'],
+      ['Nothing is estimated or modeled, so every level traces back to its prices.', 'Nothing is estimated or modeled, so every level traces to its prices.'],
+      ['so contracts settle on rules both sides know.', 'so contracts settle on known rules.'],
       ['In the Attic Standard Terminal, both sides of a contract see the index it settles on, the prices behind it, and what each bill comes to under the Clause.', 'In the Terminal, both parties see the index a contract settles on, the prices behind it and each bill under the Clause.'],
       ['A 30-minute session compares the models you use with the benchmark, before you negotiate or renew.', 'A 30-minute session compares the models in use with the benchmark, ahead of negotiation or renewal.']
     ],
