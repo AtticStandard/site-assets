@@ -89,6 +89,8 @@ Text columns: every grid of text columns on a page sits on one 48px gap, and tex
 the space between columns reads the same. A two-line block whose second line would hold only a few words breaks
 into two even lines instead (marked by AsExtras), and a longer paragraph that ends on a few words is reworded.
 Pairs inside a card keep 24px; charts keep their own spacing.
+Cards side by side run to the same number of lines: descriptions in one grid are worded to match (three lines
+in the About cards, three in every Clause benefit), checked at 1280, 1440 and 1920px.
 
 Titles and short lines fit: on desktop (1280px and wider) every title, card title and button label sits on one
 line, and a subtitle or note that misses one line by a few words is reworded to fit. Wording is trimmed, never the
