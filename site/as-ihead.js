@@ -186,6 +186,8 @@
     + '.as-ih-fld img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}'
     + '.as-ih-cx .cx-bg{display:none!important}'
     + '.as-ih-fld-coverage img{object-position:right top}'
+    /* December 19, 2026: where content stops at its maximum width, the picture stops with it, fading out at both ends. */
+    + '@media (min-width:1760px){.as-ih-fld{right:max(0px,calc((100vw - var(--content-max,1600px)) / 2));-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 82%,transparent)}}'
     + '@media (max-width:767px){.as-ih{padding:36px 0!important;min-height:0}.as-ih-fld{width:100%;opacity:.3}}';
 
   function place(sec, bg){
