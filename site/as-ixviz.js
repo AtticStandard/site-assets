@@ -246,7 +246,8 @@
      its base, a note under the details row says so, so the flat line reads as measured, not missing. */
   var FLAT = {};
   function flat(card, code){
-    var meta = card.querySelector('.isel-meta') || card.querySelector('#atomIC .isel-meta'), note = card.querySelector('.ixv-flat');
+    var all = document.querySelectorAll('#atomIC .ixv-flat'), note = all[0] || null;
+    for(var i = 1; i < all.length; i++) all[i].remove();
     function show(base){
       if(!base){ if(note) note.remove(); return; }
       if(!note){ note = document.createElement('p'); note.className = 'as-note ixv-flat'; }
