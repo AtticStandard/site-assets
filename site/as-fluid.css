@@ -285,3 +285,5 @@ body .as-cv-pulse,body .cvm .mk-pulse{display:none;animation:none}
 body .as-close-t,body .as-close-p{font-family:var(--font-sans)}
 /* Talk to the team on phones (December 19, 2026): closed, the drawer hides fully and its tab floats as a small pill above the bottom edge; open, the tab sits on the drawer as before. */
 @media (max-width:767px){.as-cd:not(.up){transform:translateY(100%)}.as-cd:not(.up) .as-cd-tab{bottom:calc(100% + var(--s4) + env(safe-area-inset-bottom,0px));right:var(--gutter);height:36px;padding:0 var(--s4);gap:var(--s2);border-bottom:1px solid var(--border);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4)}.as-cd:not(.up) .as-cd-tab svg{display:none}}
+/* The footer keeps LinkedIn and X; the code repository link is withdrawn (December 19, 2026). */
+.atom-footer-socials a[href*="github.com"]{display:none !important}
