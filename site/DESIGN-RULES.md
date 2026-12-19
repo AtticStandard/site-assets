@@ -9,8 +9,8 @@ an existing token by its role; a new token is added only when no role fits, and 
 | Role | Token | Value | Used for |
 |---|---|---|---|
 | Text, loudest | `--l1` | #FFFFFF | Headlines, figures and values, map markers |
-| Text | `--l2` | #E3E3E3 | Body text, subtitles, labels on dark chips |
-| Text | `--l3` | #A6ACB6 | Secondary text, table cells |
+| Text | `--l2` | #E3E3E3 | Subtitles and lead lines, labels on dark chips |
+| Text | `--l3` | #A6ACB6 | Running prose, table cells |
 | Text | `--l4` | #8B93A0 | Captions, column heads, footnotes, legends |
 | Text, quietest | `--l5` | #7D848F | Chart furniture only; never carries a value |
 | Page | `--bg` | #181A1F | The page |
@@ -70,7 +70,7 @@ Size scale (nothing on the site sits between these steps):
 | 16px | Section subtitle, card names |
 | 15px | Running prose, the close line |
 | 14px | Secondary prose (Terminal Access, Terminal) |
-| 13px | Body, tables, buttons |
+| 13px | Tables, buttons, footnotes |
 | 12px | Interface text |
 | 11px | Labels and eyebrows, upper case with letter spacing |
 | 10px | Axis text |
