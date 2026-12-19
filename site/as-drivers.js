@@ -323,7 +323,7 @@ b.setAttribute('aria-label', DRV[n].name + ': ' + f.v + ' ' + f.d);
 function note(k){
 var n = document.querySelector('#hpDrivers .as-note'); if(!n || !AS.footnote) return;
 n.removeAttribute('data-fn');
-AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
+AS.footnote('published index levels and listings to').then(function(t){ n.textContent = t + (FUSE[k] ? ' ' + FFN + (k === 'turnover' ? ' ' + FN.turnover : '') : (FN[k] ? ' ' + FN[k] : '')); }).catch(function(){});
 }
 
 /* The field from the publication itself (November 29, 2026): build_clause_page() returns the vendor
