@@ -32,7 +32,7 @@
     function span(el, txt){ var s = el && el.querySelector('span'); if(s) s.textContent = txt; }
     var c = item('Contracts on the benchmark'), t = item('The Terminal');
     span(t, 'An annual subscription per seat for pricing intelligence: each vendor\u2019s price for each model, its history and the subscriber\u2019s own price against the market.');
-    span(c, 'An annual subscription for each contract written on an index, set by the commitment it states and never by the level an index publishes, including the contract\u2019s page and one Terminal seat.');
+    span(c, 'An annual subscription for each contract written on an index, set by its commitment and never by the level an index publishes, with the contract\u2019s page and one Terminal seat.');
     if(c && t && c.parentNode === t.parentNode && c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) c.parentNode.insertBefore(t, c);
     /* December 2, 2026: one-sentence subtitle, no "spend" in our voice, no settlement cadence, and no
        email address in the company facts (the contact form instead). */
@@ -138,7 +138,7 @@
     ['Units of each vendor’s choosing', 'Units set by each vendor', '='],
     ['Tokens, images, seconds of video and characters, with cached tiers, context bands and modes that differ from one vendor to the next.', 'Prices are quoted in tokens, images, seconds of video or characters, with cached tiers, context bands and modes that differ from one vendor to the next.'],
     ['Prices that move after signing', 'Prices revised after signing', '='],
-    ['Rates are cut, raised and repackaged, and each change is announced by the vendor it suits.', 'Rates are reduced, increased and repackaged, and each revision is announced by the vendor that makes it.'],
+    ['Rates are cut, raised and repackaged, and each change is announced by the vendor it suits.', 'Rates are reduced, increased and repackaged, and each revision is announced by the vendor making it.'],
     ['Contracts that outlast the rate card', 'Terms that outlast the rate card', '='],
     ['Multi-year commitments are signed at a rate fixed on the day, with no neutral series to check it against.', 'Multi-year commitments are signed at the rate of the day, with no independent series against which to assess it.'],
     ['One job, the job of a price reporting agency: record the price of AI inference and publish it as a reference both sides can accept.', 'Attic Standard performs the function of a price reporting agency: it converts official list prices into indexes that buyers and vendors use to discover the market price and settle their contracts.'],
