@@ -139,7 +139,7 @@
     ['Tokens, images, seconds of video and characters, with cached tiers, context bands and modes that differ from one vendor to the next.', 'Prices are quoted in tokens, images, seconds of video or characters, with cached tiers, context bands and modes that differ from one vendor to the next.'],
     ['Prices that move after signing', 'Prices revised after signing', '='],
     ['Rates are cut, raised and repackaged, and each change is announced by the vendor it suits.', 'Rates are reduced, increased and repackaged, and each revision is announced by the vendor that makes it.'],
-    ['Contracts that outlast the rate card', 'Commitments that outlast the rate card', '='],
+    ['Contracts that outlast the rate card', 'Terms that outlast the rate card', '='],
     ['Multi-year commitments are signed at a rate fixed on the day, with no neutral series to check it against.', 'Multi-year commitments are signed at the rate of the day, with no independent series against which to assess it.'],
     ['One job, the job of a price reporting agency: record the price of AI inference and publish it as a reference both sides can accept.', 'Attic Standard performs the function of a price reporting agency: it converts official list prices into indexes that buyers and vendors use to discover the market price and settle their contracts.'],
     ['A benchmark is only useful if no one can buy a figure in it, so our business is built around that constraint.', 'A benchmark is credible only if no party can influence its figures, and Attic Standard is structured accordingly.'],

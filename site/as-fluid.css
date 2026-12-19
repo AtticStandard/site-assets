@@ -292,8 +292,11 @@ body .as-close-t,body .as-close-p{font-family:var(--font-sans)}
    measure and avoids a lone last word. Only the wrapping style is set, so nowrap labels stay on one line. */
 html body,html body :is(p,li,dd,dt,figcaption,blockquote,td,th,label,span,div,a,h1,h2,h3,h4,h5,h6,button){text-wrap-style:balance !important}
 html body .as-long{text-wrap-style:pretty !important}
-/* Text columns (December 19, 2026): every page-level grid of text columns uses one gap, 48px, and text set in
-   columns fills its column (pretty wrapping, no lone last word) instead of balancing, so the space between columns
-   reads the same everywhere. Card-internal pairs (24px) and charts keep their own spacing. */
+/* Text columns (December 19, 2026): every page-level grid of text columns uses one gap, 48px. Text in columns keeps
+   the even-lines rule, so no line ends with a few words; where the space beside a column differs, it is the words.
+   Card-internal pairs (24px) and charts keep their own spacing. */
 html body :is(.as-mb-l,.as-pb,.cg,.ixv-cmp,.bh,.covgrid,.mk-grid,.cov-crit,.mth-g3,.mth-g2,.cla-bn-g,.abo-g3,.abo-pay,.abo-gvc,.abo-team,.cx-in,.cx-of){column-gap:var(--s7) !important}
-html body :is(.as-mb-l,.as-pb,.cg,.ixv-cmp,.bh,.covgrid,.mk-grid,.cov-crit,.mth-g3,.mth-g2,.cla-bn-g,.cla-bn-two,.abo-g3,.abo-pay,.abo-gvc,.abo-team,.cx-of) :is(p,li,dd,dt,span,div,a){text-wrap-style:pretty !important}
+/* Labels that never wrap (December 19, 2026): the index buttons in the Terminal preview keep the name and code on one
+   line and the row scrolls if narrow; the coverage key labels stay on one line. */
+html body .tp-sel .as-vt-b{white-space:nowrap;flex-shrink:0}
+html body :is(.cov-drv,.cov-gl) .cov-k{white-space:nowrap}

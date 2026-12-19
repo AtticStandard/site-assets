@@ -24,7 +24,9 @@
      embed when the Methodology page is next edited. */
   var SWAP = [
     ['Attic Standard sells, routes and brokers no inference and holds no position in the prices it measures. Six rules govern every decision, from capture to publication.',
-     'Attic Standard sells, routes and brokers no inference and holds no position in the prices it measures, and six rules govern every decision from capture to publication.'],
+     'Attic Standard sells, routes and brokers no inference, holds no position in the prices it measures, and works to six published rules.'],
+    ['A price is converted only where the arithmetic needs no assumption about use, and the conversion is stored with it.',
+     'A price is converted only where the arithmetic needs no assumption about use; the conversion is stored with it.'],
     ['A price benchmark earns its precision by measuring one thing. These sit outside it by design.',
      'A price benchmark earns its precision by measuring one thing, which is why these sit outside it by design.'],
     ['video, speech, voice and embeddings', 'video, audio, voice and embeddings'],

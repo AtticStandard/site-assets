@@ -28,7 +28,7 @@
         { n: '1.1', id: 'pr-m1', h: 'An operating cost', vis: 'cost',
           p: ['Training a model is paid for once. Serving it is paid for on every request: as AI moves into production, inference becomes its operating cost, and the one that grows fastest when a product succeeds.'] },
         { n: '1.2', id: 'pr-m2', h: 'Four routes to market', vis: 'routes',
-          p: ['Models reach buyers through four routes, and the same model is often sold through several of them at different prices.'] },
+          p: ['Models reach buyers through four routes, often the same model through several, at different prices.'] },
         { n: '1.3', id: 'pr-m3', h: 'Units of trade', vis: 'units',
           p: ['Each kind of model is priced in units that describe what the customer receives, and vendors selling the same kind of model often quote in different units: one image generator charges per image, another per megapixel or per step.'] },
         { n: '1.4', id: 'pr-m4', h: 'The legs of a price', vis: 'legs',
@@ -108,7 +108,7 @@
             ['Voice', ['Per 1,000 characters', 'Per 1,000 tokens', 'Per minute', 'Per second']]],
     close: {
       title: 'Protecting the budget from price volatility',
-      p: 'The Attic Standard Clause ties the rate in an AI contract to a published index, so the price agreed at signing moves with the market rather than with one vendor&rsquo;s rate card.',
+      p: 'The Attic Standard Clause ties the rate in an AI contract to a published index, so the price moves with the market rather than with one vendor&rsquo;s rate card.',
       quote: 'For each billing period, the agreed unit price shall rise or fall with the <em>Attic Standard index</em>, measured from its level at signing.',
       formula: 'Rate<sub>t</sub> = Rate<sub>0</sub> &times; Index<sub>t</sub> / Index<sub>0</sub>',
       formulaNote: 'Rate<sub>0</sub> is the rate agreed at signing and Index<sub>0</sub> the index level at the start of the contract; each period&rsquo;s rate follows the published index level.',
