@@ -95,5 +95,4 @@ text keeps the 880px measure and never ends on a single word.
 - Story tabs for topics read in sequence; toggle buttons for views of the same chart or table.
 - Buttons: one contact label, "Talk to the team", everywhere it opens the contact drawer (topic preset per page); "Explore the
   Clause" is the one other main button. On phones the Talk to the team tab is a small pill.
-- An index unchanged since its base carries a note saying so under its details row.
 - The site runs full width; charts use the whole width of the page.
