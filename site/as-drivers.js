@@ -26,8 +26,9 @@ var P = null, AX = null, WEEKS = null, CH = {}, TXT = {}, LGD = {}, FUSE = {}, s
    One picture for all five drivers: every SKU on sale as a point, grouped into one block per vendor
    (sized by its SKUs), and each tab lights its own footprint: listings added and withdrawn, sustained
    price changes, the vendors selling the most widely sold text model, the SKUs in the index that moved
-   most, and the text SKUs with a cached input price. Counts per vendor come from the same 13 weeks and
-   rules as the figures. Vendors are never named. The figures below are the November 23, 2026 snapshot,
+   most, and the SKUs with a cached input price. Counts per vendor come from the same window and
+   rules as the figures. December 19, 2026: every window runs from the May base, as the indexes do
+   (turnover was 13 weeks, repricing since December 2025), and cached input covers the whole market. Vendors are never named. The figures below are the November 23, 2026 snapshot,
    kept as the fallback; live(f) takes them from the publication. */
 var FV = [['fal_ai',976],['alibaba_cloud_model_studio',703],['venice',631],['microsoft',479],['replicate',478],['gmi_cloud',440],['deepinfra',381],['google',337],['featherless',329],['amazon_bedrock',303],['openai',275],['siliconflow',272],['novita_ai',209],['runway',180],['tencent_cn',168],['zhipu_ai',148],['perplexity_ai',135],['cloudflare',130],['together_ai',129],['writer_ai',128],['bytedance',121],['parasail',121],['minimax',90],['nebius_token_factory',70],['baidu_qianfan',61],['baseten',58],['xai',57],['anthropic',48],['ionos',44],['stepfun',43],['fireworks_ai',42],['ovhcloud',39],['moonshot_ai',36],['crusoe',36],['mistral_ai',35],['voyageai',34],['scaleway',31],['recraft',30],['sakura_ai_engine',27],['ibm_watsonx',27],['oracle_oci',26],['stability_ai',25],['near_ai',25],['regolo',24],['relace',24],['morph',22],['black_forest_labs',22],['elevenlabs',20],['prime_intellect',19],['groq',19],['reka_ai',19],['yandex',17],['stackit',16],['naver_clova',16],['inception',16],['twelve_labs',15],['sarvam',15],['infercom',13],['deepseek',12],['upstage',12],['friendliai',11],['speechmatics',10],['sambanova',10],['cohere',9],['deepgram',8],['assemblyai',6],['preferred_networks',4],['ai21_labs',4],['cerebras',4],['luma_ai',3]];
 var FL = {
@@ -46,7 +47,7 @@ var FLG = {
   reprice:[{ k:'dot', c:COL.ru, n:'Price increase' }, { k:'dot', c:COL.rd, n:'Price reduction' }],
   spread:[{ k:'dot', c:COL.lo, n:'Price 2-3\u00d7 the cheapest vendor' }, { k:'dot', c:COL.hi, n:'Price more than 3\u00d7 the cheapest vendor' }],
   drift:[{ k:'dot', c:COL.hi, n:'Text models launched after May' }, { k:'dot', c:COL.lo, n:'Text models already on sale in May' }],
-  components:[{ k:'dot', c:COL.hi, n:'Text SKUs with a cached input price' }] };
+  components:[{ k:'dot', c:COL.hi, n:'SKUs with a cached input price' }] };
 /* Twelve months and the whole token market for three of the forces (November 29, 2026): every sustained
    list price change since tracking began; every listing of a model sold by three or more vendors; the
    median text output price against the index of models already on sale in May. */
@@ -103,7 +104,7 @@ function field(k){
       groups[cls].push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (cls === 'base' ? r : Math.min(r * 1.3, r + 0.8)).toFixed(2) + '"></circle>');
     }
   });
-  var lab = { turnover:'listings added and withdrawn', reprice:'the SKUs whose list price changed in 12 months', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since May against those sold in May', components:'the text SKUs with a cached input price' }[k];
+  var lab = { turnover:'listings added and withdrawn since May', reprice:'the SKUs whose list price changed since May', spread:'the listings priced at twice the cheapest vendor or more', drift:'text models launched since May against those sold in May', components:'the SKUs with a cached input price' }[k];
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + FTOT.toLocaleString('en-US') + ' SKUs in blocks by vendor, lit to show ' + lab + '">'
     + Object.keys(groups).map(function(c){ return '<g style="fill:' + COL[c] + '">' + groups[c].join('') + '</g>'; }).join('') + '</svg>';
   FC = {}; FC[key] = out; return out;
@@ -189,8 +190,10 @@ g.push('<rect x="' + x.toFixed(1) + '" y="' + (mid + 1).toFixed(1) + '" width="'
 });
 g.push(AX.svg());
 LGD.turnover = [{ k:'bar', c:'var(--series)', n:'Model listings added' }, { k:'bar', c:'var(--bar-3)', n:'Model listings withdrawn' }];
-FIG.turnover = { v:H.int(+L.added_13w + +L.gone_13w), d:'(model listings in 13 weeks: ' + H.int(L.added_13w) + ' added, ' + H.int(L.gone_13w) + ' withdrawn)' };
-TXT.turnover = 'In 13 weeks, vendors added <strong>' + H.int(L.added_13w) + '</strong> listings and withdrew <strong>' + H.int(L.gone_13w) + '</strong>, with ' + H.int(L.live) + ' on sale today.';
+/* Since the May base when the publication carries it (December 19, 2026), as the other drivers. */
+var LA = L.added_may != null ? L.added_may : L.added_13w, LG = L.gone_may != null ? L.gone_may : L.gone_13w, LW = L.added_may != null ? 'since May' : 'in 13 weeks';
+FIG.turnover = { v:H.int(+LA + +LG), d:'(model listings ' + LW + ': ' + H.int(LA) + ' added, ' + H.int(LG) + ' withdrawn)' };
+TXT.turnover = 'Vendors added <strong>' + H.int(LA) + '</strong> listings and withdrew <strong>' + H.int(LG) + '</strong> ' + LW + ', with ' + H.int(L.live) + ' on sale today.';
 return svg(g.join(''), 'Model listings added and withdrawn each week since May; in the last 13 weeks ' + L.added_13w + ' were added and ' + L.gone_13w + ' withdrawn');
 }
 
@@ -332,7 +335,7 @@ var I = function(n){ return Number(n).toLocaleString('en-US'); }, P1 = function(
 FV = f.vendors; FTOT = 0; FV.forEach(function(v){ FTOT += v[1]; }); FL = f.lit; FC = {};
 var r = f.reprice, sp = f.spread, dr = f.drift;
 if(r && +r.n){
-  var span = +r.of > 52 ? 'since December 2025' : 'in 12 months';
+  var span = r.since ? 'since May' : (+r.of > 52 ? 'since December 2025' : 'in 12 months');
   FFIG.reprice = { v:I(r.n), d:'(sustained price changes ' + span + ')' };
   FTXT.reprice = 'Vendors made <strong>' + I(r.n) + '</strong> sustained changes to their list prices ' + span + ', at ' + r.vendors + ' vendors and in ' + r.weeks + ' of ' + r.of + ' weeks. The median rise was <strong>+' + P1(r.med_up) + '%</strong>, ' + r.doubled + ' rises at least doubled the price, and the median cut was ' + P1(r.med_down) + '%.';
 }
@@ -363,7 +366,7 @@ try { if(f[1]()) CH[f[0]] = f[1]; } catch(e){ console.error('Attic Standard driv
 DRV.forEach(function(dv){ var k = dv.k; if(!FL[k]) return; CH[k] = (function(kk){ return function(){ return field(kk); }; })(k); LGD[k] = [VBLK].concat(FLG[k]); FUSE[k] = true;
   if(FFIG[k]) FIG[k] = FFIG[k]; if(FTXT[k]) TXT[k] = FTXT[k]; });
 /* Short brackets (November 29, 2026). */
-if(FIG.turnover) FIG.turnover.d = '(model listings added or withdrawn in 13 weeks)';
+if(FIG.turnover) FIG.turnover.d = '(model listings added or withdrawn ' + (P && P.listings && P.listings.added_may != null ? 'since May' : 'in 13 weeks') + ')';
 if(FIG.components && /\u00d7$/.test(FIG.components.v)) FIG.components.d = '(cached input fall against input)';
 var st = document.getElementById('asFieldCss'); if(!st){ st = document.createElement('style'); st.id = 'asFieldCss';
   st.textContent = '#hpDrivers .as-lg-k.k-block{width:13px;height:13px;border-radius:0;background:radial-gradient(circle,#4a505a 1.15px,transparent 1.6px) 0 0/4.33px 4.33px}#hpDrivers .as-dsw .as-rail{order:2}#hpDrivers #hpDsChart svg{display:block;width:100%;height:auto}#hpDrivers #hpDsText{margin:0}#hpDrivers .as-ds-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:1199px){#hpDrivers .as-ds-s{white-space:normal;overflow:visible;text-overflow:clip}}#hpDrivers .as-ds-n{display:inline-flex;align-items:center;gap:8px}#hpDrivers .as-ds-n .as-gl{flex:none;color:var(--l3)}';
