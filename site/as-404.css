@@ -1,0 +1,10 @@
+/* The page not found, on the site page style (December 3, 2026). */
+body .utility-page-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 160px);padding-block:var(--s8,64px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:transparent}
+body .utility-page-content{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+body .utility-page-content>img{display:none}
+body .utility-page-content h1{margin:0;font-family:Roboto,Arial,sans-serif;font-size:36px;font-weight:700;line-height:1.25;color:var(--l1,#fff)}
+body .utility-page-content p{margin:12px 0 0;font-size:18px;line-height:1.5;color:var(--l2,#e3e3e3);text-wrap:pretty}
+body .utility-page-content .nf-l{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3,12px) var(--s5,24px);margin-top:var(--s6,32px)}
+body .utility-page-content .nf-l a{font-size:13px;font-weight:500;color:var(--accent,#3278ff);text-decoration:none}
+body .utility-page-content .nf-l a:hover{color:var(--accent-hover,#5b93ff)}
+@media (max-width:767px){body .utility-page-content h1{font-size:28px}body .utility-page-content p{font-size:16px}}
