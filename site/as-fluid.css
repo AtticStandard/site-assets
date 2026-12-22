@@ -310,3 +310,18 @@ html.as-js:not(.as-live) :is(#aboPub,#ixPub,#covPub,#mthPub,#clPub,#trmPub,.pr-s
 /* The homepage hero labels (December 22, 2026): the page carries them at a saved size; they stay hidden until the
    footer script has sized them to 12px for the diagram's width (it marks the diagram .as-sized), so they never show large first. */
 html.as-js:not(.as-live) svg.as-vx:not(.as-sized) text{visibility:hidden}
+/* Waiting marks (December 22, 2026): the Attic Standard mark over a shuttle line, as on the Indexes page charts, in blocks
+   still waiting for their data (placed by the head script); one-line mark in wide blocks, stacked mark in narrow columns,
+   holding about the block's drawn height so nothing jumps when the data lands. */
+.as-wait{grid-column:1/-1;flex:1 0 100%;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);color:var(--axis);padding:var(--s7) 0}
+.as-wait-mk{display:block;width:212px;height:15px}
+.as-wait-s .as-wait-mk{width:120px;height:31px}
+.as-wait-tr{width:280px;max-width:80%;height:1px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--axis) 0 4px,transparent 4px 13px)}
+.as-wait-s .as-wait-tr{width:160px}
+.as-wait-th{position:absolute;top:0;left:0;width:80px;height:1px;background:var(--series);animation:asWait 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.as-wait-s .as-wait-th{width:48px;animation-name:asWaitS}
+@keyframes asWait{0%{transform:translateX(-80px)}100%{transform:translateX(280px)}}
+@keyframes asWaitS{0%{transform:translateX(-48px)}100%{transform:translateX(160px)}}
+.as-wait-m{min-height:200px}.as-wait-l{min-height:380px}.as-wait-xl{min-height:740px}
+@media (max-width:767px){.as-wait-l,.as-wait-xl{min-height:240px}.as-wait-m{min-height:160px}}
+@media (prefers-reduced-motion:reduce){.as-wait-th{animation:none;transform:translateX(100px)}.as-wait-s .as-wait-th{transform:translateX(56px)}}
