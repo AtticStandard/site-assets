@@ -303,3 +303,7 @@ html body :is(.as-mb-l,.as-pb,.cg,.ixv-cmp,.bh,.covgrid,.mk-grid,.cov-crit,.mth-
    line and the row scrolls if narrow; the coverage key labels stay on one line. */
 html body .tp-sel .as-vt-b{white-space:nowrap;flex-shrink:0}
 html body :is(.cov-drv,.cov-gl) .cov-k{white-space:nowrap}
+/* No flash of earlier figures (December 22, 2026): values that each page fills from the latest publication
+   (the Published date, the coverage and Terminal counters) stay hidden until their script has written them,
+   holding their space; the head script reveals them on that write, or after four seconds if the data never arrives. */
+html.as-js:not(.as-live) :is(#aboPub,#ixPub,#covPub,#mthPub,#clPub,#trmPub,.pr-sheet .pr-r:first-child dd b,#covG0,#covG1,#covG2,#covG3,#covG4,#covG5,#trmV,#trmC,#trmM,#trmS,#trmI):not(.as-filled){visibility:hidden}
