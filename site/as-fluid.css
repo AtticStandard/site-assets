@@ -307,3 +307,6 @@ html body :is(.cov-drv,.cov-gl) .cov-k{white-space:nowrap}
    (the Published date, the coverage and Terminal counters) stay hidden until their script has written the latest
    publication into them, holding their space; the head script reveals each on that write, or after four seconds if the data never arrives. */
 html.as-js:not(.as-live) :is(#aboPub,#ixPub,#covPub,#mthPub,#clPub,#trmPub,.pr-sheet [data-pk],#covG0,#covG1,#covG2,#covG3,#covG4,#covG5,#trmV,#trmC,#trmM,#trmS,#trmI):not(.as-filled){visibility:hidden}
+/* The homepage hero labels (December 22, 2026): the page carries them at a saved size; they stay hidden until the
+   footer script has sized them to 12px for the diagram's width (it marks the diagram .as-sized), so they never show large first. */
+html.as-js:not(.as-live) svg.as-vx:not(.as-sized) text{visibility:hidden}
